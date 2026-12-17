@@ -1,0 +1,2125 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<title>Nites.at</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root { color-scheme: light; }
+:root {
+  --teal: #0097b1;
+  --teal-dark: #007b91;
+  --teal-soft: #e6f4f7;
+  --ink: #12323a;
+  --muted: #5f7a82;
+  --line: #e3eef1;
+  --bg: #ffffff;
+  --radius: 14px;
+  --pink: #ff4f9a; --yellow: #ffc83d; --red: #e8412f; --cream: #fff3dc; --pop: 4px 4px 0 var(--ink);
+  --gutter: 20px;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font-family: "Montserrat", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-weight: 400; line-height: 1.6; -webkit-font-smoothing: antialiased;
+}
+img { max-width: 100%; display: block; }
+a { color: inherit; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 var(--gutter); }
+h1, h2, h3 { font-weight: 300; line-height: 1.15; margin: 0; letter-spacing: -0.01em; }
+h1 { font-size: clamp(2.1rem, 6vw, 3.6rem); }
+h2 { font-size: clamp(1.6rem, 4vw, 2.2rem); }
+h3 { font-size: 1.15rem; font-weight: 500; }
+p { margin: 0; }
+.muted { color: var(--muted); }
+
+/* Logo */
+.logo { display: inline-flex; flex-direction: column; text-decoration: none; color: inherit; line-height: 1; }
+.logo .top { font-weight: 600; letter-spacing: -0.02em; font-size: 1.5rem; }
+.logo .dot { position: relative; display: inline-block; }
+.logo .dot::before { content: "*"; position: absolute; left: 50%; top: -0.38em; transform: translateX(-50%); font-weight: 700; font-size: 0.8em; }
+.logo .bot { font-weight: 200; font-size: 1.5rem; }
+
+/* Header */
+.site-header { position: absolute; top: 0; left: 0; right: 0; z-index: 10; color: #fff; }
+.site-header.solid { position: static; background: var(--teal); }
+.site-header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 16px; padding-bottom: 16px; }
+.nav { display: flex; align-items: center; gap: 18px; font-size: 0.85rem; }
+.nav a { text-decoration: none; opacity: .9; }
+.nav a:hover { opacity: 1; }
+.toggle { display: inline-flex; border: 1px solid rgba(255,255,255,.55); border-radius: 999px; overflow: hidden; }
+.toggle button { background: transparent; color: #fff; border: 0; padding: 4px 10px; font: inherit; font-size: .72rem; font-weight: 600; letter-spacing: .04em; cursor: pointer; }
+.toggle button[aria-pressed="true"] { background: #fff; color: var(--teal-dark); }
+@media (max-width: 560px) { .nav .hide-sm { display: none; } .nav { gap: 8px; } }
+
+/* Hero */
+.hero { background: var(--teal); color: #fff; padding: 120px 0 90px; }
+.hero p.sub { margin-top: 16px; font-size: 1.05rem; font-weight: 300; opacity: .95; max-width: 34rem; }
+.search { margin-top: 36px; background: #fff; color: var(--ink); border-radius: var(--radius); padding: 14px; display: grid; gap: 10px; grid-template-columns: repeat(4, 1fr); box-shadow: 0 18px 40px rgba(0,50,60,.18); }
+.search label, .field label { display: block; font-size: .68rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin-bottom: 4px; }
+.search input, .search select, .field input, .field select {
+  width: 100%; border: 1px solid var(--line); border-radius: 10px; padding: 11px 12px; font: inherit; font-size: .95rem; color: var(--ink); background: #fff; min-height: 46px;
+}
+.btn { display: inline-flex; align-items: center; justify-content: center; background: var(--teal); color: #fff; border: 0; border-radius: 10px; padding: 12px 20px; font: inherit; font-weight: 600; font-size: .95rem; cursor: pointer; text-decoration: none; min-height: 46px; }
+.btn:hover { background: var(--teal-dark); }
+.btn[disabled] { opacity: .6; cursor: default; }
+.btn.ghost { background: transparent; color: var(--teal-dark); border: 1px solid var(--teal); }
+.search .btn { align-self: end; }
+@media (max-width: 820px) { .search { grid-template-columns: 1fr 1fr; } .search .btn { grid-column: 1 / -1; } }
+
+/* Sections */
+section { padding: 72px 0; }
+.sec-head { margin-bottom: 32px; display: grid; gap: 8px; }
+.grid { display: grid; gap: 22px; grid-template-columns: repeat(3, 1fr); }
+@media (max-width: 920px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 580px) { .grid { grid-template-columns: 1fr; } }
+
+/* Cards */
+.card { text-decoration: none; display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; background: #fff; transition: transform .2s, box-shadow .2s; }
+.card:hover { transform: translateY(-3px); box-shadow: 0 14px 30px rgba(0,60,75,.10); }
+.ph { aspect-ratio: 4 / 3; position: relative; background: linear-gradient(135deg, var(--teal-soft), #cfe9ef); display: flex; align-items: flex-end; padding: 12px; }
+.ph.v-villa { background: linear-gradient(135deg, #dff1ee, #bfe0e6); }
+.ph.v-homestay { background: linear-gradient(135deg, #eaf3f1, #cfe5ea); }
+.ph.v-apartment { background: linear-gradient(135deg, #e4eef6, #c6dcea); }
+.ph.v-hotel { background: linear-gradient(135deg, #e6f4f7, #bfe3ec); }
+.ph .chip { background: #fff; color: var(--teal-dark); font-size: .68rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; padding: 4px 10px; border-radius: 999px; }
+.card .body { padding: 16px 16px 18px; display: grid; gap: 6px; }
+.card .meta { font-size: .8rem; color: var(--muted); }
+.card .price { margin-top: 6px; font-size: .85rem; color: var(--muted); }
+.card .price b { font-size: 1.15rem; color: var(--ink); font-weight: 600; }
+.badge { font-size: .72rem; font-weight: 600; }
+.badge.ok { color: var(--teal-dark); }
+.badge.no { color: #a1555a; }
+
+/* How it works */
+.soft { background: var(--teal-soft); }
+.steps { display: grid; gap: 28px; grid-template-columns: repeat(3, 1fr); }
+@media (max-width: 760px) { .steps { grid-template-columns: 1fr; } }
+.step .n { font-weight: 200; font-size: 2.6rem; color: var(--teal); line-height: 1; margin-bottom: 8px; }
+.step p { color: var(--muted); font-size: .95rem; margin-top: 6px; }
+
+/* Teaser */
+.teaser { background: var(--teal); color: #fff; border-radius: 20px; padding: 44px; display: grid; gap: 14px; }
+.teaser .btn { background: #fff; color: var(--teal-dark); justify-self: start; }
+@media (max-width: 580px) { .teaser { padding: 28px; } }
+
+/* Unit page */
+.crumb { padding: 22px 0 0; font-size: .85rem; }
+.crumb a { color: var(--teal-dark); text-decoration: none; }
+.unit-grid { display: grid; gap: 40px; grid-template-columns: 1.4fr 1fr; padding-top: 18px; align-items: start; }
+@media (max-width: 900px) { .unit-grid { grid-template-columns: 1fr; } }
+.gallery { display: grid; gap: 10px; grid-template-columns: 2fr 1fr; margin-bottom: 26px; }
+.gallery .ph { border-radius: var(--radius); aspect-ratio: auto; min-height: 140px; }
+.gallery .main { grid-row: span 2; min-height: 300px; }
+.unit-info h1 { font-size: clamp(1.8rem, 5vw, 2.6rem); margin: 6px 0 10px; }
+.unit-info h3 { margin: 28px 0 10px; }
+.amen { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 8px 20px; font-size: .92rem; }
+.amen li::before { content: ""; display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--teal); margin-right: 10px; vertical-align: middle; }
+@media (max-width: 480px) { .amen { grid-template-columns: 1fr; } }
+.book { border: 1px solid var(--line); border-radius: 18px; padding: 22px; position: sticky; top: 16px; box-shadow: 0 14px 34px rgba(0,60,75,.08); display: grid; gap: 12px; }
+@media (max-width: 900px) { .book { position: static; } }
+.book .row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.book .price-line { font-size: .9rem; color: var(--muted); }
+.book .price-line b { font-size: 1.4rem; color: var(--ink); font-weight: 600; }
+.totals { background: var(--teal-soft); border-radius: 10px; padding: 12px 14px; font-size: .9rem; display: grid; gap: 4px; }
+.totals .t { display: flex; justify-content: space-between; font-weight: 600; }
+.note { font-size: .85rem; }
+.note.err { color: #a1555a; }
+.ok-panel { background: var(--teal-soft); border-radius: 14px; padding: 20px; display: grid; gap: 8px; }
+
+/* Perks */
+.list { display: grid; gap: 14px; }
+.item { display: flex; justify-content: space-between; gap: 16px; border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 18px; }
+.item .pr { font-weight: 600; white-space: nowrap; }
+.brand { font-size: .7rem; text-transform: uppercase; letter-spacing: .1em; color: var(--teal-dark); font-weight: 600; }
+
+/* Footer */
+footer { border-top: 1px solid var(--line); padding: 40px 0; color: var(--muted); font-size: .85rem; }
+footer .wrap { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+footer .logo { color: var(--teal); }
+footer .logo .top, footer .logo .bot { font-size: 1.2rem; }
+
+/* Mobile overflow fixes */
+html, body { overflow-x: hidden; }
+.search > *, .book .row > *, .unit-grid > *, .grid > *, .gallery > * { min-width: 0; }
+input[type="date"] { min-width: 0; max-width: 100%; -webkit-appearance: none; appearance: none; }
+.book, .search, .teaser { max-width: 100%; }
+
+/* v2: hero ilustrasi + gambar kartu */
+.hero { position: relative; overflow: hidden; padding: 150px 0 120px; min-height: 560px; display: flex; align-items: flex-end; }
+.hero svg.bg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.hero .wrap { position: relative; width: 100%; }
+.hero h1 { max-width: 14ch; font-weight: 300; text-shadow: 0 2px 30px rgba(0,40,55,.35); }
+.hero p.sub { text-shadow: 0 1px 16px rgba(0,40,55,.4); }
+.search-wrap { position: relative; z-index: 2; margin-top: -56px; }
+.search-wrap .search { margin-top: 0; }
+.ph { overflow: hidden; }
+.ph svg, .ph img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.ph .chip { position: relative; z-index: 1; }
+.gallery .ph { aspect-ratio: auto; }
+.back { display: inline-block; margin-bottom: 18px; color: var(--teal-dark); text-decoration: none; font-size: .85rem; }
+section.after-search { padding-top: 56px; }
+@media (max-width: 580px) { .hero { min-height: 520px; padding-bottom: 100px; } }
+
+/* v3: journal, partners, header links */
+.site-header .wrap { flex-wrap: wrap; }
+.site-header .links { display: flex; gap: 20px; font-size: .85rem; margin-left: auto; order: 2; }
+.site-header .links a { text-decoration: none; opacity: .92; }
+.site-header .links a:hover { opacity: 1; text-decoration: underline; text-underline-offset: 4px; }
+.site-header .tg { display: flex; gap: 8px; order: 3; }
+.site-header .logo { order: 1; }
+@media (max-width: 640px) { .site-header .links { order: 4; width: 100%; margin: 0; gap: 22px; padding-top: 2px; } }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 26px; }
+.chip-f { text-decoration: none; border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px; font-size: .82rem; color: var(--ink); }
+.chip-f.on { background: var(--teal); border-color: var(--teal); color: #fff; }
+.article { max-width: 700px; margin: 0 auto; }
+.article h1 { font-size: clamp(1.9rem, 5vw, 2.8rem); margin: 10px 0 12px; }
+.article p.txt { font-size: 1.05rem; line-height: 1.85; margin: 0 0 18px; }
+.article .hero-img { margin: 22px 0 28px; border-radius: var(--radius); overflow: hidden; }
+.article .hero-img .ph { aspect-ratio: 16 / 9; }
+.block { margin-top: 48px; }
+.block h3 { margin-bottom: 16px; font-size: 1.3rem; font-weight: 300; }
+.perk-box { background: var(--teal-soft); border-radius: var(--radius); padding: 18px 20px; margin: 20px 0; }
+.perk-box .brand { display: block; margin-bottom: 4px; }
+.perk-box p { font-size: 1.05rem; }
+.seo-note { margin-top: 36px; font-size: .75rem; color: var(--muted); border-top: 1px dashed var(--line); padding-top: 12px; }
+.seo-note code { font-family: ui-monospace, Menlo, monospace; color: var(--teal-dark); word-break: break-all; }
+.mini-list { display: grid; gap: 10px; }
+.mini { display: flex; justify-content: space-between; gap: 12px; align-items: center; text-decoration: none; border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; font-size: .92rem; }
+.mini:hover { border-color: var(--teal); }
+.mini .k { font-size: .7rem; text-transform: uppercase; letter-spacing: .08em; color: var(--teal-dark); font-weight: 600; }
+.mini .s { color: var(--muted); font-size: .82rem; }
+.join { border: 1px solid var(--line); border-radius: 18px; padding: 24px; display: grid; gap: 12px; max-width: 560px; }
+.join .field { display: block; }
+.card .perk-line { margin-top: 6px; font-size: .82rem; color: var(--teal-dark); font-weight: 500; }
+
+/* ===== minimal: putih + teal, foto sebagai bintang, oranye hanya aksen kecil ===== */
+:root { --orange: #f26a21; --pop: none; --radius: 14px; }
+body { background: #fff; }
+#site-header { background: transparent; position: absolute; left: 0; right: 0; top: 0; z-index: 5; }
+.card { border: 0; box-shadow: none; border-radius: 14px; background: #fff; overflow: hidden; }
+.card:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(0,40,50,.12); }
+.card .body { padding: 14px 14px 16px; }
+.ph { border-radius: 14px; }
+.ph .chip { background: rgba(255,255,255,.92); color: var(--ink); border: 0; border-radius: 999px; letter-spacing: .14em; }
+.btn { border: 0; box-shadow: none; background: var(--orange); color: #fff; border-radius: 999px; padding: 13px 26px; font-weight: 600; }
+.btn:hover { background: var(--ink); }
+.btn.ghost { background: transparent; color: var(--ink); border: 1px solid var(--ink); }
+.btn.ghost:hover { background: var(--ink); color: #fff; }
+.search { border: 0; box-shadow: 0 16px 40px rgba(0,40,50,.16); border-radius: 18px; }
+.hero { background: #12323a; color: #fff; padding: 220px 0 120px; min-height: 620px; display: flex; align-items: flex-end; position: relative; overflow: hidden; }
+.hero svg.bg { display: none; }
+.hero::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(180deg, rgba(8,28,34,.55) 0%, rgba(8,28,34,.15) 38%, rgba(8,28,34,.72) 100%); }
+.hero::after { display: none; }
+.hero .hero-grid { position: static; display: block; width: 100%; }
+.hero-copy { position: relative; z-index: 2; }
+.hero-photo { position: absolute; inset: 0; z-index: 0; width: 100%; transform: none; border: 0; border-radius: 0; box-shadow: none; background: none; }
+.hero-photo img { display: block; width: 100%; height: 100%; aspect-ratio: auto; object-fit: cover; object-position: center 55%; }
+.hero-copy .eyebrow { font-size: .72rem; letter-spacing: .22em; text-transform: uppercase; font-weight: 500; opacity: .9; margin: 0 0 14px; }
+.hero h1 { font-weight: 600; text-shadow: none; max-width: 14ch; color: #fff; line-height: 1.08; }
+.hero p.sub { text-shadow: none; font-weight: 400; color: #fff; opacity: .95; max-width: 30rem; }
+.teaser { background: var(--teal); border: 0; box-shadow: none; border-radius: 20px; }
+.teaser .btn { background: #fff; color: var(--ink); }
+.chip-f.on { background: var(--ink); border-color: var(--ink); }
+.line-h { grid-column: 1 / -1; display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; margin-top: 14px; }
+.line-h h3 { font-size: 1.1rem; letter-spacing: .2em; background: none; border: 0; padding: 0; box-shadow: none; font-weight: 600; }
+.tbc { justify-self: start; font-size: .66rem; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; background: none; border: 1px solid var(--line); padding: 2px 10px; border-radius: 999px; color: var(--muted); }
+.soft { background: var(--teal-soft); }
+.step .n { background: var(--teal); color: #fff; }
+.gallery .ph img { object-fit: cover; }
+/* ===== teal = warna brand Nites.at; oranye interior tidak dipakai di UI ===== */
+#site-header, .site-header { position: static; background: var(--teal); }
+.hero { padding: 90px 0 120px; min-height: 560px; }
+.hero::before { background: linear-gradient(180deg, rgba(0,110,132,.45) 0%, rgba(0,110,132,.12) 40%, rgba(0,92,112,.82) 100%); }
+.btn { background: var(--teal); color: #fff; }
+.btn:hover { background: var(--teal-dark); }
+.btn.ghost { background: transparent; color: var(--teal-dark); border: 1px solid var(--teal); }
+.btn.ghost:hover { background: var(--teal); color: #fff; }
+.ph .chip { background: var(--teal); color: #fff; }
+.chip-f.on { background: var(--teal); border-color: var(--teal); color: #fff; }
+.line-h h3 { color: var(--teal-dark); }
+.line-h h3::after { content: ""; display: block; width: 32px; height: 3px; background: var(--teal); margin-top: 6px; }
+.teaser { background: var(--teal); }
+.teaser .btn { background: #fff; color: var(--teal-dark); }
+.card .price b { color: var(--teal-dark); }
+.search .btn { background: var(--teal); }
+.soft { background: var(--teal-soft); }
+.step .n { display: none; }
+.step .ic { color: var(--teal); width: 40px; height: 40px; margin-bottom: 14px; background: none; }
+.step .ic svg { display: block; }
+footer .flinks { display: flex; gap: 18px; flex-wrap: wrap; }
+footer .flinks a { color: var(--muted); text-decoration: none; }
+footer .flinks a:hover { color: var(--teal); }
+#shop-grid .ph { background: #fff; border: 1px solid var(--line); aspect-ratio: 1 / 1; }
+#shop-grid .ph img { object-fit: contain; }
+
+/* ROOM/HOME heading: minimal, no underline */
+.line-h h3::after { display: none; }
+.line-h h3 { letter-spacing: .14em; font-weight: 500; font-size: 1rem; }
+
+.units-wrap { display: grid; gap: 40px; }
+@media (min-width: 921px) { .grid.grid-2 { grid-template-columns: repeat(2, 1fr); } }
+.hero h1, .hero p { text-shadow: 0 2px 18px rgba(0,60,75,.55); }
+.hero::before { background: linear-gradient(90deg, rgba(0,70,88,.62) 0%, rgba(0,70,88,.25) 55%, rgba(0,70,88,0) 80%), linear-gradient(180deg, rgba(0,110,132,.35) 0%, rgba(0,110,132,.08) 40%, rgba(0,92,112,.8) 100%); }
+@media (max-width: 580px) { .mini-list .mini { flex-direction: column; align-items: flex-start; } .mini-list .mini > div:last-child { text-align: left !important; } }
+.mini-list:empty { display: none; }
+/* logo satu baris: nites.at */
+.logo { flex-direction: row; align-items: baseline; }
+.logo .top, .logo .bot { font-size: 1.45rem; }
+.site-header .wrap { padding-top: 12px; padding-bottom: 12px; }
+@media (max-width: 640px) { .site-header .wrap { row-gap: 8px; } .site-header .links { padding-top: 0; } .logo .top, .logo .bot { font-size: 1.35rem; } }
+
+/* ===== sistem radius: permukaan 16px, kontrol & tag 10px ===== */
+:root { --r-surface: 16px; --r-ctl: 10px; }
+.card, .ph, .gallery .ph, #shop-grid .ph, .search, .teaser, .mini, .book, .perk-box, .note { border-radius: var(--r-surface); }
+.btn, .btn.ghost, .search input, .search select, .field input, .field select, input, select, textarea,
+.toggle, .chip-f, .tbc, .ph .chip { border-radius: var(--r-ctl); }
+.ph .chip { letter-spacing: .1em; }
+
+/* ===== header: menu lebar sama, toggle lebih kecil ===== */
+.site-header .wrap { gap: 10px 14px; }
+.site-header .links { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 0; margin-left: auto; padding: 0; border: 1px solid rgba(255,255,255,.45); border-radius: var(--r-ctl); overflow: hidden; font-size: .82rem; }
+.site-header .links a { text-align: center; padding: 7px 18px; opacity: 1; white-space: nowrap; text-decoration: none; }
+.site-header .links a + a { border-left: 1px solid rgba(255,255,255,.3); }
+.site-header .links a:hover { background: rgba(255,255,255,.16); text-decoration: none; }
+.site-header .tg { gap: 6px; }
+.toggle { border-color: rgba(255,255,255,.45); }
+.toggle button { padding: 3px 9px; font-size: .68rem; letter-spacing: .03em; }
+@media (max-width: 640px) {
+  .site-header .links { order: 4; width: 100%; margin: 0; }
+  .site-header .links a { padding: 9px 2px; font-size: .84rem; }
+}
+.site-header .links a { height: 30px; display: flex; align-items: center; justify-content: center; padding: 0 18px; }
+.toggle button { height: 28px; padding: 0 10px; }
+@media (max-width: 640px) { .site-header .links a { height: 38px; padding: 0 2px; } }
+
+/* ===== booking flow bertahap ===== */
+.book form { display: grid; gap: 12px; }
+.stepbar { display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid var(--line); border-radius: var(--r-ctl); overflow: hidden; font-size: .78rem; font-weight: 600; letter-spacing: .02em; }
+.stepbar span { text-align: center; padding: 8px 4px; color: var(--muted); }
+.stepbar span + span { border-left: 1px solid var(--line); }
+.stepbar .on { background: var(--teal); color: #fff; }
+.stepbar .past { background: var(--teal-soft); color: var(--teal-dark); }
+.book h4 { font-size: .72rem; text-transform: uppercase; letter-spacing: .1em; color: var(--teal-dark); margin-top: 6px; }
+.xrow { display: flex; align-items: center; gap: 12px; border: 1px solid var(--line); border-radius: var(--r-ctl); padding: 8px 10px; cursor: pointer; }
+.xrow.on { border-color: var(--teal); background: var(--teal-soft); }
+.xrow input { accent-color: var(--teal); width: 18px; height: 18px; flex: none; }
+.xrow img, .xrow .xph { width: 52px; height: 52px; border-radius: var(--r-ctl); object-fit: cover; flex: none; background: var(--teal-soft); }
+.xrow .xt { display: grid; gap: 2px; min-width: 0; flex: 1; font-size: .9rem; }
+.xrow .xt b { font-weight: 600; }
+.xrow .s { color: var(--muted); font-size: .78rem; line-height: 1.3; }
+.xrow .xp { font-size: .82rem; font-weight: 600; color: var(--teal-dark); flex: none; text-align: right; }
+.btnrow { display: grid; grid-template-columns: 1fr 2fr; gap: 10px; }
+.trip { display: grid; gap: 10px; margin-top: 18px; }
+.ok-note { color: var(--teal-dark); font-weight: 600; }
+.xrow .xp { text-align: left; margin-top: 2px; }
+.xrow { align-items: flex-start; }
+.xrow input { margin-top: 2px; }
+
+.qty { display: inline-flex; align-items: center; gap: 10px; margin-top: 6px; }
+.qty button { width: 28px; height: 28px; border-radius: var(--r-ctl); border: 1px solid var(--line); background: #fff; font-size: 1rem; line-height: 1; cursor: pointer; color: var(--teal-dark); }
+.qty b { min-width: 16px; text-align: center; font-size: .9rem; }
+
+.opts { display: flex; gap: 6px; margin-top: 6px; flex-wrap: wrap; }
+.opts button { border: 1px solid var(--line); background: #fff; border-radius: var(--r-ctl); padding: 4px 10px; font-size: .78rem; cursor: pointer; color: var(--ink); }
+.opts button.on { background: var(--teal); border-color: var(--teal); color: #fff; }
+
+/* tidy-up (no layout change) */
+@media (max-width: 820px) {
+  .search > div:nth-child(3) { grid-column: 1 / -1; }
+  .hero::before { background: linear-gradient(90deg, rgba(0,70,88,.6) 0%, rgba(0,70,88,.38) 70%, rgba(0,70,88,.2) 100%), linear-gradient(180deg, rgba(0,110,132,.35) 0%, rgba(0,110,132,.1) 38%, rgba(0,92,112,.85) 100%); }
+}
+section.after-perks { padding-top: 0; }
+
+/* mobile: Perks, Shop and Trips in two columns */
+@media (max-width: 560px) {
+  #perk-pkg, #perk-food, #perk-stay, #perk-transport, #perk-partners, #shop-grid, #act-grid { grid-template-columns: 1fr 1fr; gap: 14px 12px; }
+  :is(#perk-pkg, #perk-food, #perk-stay, #perk-transport, #perk-partners, #shop-grid, #act-grid) .card .body { padding: 12px 12px 14px; gap: 3px; }
+  :is(#perk-pkg, #perk-food, #perk-stay, #perk-transport, #perk-partners, #shop-grid, #act-grid) .card h3 { font-size: .92rem; line-height: 1.25; }
+  :is(#perk-pkg, #perk-food, #perk-stay, #perk-transport, #perk-partners, #shop-grid, #act-grid) .card p { font-size: .76rem !important; line-height: 1.35; }
+  :is(#perk-pkg, #perk-food, #perk-stay, #perk-transport, #perk-partners, #shop-grid, #act-grid) .card .price { font-size: .72rem; margin-top: 4px; }
+  :is(#perk-pkg, #perk-food, #perk-stay, #perk-transport, #perk-partners, #shop-grid, #act-grid) .card .price b { font-size: .92rem; }
+  :is(#perk-pkg, #perk-food, #perk-stay, #perk-transport, #perk-partners, #shop-grid, #act-grid) .card .meta { font-size: .7rem; }
+  :is(#perk-pkg, #perk-food, #perk-stay, #perk-transport, #perk-partners, #shop-grid, #act-grid) .card .perk-line { font-size: .74rem; }
+  :is(#perk-pkg, #perk-food, #perk-stay, #perk-transport, #perk-partners, #shop-grid, #act-grid) .tbc { font-size: .56rem; padding: 2px 7px; letter-spacing: .04em; }
+}
+.price .u, .xp .u { white-space: nowrap; }
+
+/* airbnb-style minimal cards (Perks / Shop / Trips) */
+#act-grid .ph .chip { display: none; }
+.tbc-page { display: none; }
+@media (max-width: 560px) {
+  .tbc-page { display: inline-block; margin: 10px 0 0; }
+  :is(#perk-pkg, #perk-food, #perk-stay, #perk-transport, #perk-partners, #shop-grid, #act-grid) { align-items: start; }
+  :is(#perk-pkg, #perk-food, #perk-stay, #perk-transport, #perk-partners, #shop-grid, #act-grid) .card .body { display: flex; flex-direction: column; gap: 2px; padding: 12px 12px 14px; }
+  :is(#perk-pkg, #perk-food, #perk-stay, #perk-transport, #perk-partners, #shop-grid, #act-grid) .card .body > p,
+  :is(#perk-pkg, #perk-food, #perk-stay, #perk-transport, #perk-partners, #shop-grid, #act-grid) .card .body .tbc,
+  :is(#perk-pkg, #perk-food, #perk-stay, #perk-transport, #perk-partners, #shop-grid, #act-grid) .card .body .perk-line,
+  :is(#perk-pkg, #perk-food, #perk-stay, #perk-transport, #perk-partners, #shop-grid, #act-grid) .card .price .fr { display: none; }
+  :is(#perk-pkg, #perk-food, #perk-stay, #perk-transport, #perk-partners, #shop-grid, #act-grid) .card h3 { order: 1; font-size: .9rem; font-weight: 600; line-height: 1.25; min-height: 2.5em; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  :is(#perk-pkg, #perk-food, #perk-stay, #perk-transport, #perk-partners, #shop-grid, #act-grid) .card .meta { order: 2; font-size: .74rem; color: var(--muted); }
+  :is(#perk-pkg, #perk-food, #perk-stay, #perk-transport, #perk-partners, #shop-grid, #act-grid) .card .price { order: 3; margin-top: 3px; font-size: .78rem; white-space: nowrap; }
+  :is(#perk-pkg, #perk-food, #perk-stay, #perk-transport, #perk-partners, #shop-grid, #act-grid) .card .price b { font-size: .86rem; color: var(--ink); }
+  #perk-partners .card h3, #shop-grid .card h3 { min-height: 0; }
+}
+
+.mapbox { border-radius: var(--r-surface); overflow: hidden; aspect-ratio: 16 / 9; background: #e9f3f6; margin-bottom: 10px; }
+.mapbox svg, .mapbox iframe { width: 100%; height: 100%; display: block; border: 0; }
+
+/* category chips (button variant) */
+.cats { margin: 0 0 18px; }
+.cats .chip-f { background: #fff; font: inherit; font-size: .82rem; cursor: pointer; }
+.cats .chip-f.on { background: var(--ink); border-color: var(--ink); color: #fff; }
+
+.cats .chip-f { display: inline-flex; align-items: center; gap: 8px; padding: 9px 14px; }
+.cats .chip-f .ci { flex: none; }
+@media (max-width: 640px) {
+  .cats { gap: 10px; }
+  .cats .chip-f { padding: 11px; width: 46px; height: 46px; justify-content: center; border-radius: 999px; }
+  .cats .chip-f .ct { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+}
+
+/* booking mode: per night / transit */
+.modebar { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+.modebar button { text-align: left; border: 1.5px solid var(--line, #dfe7ea); background: #fff; border-radius: 12px; padding: 10px 12px; cursor: pointer; font: inherit; color: var(--ink); display: grid; gap: 2px; }
+.modebar button b { font-weight: 600; font-size: .95rem; }
+.modebar button span { font-size: .75rem; color: var(--muted); line-height: 1.3; }
+.modebar button.on { border-color: var(--teal); background: var(--teal-soft); }
+.tp { font-size: .8rem; color: var(--muted); }
+.book .price-line .tp { margin-left: 2px; }
+
+
+/* PREORDER */
+.xrow.pre { flex-wrap: wrap; }
+.xrow.pre .xl { display: flex; align-items: flex-start; gap: 12px; flex: 1 1 100%; cursor: pointer; }
+.xrow .pf { flex: 1 1 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 2px 0 2px 30px; }
+.xrow .pfield { display: block; min-width: 0; }
+.xrow .pfield i { display: block; font-style: normal; font-size: .7rem; color: var(--muted); margin-bottom: 2px; }
+.xrow .pfield select { width: 100%; font: inherit; font-size: .85rem; padding: 7px 8px; border: 1px solid var(--line); border-radius: var(--r-ctl); background: #fff; }
+.xrow .pfield .qty { margin-top: 2px; }
+.xrow .ph2 { flex: 1 1 100%; margin: 0 0 0 30px; }
+.pre-t { margin: 6px 0 2px; }
+.pre-opt { font-size: .66rem; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; background: var(--teal-soft); color: var(--teal-dark); padding: 2px 8px; border-radius: 999px; vertical-align: middle; margin-left: 4px; }
+.pre-all { margin: 10px 0; width: 100%; }
+.presum { margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--line); font-size: .85rem; display: grid; gap: 4px; }
+.presum .pst { display: inline-block; font-size: .66rem; font-weight: 600; background: #fff3d6; color: #8a5a00; padding: 1px 7px; border-radius: 999px; margin-left: 4px; white-space: nowrap; }
+.roomtime { margin-top: 14px; }
+@media (max-width: 760px) { :is(#perk-pkg, #perk-stay, #perk-transport) .card h3 { min-height: 0; } }
+.xrow .pfull { grid-column: 1 / -1; }
+.xrow .pfield input[type=text] { width: 100%; font: inherit; font-size: .85rem; padding: 7px 8px; border: 1px solid var(--line); border-radius: var(--r-ctl); background: #fff; }
+.xrow .pupg { display: flex; gap: 8px; align-items: center; font-size: .85rem; cursor: pointer; }
+</style>
+<div id="app"></div>
+<template id="tpl-home">
+<header id="site-header"></header>
+<main>
+<div class="hero">
+  <div class="bg" id="hero-art" style="display:contents"></div>
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <h1 data-i18n="hero.title"></h1>
+      <p class="sub" data-i18n="hero.sub"></p>
+    </div>
+    <div class="hero-photo"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="sky-soon" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#06394a"/><stop offset="1" stop-color="#0097b1"/></linearGradient><radialGradient id="glow-soon"><stop offset="0" stop-color="#ffd9a0" stop-opacity=".85"/><stop offset="1" stop-color="#ffd9a0" stop-opacity="0"/></radialGradient></defs><rect width="400" height="300" fill="#eef4f5"/><g transform="translate(200 128)" fill="none" stroke="#0097b1" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M-52 4l52 -46 52 46"/><path d="M-38 -6v50h76v-50"/><path d="M-10 44v-26h20v26"/></g><text x="200" y="250" text-anchor="middle" font-family="Montserrat, sans-serif" font-size="11" font-weight="500" letter-spacing="3" fill="#5f7a82">PHOTO COMING SOON</text></svg></div>
+  </div>
+</div>
+<div class="search-wrap"><div class="wrap">
+  <form class="search" id="search">
+    <div><label for="ci" data-i18n="search.checkin"></label><input type="date" id="ci"></div>
+    <div><label for="co" data-i18n="search.checkout"></label><input type="date" id="co"></div>
+    <div><label for="gs" data-i18n="search.guests"></label><select id="gs"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></div>
+    <button class="btn" type="submit" data-i18n="search.go"></button>
+  </form>
+</div></div>
+
+<section id="stays" class="after-search"><div class="wrap">
+  <div class="sec-head"><h2 data-i18n="stays.title"></h2><p class="muted" data-i18n="stays.sub"></p></div>
+  <div id="cats" class="chips cats"></div>
+  <div id="units" class="units-wrap"></div>
+</div></section>
+
+<section class="soft"><div class="wrap">
+  <div class="sec-head"><h2 data-i18n="how.title"></h2></div>
+  <div class="steps">
+    <div class="step"><div class="ic"><svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="1.5"/><circle cx="9" cy="9" r="1.6"/><path d="M4 17l5-5 4 4 3-3 4 4"/></svg></div><h3 data-i18n="how.1.t"></h3><p data-i18n="how.1.d"></p></div>
+    <div class="step"><div class="ic"><svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5 5-2z"/></svg></div><h3 data-i18n="how.2.t"></h3><p data-i18n="how.2.d"></p></div>
+    <div class="step"><div class="ic"><svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg></div><h3 data-i18n="how.3.t"></h3><p data-i18n="how.3.d"></p></div>
+    <div class="step"><div class="ic"><svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></div><h3 data-i18n="how.4.t"></h3><p data-i18n="how.4.d"></p></div>
+    <div class="step"><div class="ic"><svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7.5" cy="15.5" r="4.5"/><path d="M10.7 12.3L21 2M16 7l3 3M14 9l2 2"/></svg></div><h3 data-i18n="how.5.t"></h3><p data-i18n="how.5.d"></p></div>
+    <div class="step"><div class="ic"><svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4M9 15l2 2 4-4"/></svg></div><h3 data-i18n="how.6.t"></h3><p data-i18n="how.6.d"></p></div>
+  </div></div>
+</section>
+
+<section><div class="wrap">
+  <div class="sec-head"><h2 data-i18n="j.home"></h2></div>
+  <div class="grid" id="home-posts"></div>
+  <p style="margin-top:22px"><a class="btn ghost" href="#" data-route="perks" data-i18n="perks.home.cta"></a></p>
+</div></section>
+
+<section class="after-perks"><div class="wrap">
+  <div class="teaser"><h2 data-i18n="perks.teaser.t"></h2><p data-i18n="perks.teaser.d" style="max-width:34rem;opacity:.95"></p><a class="btn" href="#" data-route="shop" data-i18n="perks.teaser.cta"></a></div>
+</div></section>
+</main>
+<footer id="site-footer"></footer>
+</template>
+<template id="tpl-unit">
+<header id="site-header"></header>
+<main><div class="wrap" style="padding-top:26px;padding-bottom:72px"><div id="unit"></div></div></main>
+<footer id="site-footer"></footer>
+</template>
+<template id="tpl-perks">
+<header id="site-header"></header>
+<main>
+<section><div class="wrap">
+  <a class="back" href="#" data-route="home">&larr; <span data-i18n="nav.back"></span></a>
+  <div class="sec-head"><h1 data-i18n="perks.title"></h1><p class="muted" data-i18n="perks.sub"></p></div>
+  <h3 style="margin-bottom:14px" data-i18n="pre.g.pkg"></h3>
+  <div class="grid" id="perk-pkg"></div>
+  <h3 style="margin:40px 0 14px" data-i18n="pre.g.stay"></h3>
+  <div class="grid" id="perk-stay"></div>
+  <h3 style="margin:40px 0 14px" data-i18n="pre.g.transport"></h3>
+  <div class="grid" id="perk-transport"></div>
+  <h3 style="margin:40px 0 6px" data-i18n="perks.partners"></h3><p class="muted" style="margin-bottom:14px" data-i18n="perks.partners.d"></p><div class="grid" id="perk-partners"></div>
+  <div class="teaser" style="margin-top:40px"><h2 data-i18n="perks.guide"></h2><p data-i18n="perks.guide.d" style="max-width:34rem"></p><p style="opacity:.85;font-size:.9rem" data-i18n="perks.guide.soon"></p></div>
+</div></section>
+</main>
+<footer id="site-footer"></footer>
+</template>
+<template id="tpl-journal">
+<header id="site-header"></header>
+<main><div class="wrap" style="padding-top:26px;padding-bottom:72px"><div id="view"></div></div></main>
+<footer id="site-footer"></footer>
+</template>
+<template id="tpl-post">
+<header id="site-header"></header>
+<main><div class="wrap" style="padding-top:26px;padding-bottom:72px"><div id="view"></div></div></main>
+<footer id="site-footer"></footer>
+</template>
+<template id="tpl-activity">
+<header id="site-header"></header>
+<main><div class="wrap" style="padding-top:26px;padding-bottom:72px"><div id="view"></div></div></main>
+<footer id="site-footer"></footer>
+</template>
+<template id="tpl-activities">
+<header id="site-header"></header>
+<main>
+<section><div class="wrap"><div class="sec-head"><h1 data-i18n="act.title"></h1><p class="muted" data-i18n="act.sub"></p></div><div class="grid" id="act-grid"></div></div></section>
+</main>
+<footer id="site-footer"></footer>
+</template>
+<template id="tpl-shop">
+<header id="site-header"></header>
+<main>
+<section><div class="wrap"><div class="sec-head"><h1 data-i18n="shop.title"></h1><p class="muted" data-i18n="shop.sub"></p></div><div class="grid" id="shop-grid"></div></div></section>
+</main>
+<footer id="site-footer"></footer>
+</template>
+<template id="tpl-partnership">
+<header id="site-header"></header>
+<main>
+<section><div class="wrap"><div class="join">
+    <h1 data-i18n="pt.title"></h1><p class="muted" data-i18n="pt.sub"></p>
+    <form id="join-form" style="display:grid;gap:12px">
+      <div class="field"><label for="jt" data-i18n="p.join.type"></label><select id="jt"><option value="creator" data-i18n="pt.t.creator"></option><option value="host" data-i18n="pt.t.host"></option><option value="owner" data-i18n="pt.t.owner"></option></select></div>
+      <div class="field"><label for="jn" data-i18n="p.join.name"></label><input id="jn"></div>
+      <div class="field"><label for="jc" data-i18n="pt.contact"></label><input id="jc"></div>
+      <div class="field"><label for="jl" data-i18n="p.join.link"></label><input id="jl"></div>
+      <div class="field"><label for="jw" data-i18n="p.join.what"></label><input id="jw"></div>
+      <button class="btn" type="submit" data-i18n="p.join.go"></button>
+    </form></div></div></section>
+</main>
+<footer id="site-footer"></footer>
+</template>
+<script>window.NITES_SPA = true; window.NITES_DATA = {"_note": "Catatan internal. ROOM: Taman Melati dari Rp300K (Sinema, Klise, Dingdong, Komik), Mataram City dari Rp400K (Irama Rp400K, Pariwara Rp450K); harga = tarif dasar per malam (weekday), Fri-Sat dan high season naik lewat Dynamic Rate. Transit 6 jam flat Rp225K, pilot di Sinema dan Dingdong (Taman Melati), hanya lewat app (tidak ke OTA). HOME = Pendowoharjo (dasar Rp615K, blended ADR plan Rp650K) dan Merapi Hills (dasar Rp520K, blended Rp550K), full furnished. Singgah dan Beranda disimpan di _parked. Foto = referensi AI, bukan janji konstruksi; poster bermerek asli wajib diganti sebelum publik. Activities are Nites.at-hosted experiences; prices and hosts are placeholders (tbc) until confirmed. Add-on prices, partner names and discounts are placeholders (tbc).", "units": [{"slug": "sinema", "type": "apartment", "line": "room", "area": "Taman Melati, Sinduadi", "inventory": 1, "maxGuests": 2, "bedrooms": 1, "priceIDR": 300000, "touchstay": "", "tbc": true, "theme": "movie", "photo": "", "photos": ["", "", ""], "name": {"en": "Sinema", "id": "Sinema"}, "tagline": {"en": "Indonesian cinema, after dark.", "id": "Sinema Indonesia, selepas gelap."}, "story": {"en": "Classic Indonesian film posters and one cinema collectible, on top of a calm modern bedroom.", "id": "Poster film klasik Indonesia dan satu koleksi sinema, di atas kamar modern yang tenang."}, "amenities": ["wifi", "ac", "tv", "kettle", "kitchenette", "blackout", "keyless"], "geo": {"lat": -7.75, "lng": 110.359, "tbc": true}, "transit": true, "property": "taman-melati", "transitIDR": 225000}, {"slug": "pariwara", "type": "apartment", "line": "room", "area": "Mataram City, Sleman", "inventory": 1, "maxGuests": 2, "bedrooms": 1, "priceIDR": 450000, "touchstay": "", "tbc": true, "theme": "ads", "photo": "", "photos": ["", "", ""], "name": {"en": "Pariwara", "id": "Pariwara"}, "tagline": {"en": "Old Indonesian ads, new comfort.", "id": "Iklan jadul Indonesia, kenyamanan masa kini."}, "story": {"en": "Vintage ad posters, retro typography and packaging as accents. Tea, coffee and snacks from the good old days.", "id": "Poster iklan jadul, tipografi retro, dan kemasan sebagai aksen. Teh, kopi, dan jajanan zaman dulu."}, "amenities": ["wifi", "ac", "tv", "kettle", "kitchenette", "blackout", "keyless"], "geo": {"lat": -7.7225, "lng": 110.3705, "tbc": true}, "transit": false, "property": "mataram-city"}, {"slug": "dingdong", "type": "apartment", "line": "room", "area": "Taman Melati, Sinduadi", "inventory": 1, "maxGuests": 2, "bedrooms": 1, "priceIDR": 325000, "touchstay": "", "tbc": true, "theme": "game", "photo": "", "photos": ["", "", ""], "name": {"en": "Dingdong", "id": "Dingdong"}, "tagline": {"en": "Press start.", "id": "Tekan start."}, "story": {"en": "A playable retro console and a few graphic prints. Everything else stays calm and modern.", "id": "Konsol retro yang bisa dimainkan dan beberapa cetakan grafis. Sisanya tetap tenang dan modern."}, "amenities": ["wifi", "ac", "tv", "kettle", "kitchenette", "blackout", "keyless"], "geo": {"lat": -7.75, "lng": 110.359, "tbc": true}, "transit": true, "property": "taman-melati", "transitIDR": 225000}, {"slug": "komik", "type": "apartment", "line": "room", "area": "Taman Melati, Sinduadi", "inventory": 1, "maxGuests": 2, "bedrooms": 1, "priceIDR": 350000, "touchstay": "", "tbc": true, "theme": "comic", "photo": "", "photos": ["", "", ""], "name": {"en": "Komik", "id": "Komik"}, "tagline": {"en": "Panels on the wall.", "id": "Panel komik di dinding."}, "story": {"en": "Vintage comic covers, illustrations and graphic panels, kept to a few well-chosen pieces.", "id": "Sampul komik jadul, ilustrasi, dan panel grafis, hanya beberapa karya pilihan."}, "amenities": ["wifi", "ac", "tv", "kettle", "kitchenette", "blackout", "keyless"], "geo": {"lat": -7.75, "lng": 110.359, "tbc": true}, "transit": false, "property": "taman-melati"}, {"slug": "klise", "type": "apartment", "line": "room", "area": "Taman Melati, Sinduadi", "inventory": 1, "maxGuests": 2, "bedrooms": 1, "priceIDR": 325000, "touchstay": "", "tbc": true, "theme": "analog", "photo": "", "photos": ["", "", ""], "name": {"en": "Klise", "id": "Klise"}, "tagline": {"en": "Film, light and a good camera.", "id": "Film, cahaya, dan kamera yang bagus."}, "story": {"en": "Film photography, an analog camera and classic prints for a slower kind of stay.", "id": "Fotografi film, kamera analog, dan cetakan klasik untuk menginap yang lebih pelan."}, "amenities": ["wifi", "ac", "tv", "kettle", "kitchenette", "blackout", "keyless"], "geo": {"lat": -7.75, "lng": 110.359, "tbc": true}, "transit": false, "property": "taman-melati"}, {"slug": "irama", "type": "apartment", "line": "room", "area": "Mataram City, Sleman", "inventory": 1, "maxGuests": 2, "bedrooms": 1, "priceIDR": 400000, "touchstay": "", "tbc": true, "theme": "music", "photo": "", "photos": ["", "", ""], "name": {"en": "Irama", "id": "Irama"}, "tagline": {"en": "A home with a soundtrack.", "id": "Rumah dengan soundtrack."}, "story": {"en": "Vinyl and audio culture with a practical listening setup. Sound that works, not just decor.", "id": "Budaya piringan hitam dan audio dengan perangkat dengar yang berfungsi. Suara yang jalan, bukan sekadar dekor."}, "amenities": ["wifi", "ac", "tv", "kettle", "kitchenette", "blackout", "keyless"], "geo": {"lat": -7.7225, "lng": 110.3705, "tbc": true}, "transit": false, "property": "mataram-city"}, {"slug": "merapi-hills", "type": "villa", "line": "home", "area": "Pakem", "inventory": 1, "maxGuests": 4, "bedrooms": 2, "priceIDR": 520000, "touchstay": "", "tbc": true, "theme": "pakem", "photo": "", "photos": ["", ""], "name": {"en": "Merapi Hills", "id": "Merapi Hills"}, "tagline": {"en": "A fully furnished house on Merapi's slopes.", "id": "Rumah full furnished di lereng Merapi."}, "story": {"en": "Two bedrooms, a real kitchen and room to spread out. A modern home with a few retro touches.", "id": "Dua kamar tidur, dapur sungguhan, dan ruang untuk bersantai. Rumah modern dengan sedikit sentuhan retro."}, "amenities": ["wifi", "ac", "tv", "kettle", "kitchenette", "blackout", "keyless", "terrace"], "geo": {"lat": -7.6597, "lng": 110.4222, "tbc": true}, "transit": false, "property": "merapi-hills"}, {"slug": "pendowoharjo", "type": "homestay", "line": "home", "area": "Pendowoharjo, Sewon", "inventory": 1, "maxGuests": 4, "bedrooms": 2, "priceIDR": 615000, "touchstay": "", "tbc": true, "theme": "palagan", "photo": "", "photos": ["", ""], "name": {"en": "Pendowoharjo", "id": "Pendowoharjo"}, "tagline": {"en": "A fully furnished house, move-in ready.", "id": "Rumah full furnished, siap huni."}, "story": {"en": "Two bedrooms with parking, close to cafés and the road north.", "id": "Dua kamar tidur dengan parkir, dekat kafe dan jalan ke utara."}, "amenities": ["wifi", "ac", "tv", "kettle", "kitchenette", "blackout", "keyless"], "geo": {"lat": -7.72, "lng": 110.364, "tbc": true}, "transit": false, "property": "pendowo"}], "perks": [{"id": "breakfast-in-room", "priceIDR": 40000, "tbc": true, "name": {"en": "Breakfast in bed", "id": "Sarapan di tempat tidur"}, "desc": {"en": "Local breakfast, brought to your bedside.", "id": "Sarapan lokal, diantar sampai samping tempat tidur."}, "photo": "", "group": "room", "per": "pax"}, {"id": "spa-in-room", "priceIDR": 125000, "tbc": true, "name": {"en": "Spa in room", "id": "Spa di kamar"}, "desc": {"en": "A therapist comes to you.", "id": "Terapis datang ke kamarmu."}, "photo": "", "group": "room", "per": "pax"}, {"id": "dinner-in-room", "priceIDR": 85000, "tbc": true, "name": {"en": "Private dinner", "id": "Makan malam privat"}, "desc": {"en": "A set menu per person, served in your room.", "id": "Menu set, disajikan di kamarmu."}, "photo": "", "group": "room", "per": "pax"}, {"id": "movie-night", "priceIDR": 85000, "tbc": true, "name": {"en": "Movie night", "id": "Malam film"}, "desc": {"en": "Popcorn, nostalgic snacks and a cosy blanket for a film night in your room.", "id": "Popcorn, jajanan nostalgia, dan selimut hangat untuk malam film di kamarmu."}, "group": "room", "photo": "", "per": "set"}, {"id": "celebration-decoration", "priceIDR": 200000, "tbc": true, "name": {"en": "Celebration decoration", "id": "Dekorasi perayaan"}, "desc": {"en": "Balloons, flowers and a cake tray for birthdays, anniversaries and other special moments.", "id": "Balon, bunga, dan nampan kue untuk ulang tahun, anniversary, dan momen spesial lainnya."}, "photo": "", "group": "room", "per": "set"}, {"id": "laundry", "priceIDR": 50000, "tbc": true, "name": {"en": "Express laundry (3 kg)", "id": "Laundry ekspres (3 kg)"}, "desc": {"en": "One 3 kg package, washed, folded and back at your door the same day.", "id": "Satu paket 3 kg, dicuci, dilipat dan kembali ke pintumu di hari yang sama."}, "group": "room", "photo": "", "per": "pack"}, {"id": "early-checkin", "group": "time", "flowOnly": true, "priceIDR": 50000, "tbc": true, "name": {"en": "Early check-in", "id": "Check-in lebih awal"}, "desc": {"en": "Get in earlier than 14:00. Pick your time, subject to availability.", "id": "Masuk lebih awal dari jam 14:00. Pilih jamnya, tergantung ketersediaan."}, "per": "stay", "options": [{"priceIDR": 50000, "label": {"en": "From 12:00", "id": "Mulai 12:00"}}, {"priceIDR": 100000, "label": {"en": "From 10:00", "id": "Mulai 10:00"}}]}, {"id": "late-checkout", "group": "time", "flowOnly": true, "priceIDR": 50000, "tbc": true, "name": {"en": "Late check-out", "id": "Check-out lebih lambat"}, "desc": {"en": "Stay on past 12:00. Pick your time, subject to availability.", "id": "Tinggal lebih lama dari jam 12:00. Pilih jamnya, tergantung ketersediaan."}, "per": "stay", "options": [{"priceIDR": 50000, "label": {"en": "Until 14:00", "id": "Sampai 14:00"}}, {"priceIDR": 100000, "label": {"en": "Until 16:00", "id": "Sampai 16:00"}}]}, {"id": "picnic-to-go", "priceIDR": 125000, "tbc": true, "name": {"en": "Picnic to go", "id": "Piknik siap berangkat"}, "desc": {"en": "A ready-packed basket with a mat, snacks and drinks, for a riverside park or a hilltop.", "id": "Keranjang siap bawa berisi tikar, camilan, dan minuman, untuk taman tepi sungai atau bukit."}, "group": "addon", "photo": "", "per": "set"}, {"id": "car-tour", "priceIDR": 350000, "tbc": true, "name": {"en": "Car rental & tour", "id": "Sewa mobil & tur"}, "desc": {"en": "A car for a day around Yogyakarta.", "id": "Mobil seharian keliling Yogyakarta."}, "photo": "", "group": "addon", "per": "day"}, {"id": "motor", "priceIDR": 75000, "tbc": true, "name": {"en": "Motorbike rental", "id": "Sewa motor"}, "desc": {"en": "Delivered to your door.", "id": "Diantar ke pintumu."}, "photo": "", "group": "addon", "per": "day"}], "shop": [{"brand": "Nites.at", "name": {"en": "Kudapan", "id": "Kudapan"}, "desc": {"en": "Snacks, the sweets and crackers from your childhood.", "id": "Permen dan kerupuk dari masa kecil."}, "photo": ""}, {"brand": "Nites.at", "name": {"en": "Dolanan", "id": "Dolanan"}, "desc": {"en": "Handheld games, wind-up boats and more.", "id": "Game genggam, kapal-kapalan, dan lainnya."}, "photo": ""}, {"brand": "Nites.at", "name": {"en": "Dekor", "id": "Dekor"}, "desc": {"en": "The lamps and flower vases that light up your room.", "id": "Lampu dan vas bunga yang mempercantik kamarmu."}, "photo": ""}, {"brand": "Nites.at", "name": {"en": "Rupa", "id": "Rupa"}, "desc": {"en": "Posters from the Sinema room.", "id": "Poster dari kamar Sinema."}, "photo": ""}, {"brand": "Nites.at", "name": {"en": "Pustaka", "id": "Pustaka"}, "desc": {"en": "Books and comics from your nightstand.", "id": "Buku dan komik dari meja samping tempat tidur."}, "photo": ""}, {"brand": "Kenami", "name": {"en": "Lelap", "id": "Lelap"}, "desc": {"en": "Pajamas, slippers and eye masks, yours to take home.", "id": "Piyama, sandal tidur, dan penutup mata, boleh dibawa pulang."}, "photo": ""}, {"brand": "Aroma Senja", "name": {"en": "Seduh", "id": "Seduh"}, "desc": {"en": "Superfood drinks: tubruk-style barley and coconut latte.", "id": "Superfood drinks: barley ala tubruk dan latte kelapa."}, "photo": ""}, {"brand": "Kerta", "name": {"en": "Ritual", "id": "Ritual"}, "desc": {"en": "Essential oil, journal and candle for the room you loved.", "id": "Minyak esensial, jurnal, dan lilin untuk kamar yang kamu suka."}, "photo": ""}, {"brand": "Nites.at", "name": {"en": "Bantal", "id": "Bantal"}, "desc": {"en": "A batik-print cushion, soft enough to take home.", "id": "Bantal bermotif batik, empuk untuk dibawa pulang."}, "photo": ""}, {"brand": "Nites.at", "name": {"en": "Saji", "id": "Saji"}, "desc": {"en": "Tablewear: plates, glasses and mugs like grandma's kitchen.", "id": "Tablewear: piring, gelas, dan cangkir seperti di dapur nenek."}, "photo": ""}], "areas": [{"id": "mlati", "name": "Mlati"}, {"id": "palagan", "name": "Palagan"}, {"id": "pakem", "name": "Pakem"}, {"id": "ngaglik", "name": "Ngaglik"}], "posts": [{"slug": "angkringan-after-dark", "unit": "mlati", "date": "2026-10-20", "read": 4, "stays": ["irama", "pariwara"], "title": {"en": "Angkringan after dark: a night-food crawl", "id": "Angkringan selepas gelap: jajan malam keliling"}, "excerpt": {"en": "Charcoal kettles, nasi kucing and strangers sharing a bench. How to do a Yogyakarta night the local way.", "id": "Teko di atas arang, nasi kucing, dan orang asing berbagi bangku. Cara menikmati malam Jogja ala warga."}, "body": {"en": ["Yogyakarta eats late and eats outside. From around seven, angkringan carts light their lamps along the roadside and the evening starts.", "Order a glass of hot tea from the kettle on the coals, then pick small parcels of rice and a few skewers. Prices are tiny, the portions are small, so you can keep going.", "Sit on the bench and talk to whoever is next to you. Walk back to your room afterwards, it is usually close."], "id": ["Yogyakarta makan larut dan makan di luar. Sekitar jam tujuh, gerobak angkringan menyalakan lampu di pinggir jalan dan malam pun dimulai.", "Pesan teh panas dari teko di atas bara, lalu ambil bungkusan nasi kecil dan beberapa tusuk sate. Harganya murah, porsinya kecil, jadi bisa lanjut terus.", "Duduk di bangku dan ngobrol dengan siapa pun di sebelahmu. Pulang ke kamar jalan kaki saja, biasanya dekat."]}, "photo": "", "topic": "food", "activities": ["angkringan-night-walk"]}, {"slug": "tugu-at-first-light", "unit": "mlati", "date": "2026-10-15", "read": 5, "stays": ["sinema", "klise"], "title": {"en": "Tugu at first light: a slow Jogja morning", "id": "Tugu saat pagi: pagi pelan di Jogja"}, "excerpt": {"en": "Quiet roads, soft light and the city's best-known landmark almost to yourself.", "id": "Jalan masih sepi, cahaya lembut, dan landmark paling terkenal di kota ini hampir milikmu sendiri."}, "body": {"en": ["Go early. Around half past six the roundabout around Tugu is calm and the light is gentle, which is when the monument looks its best.", "Bring a camera, film or phone, and walk the loop once in each direction. The old colonial buildings nearby give you a second set of frames.", "Finish with breakfast nearby and head back before the heat arrives."], "id": ["Berangkat pagi. Sekitar setengah tujuh, bundaran di sekitar Tugu masih tenang dan cahayanya lembut, saat tugu tampil paling bagus.", "Bawa kamera, film, atau ponsel, lalu jalan mengelilingi bundaran sekali di tiap arah. Bangunan kolonial di dekatnya memberi bidikan kedua.", "Tutup dengan sarapan di sekitar sana dan kembali sebelum panas datang."]}, "photo": "", "topic": "culture", "activities": ["tugu-malioboro-walk"]}, {"slug": "malioboro-unhurried", "unit": "mlati", "date": "2026-10-08", "read": 5, "stays": ["pariwara", "dingdong"], "title": {"en": "Malioboro, unhurried", "id": "Malioboro tanpa terburu-buru"}, "excerpt": {"en": "Shaded pavements, old shopfronts and a becak ride, without the weekend crowd.", "id": "Trotoar rindang, deretan toko lama, dan naik becak, tanpa keramaian akhir pekan."}, "body": {"en": ["Malioboro is calmer on a weekday morning. The trees give shade, the shops are opening and the pavement is wide enough to walk without rushing.", "Look for the old shopfronts and craft stalls, and take a becak ride if your feet ask for it.", "If you stay for the evening, a wayang kulit performance is a good way to end the day."], "id": ["Malioboro lebih tenang di pagi hari kerja. Pohon memberi teduh, toko mulai buka, dan trotoarnya cukup lebar untuk berjalan tanpa terburu-buru.", "Cari deretan toko lama dan lapak kerajinan, dan naik becak kalau kakimu minta.", "Kalau bertahan sampai malam, pertunjukan wayang kulit cocok untuk menutup hari."]}, "photo": "", "topic": "activity", "activities": ["tugu-malioboro-walk", "wayang-kulit-evening"]}, {"slug": "rooftop-pool", "unit": "mlati", "date": "2026-11-05", "read": 3, "stays": ["sinema", "irama"], "title": {"en": "The pool: a quiet morning swim", "id": "Kolam renang: berenang pagi yang tenang"}, "excerpt": {"en": "Concept view of the pool guests can use during a stay.", "id": "Gambaran konsep kolam renang yang bisa dipakai tamu selama menginap."}, "body": {"en": ["The pool is a shared amenity of the apartment building, and it is calmest early in the morning.", "Bring a towel from your room and take a few slow laps before breakfast. Late afternoon is lovely too, when the light turns warm.", "Opening hours and access rules will be confirmed before launch. Images are a concept."], "id": ["Kolam renang adalah fasilitas bersama gedung apartemen, dan paling tenang di pagi hari.", "Bawa handuk dari kamar lalu berenang santai sebelum sarapan. Sore hari juga menyenangkan, saat cahaya mulai hangat.", "Jam buka dan aturan akses akan dikonfirmasi sebelum peluncuran. Gambar hanya konsep."]}, "photo": "", "topic": "facilities", "activities": []}, {"slug": "gym", "unit": "mlati", "date": "2026-11-04", "read": 3, "stays": ["sinema", "irama"], "title": {"en": "The gym: a quick workout between plans", "id": "Gym: olahraga singkat di sela jadwal"}, "excerpt": {"en": "Concept view of the gym guests can use during a stay.", "id": "Gambaran konsep gym yang bisa dipakai tamu selama menginap."}, "body": {"en": ["The gym sits in the same building, so a workout is a short lift ride from your room.", "Machines, free weights and a stretching corner cover most routines, which suits both short and long stays.", "Opening hours and access rules will be confirmed before launch. Images are a concept."], "id": ["Gym berada di gedung yang sama, jadi olahraga cukup naik lift dari kamarmu.", "Mesin, beban bebas, dan area peregangan cukup untuk kebanyakan rutinitas, cocok untuk menginap singkat maupun lama.", "Jam buka dan aturan akses akan dikonfirmasi sebelum peluncuran. Gambar hanya konsep."]}, "photo": "", "topic": "facilities", "activities": []}], "activities": [{"slug": "batik-workshop", "category": "batik", "area": "mlati", "units": ["sinema", "pariwara", "dingdong", "komik", "klise", "irama", "merapi-hills", "pendowoharjo"], "posts": [], "name": {"en": "Batik workshop", "id": "Workshop batik"}, "tagline": {"en": "Draw your own batik with a canting.", "id": "Menggambar batikmu sendiri dengan canting."}, "about": {"en": "A hands-on session with a local batik maker. You draw, wax and take your own piece home.", "id": "Sesi langsung bersama pengrajin batik lokal. Kamu menggambar, melapis malam, dan membawa pulang hasilnya."}, "duration": {"en": "About 2 hours", "id": "Sekitar 2 jam"}, "priceIDR": 250000, "tbc": true, "photo": ""}, {"slug": "wayang-kulit-evening", "category": "culture", "area": "mlati", "units": ["sinema", "pariwara", "dingdong", "komik", "klise", "irama", "merapi-hills", "pendowoharjo"], "posts": ["malioboro-unhurried"], "name": {"en": "Wayang kulit evening", "id": "Malam wayang kulit"}, "tagline": {"en": "Shadow puppetry with a live gamelan.", "id": "Wayang kulit dengan gamelan langsung."}, "about": {"en": "A short evening performance, with the story explained in simple terms.", "id": "Pertunjukan malam yang singkat, dengan cerita dijelaskan sederhana."}, "duration": {"en": "About 1.5 hours", "id": "Sekitar 1,5 jam"}, "priceIDR": 150000, "tbc": true, "photo": ""}, {"slug": "ramayana-dance-night", "category": "culture", "area": "mlati", "units": ["sinema", "pariwara", "dingdong", "komik", "klise", "irama", "merapi-hills", "pendowoharjo"], "posts": [], "name": {"en": "Ramayana dance night", "id": "Malam tari Ramayana"}, "tagline": {"en": "An open-air dance drama at dusk.", "id": "Sendratari di udara terbuka saat senja."}, "about": {"en": "An evening Ramayana performance against a temple backdrop.", "id": "Pertunjukan Ramayana malam hari berlatar candi."}, "duration": {"en": "About 2 hours", "id": "Sekitar 2 jam"}, "priceIDR": 200000, "tbc": true, "photo": ""}, {"slug": "angkringan-night-walk", "category": "food", "area": "mlati", "units": ["sinema", "pariwara", "dingdong", "komik", "klise", "irama", "merapi-hills", "pendowoharjo"], "posts": ["angkringan-after-dark"], "name": {"en": "Angkringan night walk", "id": "Jajan malam angkringan"}, "tagline": {"en": "Charcoal tea, nasi kucing and street snacks.", "id": "Teh arang, nasi kucing, dan jajanan jalanan."}, "about": {"en": "A guided evening walk to the best angkringan carts near your stay.", "id": "Jalan malam berpemandu ke gerobak angkringan terbaik di dekat tempat menginapmu."}, "duration": {"en": "About 2 hours", "id": "Sekitar 2 jam"}, "priceIDR": 120000, "tbc": true, "photo": ""}, {"slug": "tugu-malioboro-walk", "category": "walk", "area": "mlati", "units": ["sinema", "pariwara", "dingdong", "komik", "klise", "irama", "merapi-hills", "pendowoharjo"], "posts": ["tugu-at-first-light", "malioboro-unhurried"], "name": {"en": "Tugu to Malioboro walk", "id": "Jalan Tugu ke Malioboro"}, "tagline": {"en": "A slow morning walk through the old city.", "id": "Jalan pagi pelan menyusuri kota lama."}, "about": {"en": "From Tugu to Malioboro with stops for heritage buildings, craft stalls and a becak ride.", "id": "Dari Tugu ke Malioboro dengan singgah di bangunan bersejarah, lapak kerajinan, dan naik becak."}, "duration": {"en": "About 2.5 hours", "id": "Sekitar 2,5 jam"}, "priceIDR": 100000, "tbc": true, "photo": ""}, {"slug": "kasongan-pottery-workshop", "category": "craft", "area": "mlati", "units": ["sinema", "pariwara", "dingdong", "komik", "klise", "irama", "merapi-hills", "pendowoharjo"], "posts": [], "name": {"en": "Kasongan pottery workshop", "id": "Workshop gerabah Kasongan"}, "tagline": {"en": "Shape your own clay on the wheel.", "id": "Bentuk tanah liatmu sendiri di putaran."}, "about": {"en": "A hands-on pottery session with a Kasongan potter.", "id": "Sesi gerabah langsung bersama pengrajin Kasongan."}, "duration": {"en": "About 2 hours", "id": "Sekitar 2 jam"}, "priceIDR": 220000, "tbc": true, "photo": ""}, {"slug": "kotagede-silver-workshop", "category": "craft", "area": "mlati", "units": ["sinema", "pariwara", "dingdong", "komik", "klise", "irama", "merapi-hills", "pendowoharjo"], "posts": [], "name": {"en": "Kotagede silver workshop", "id": "Workshop perak Kotagede"}, "tagline": {"en": "Make a piece of silver jewellery.", "id": "Buat satu perhiasan perak."}, "about": {"en": "A silversmith in Kotagede guides you through making your own piece.", "id": "Pengrajin perak di Kotagede memandumu membuat perhiasanmu sendiri."}, "duration": {"en": "About 2 hours", "id": "Sekitar 2 jam"}, "priceIDR": 280000, "tbc": true, "photo": ""}], "partners": [{"slug": "partner-cafe", "category": "coffee", "name": {"en": "Café", "id": "Kafe"}, "tagline": {"en": "Coffee and a quiet table, a short walk away.", "id": "Kopi dan meja yang tenang, tinggal jalan sebentar."}, "perk": {"en": "Guest discount, rate to be confirmed.", "id": "Diskon tamu, besaran belum final."}, "photo": ""}, {"slug": "partner-restaurant", "category": "restaurant", "name": {"en": "Restaurant", "id": "Restoran"}, "tagline": {"en": "Local plates cooked the Yogyakarta way.", "id": "Hidangan lokal dimasak ala Yogyakarta."}, "perk": {"en": "Guest discount, rate to be confirmed.", "id": "Diskon tamu, besaran belum final."}, "photo": ""}, {"slug": "partner-batik", "category": "batik", "name": {"en": "Batik store", "id": "Toko batik"}, "tagline": {"en": "Hand-drawn and stamped cloth by local makers.", "id": "Kain tulis dan cap karya pengrajin lokal."}, "perk": {"en": "Guest discount, rate to be confirmed.", "id": "Diskon tamu, besaran belum final."}, "photo": ""}, {"slug": "kasongan-ceramics", "category": "ceramic", "name": {"en": "Ceramic store", "id": "Toko keramik"}, "tagline": {"en": "Handmade pottery from the village of Kasongan.", "id": "Gerabah buatan tangan dari desa Kasongan."}, "perk": {"en": "Guest discount, rate to be confirmed.", "id": "Diskon tamu, besaran belum final."}, "photo": ""}, {"slug": "kotagede-silver", "category": "silver", "name": {"en": "Silver store", "id": "Toko perak"}, "tagline": {"en": "Fine silverwork from Kotagede's workshops.", "id": "Kerajinan perak halus dari bengkel Kotagede."}, "perk": {"en": "Guest discount, rate to be confirmed.", "id": "Diskon tamu, besaran belum final."}, "photo": ""}, {"slug": "partner-treats", "category": "souvenir", "name": {"en": "Treats store", "id": "Toko oleh-oleh"}, "tagline": {"en": "Bakpia, crackers and sweets to carry home.", "id": "Bakpia, kerupuk, dan manisan untuk dibawa pulang."}, "perk": {"en": "Guest discount, rate to be confirmed.", "id": "Diskon tamu, besaran belum final."}, "photo": ""}], "stay": {"checkIn": "14:00", "checkOut": "12:00", "transitHours": 6, "transitPct": 50, "transitCleanBufferMin": 60, "transitStartFrom": "06:00", "transitStartTo": "18:00", "transitRoundIDR": 5000, "transitScope": "selected rooms (pilot: Taman Melati)", "weekendUpliftPct": 20, "transitFlatIDR": 225000, "transitDirectOnly": true}};</script>
+<script>/* PHASE 1 PATCH: nama, harga, area, transit 50%, early/late, shop */
+(function () {
+  var D = window.NITES_DATA; if (!D || !D.units) return;
+  function isObj(x) { return x && typeof x === "object"; }
+  function setL(o, k, v) { if (isObj(o[k])) { o[k].en = v; o[k].id = v; } else { o[k] = v; } }
+  function mkName(v) { return isObj((D.areas && D.areas[0] || {}).name) ? { en: v, id: v } : v; }
+  var ROOMS = [
+    { name: "Downtown", price: 275000, aid: "taman-melati", area: "Taman Melati", story: "Studio bedroom at Taman Melati" },
+    { name: "Midtown", price: 300000, aid: "barsa-city", area: "Barsa City", story: "Studio bedroom at Barsa City" },
+    { name: "Cityscape", price: 350000, aid: "amarta-yudistira", area: "Amarta Yudistira", story: "Studio bedroom at Amarta Yudistira" },
+    { name: "Parkside", price: 300000, aid: "greenpark", area: "Greenpark", story: "Studio bedroom at Greenpark" },
+    { name: "Highrise", price: 350000, aid: "altuz", area: "Altuz", story: "Studio bedroom at Altuz" },
+    { name: "Urban View", price: 425000, aid: "mataram-city", area: "Mataram City", story: "Studio bedroom at Mataram City", soon: true }
+  ];
+  var HOMES = [];
+  function apply(list, spec, isRoom) {
+    list.forEach(function (u, i) {
+      var s = spec[i];
+      if (!s) { D.units.splice(D.units.indexOf(u), 1); return; }
+      if (D.areas) { if (!D.areas.some(function (a) { return a.id === s.aid; })) D.areas.push({ id: s.aid, name: mkName(s.area) }); }
+      u.area = s.aid; setL(u, "name", s.name); setL(u, "story", s.story);
+      if (u.tagline !== undefined) setL(u, "tagline", s.area);
+      ["desc", "description", "blurb"].forEach(function (k) { if (u[k] !== undefined) setL(u, k, s.story); });
+      u.priceIDR = s.price; u.tbc = !!s.soon; delete u.transitIDR; if (isRoom) u.transit = !s.soon;
+    });
+  }
+  var rooms = D.units.filter(function (u) { return u.line === "room"; });
+  if (!rooms.length) rooms = D.units.filter(function (u) { return u.line !== "home"; });
+  apply(rooms, ROOMS, true);
+  apply(D.units.filter(function (u) { return u.line === "home"; }), HOMES, false);
+  if (D.stay) { D.stay.transitPct = 50; delete D.stay.transitFlatIDR; D.stay.transitScope = "all rooms"; }
+  if (Array.isArray(D.shop)) {
+    D.shop = D.shop.filter(function (it) {
+      var s = JSON.stringify([it.id, it.slug, it.name, it.title, it.cat, it.category, it.type]).toLowerCase();
+      return !/poster|decor|dekor|lamp|pustaka|buku|dolanan/.test(s);
+    });
+  }
+  if (Array.isArray(D.perks)) {
+    D.perks.forEach(function (p) {
+      var s = JSON.stringify([p.id, p.name, p.title]).toLowerCase();
+      if (p.group === "time" && /early|late|check/.test(s)) {
+        p.priceIDR = 100000;
+        if (p.options) p.options.forEach(function (o) { o.priceIDR = 100000; });
+      }
+    });
+  }
+})();
+</script>
+<script>/* PREORDER CATALOG: disiapkan dan diantar vendor. Semua harga dan batas waktu = placeholder (tbc). */
+(function () {
+  var D = window.NITES_DATA; if (!D) return;
+  function L(en, id) { return { en: en, id: id || en }; }
+  var PRE = [
+    /* ---- Paket transit (khusus mode transit, pesan min. 1 jam sebelum mulai, tidak bisa setelah check-in) ---- */
+    { id: "after-hours-kit", group: "pkg", featured: true, kind: "package", transit: true, per: "set", priceIDR: 85000, qmax: 1, lead: 1,
+      name: L("After hours kit", "After hours kit"), desc: L("Transit only. For a rough night: water, electrolyte drink, ginger tea and a warm bowl of porridge or soup, ready in your room.", "Khusus transit. Untuk habis begadang atau mabuk: air putih, minuman isotonik, jahe hangat, dan bubur atau soto hangat, sudah siap di kamar.") },
+    { id: "power-nap-kit", group: "pkg", featured: true, kind: "package", transit: true, per: "set", priceIDR: 65000, qmax: 1, lead: 1,
+      name: L("Power nap kit", "Power nap kit"), desc: L("Transit only. For a quick rest between trips: eye mask, earplugs, fresh towel, toothbrush kit, water and a light snack, plus a wake-up call before your time is up.", "Khusus transit. Untuk istirahat singkat di sela perjalanan: penutup mata, earplug, handuk bersih, set sikat gigi, air putih, camilan ringan, plus wake-up call sebelum waktumu habis.") },
+    /* ---- Makan & Minum ---- */
+    { id: "pagi-di-jogja", group: "stay", featured: true, fo: 2, kind: "set", inroom: true, transit: true, dates: "morning", per: "set", priceIDR: 90000, qmax: 1, lead: 12, slots: ["07:00", "08:00", "09:00"], tl: "pre.f.deliver",
+      choices: [{ key: "menu", label: L("Menu", "Menu"), items: [L("Nasi kuning", "Nasi kuning"), L("Gudeg", "Gudeg")] }, { key: "drink", label: L("Drink", "Minuman"), items: [L("Coffee", "Kopi"), L("Tea", "Teh")] }],
+      name: L("Pagi di Jogja", "Pagi di Jogja"), desc: L("A local breakfast for two: nasi kuning or gudeg, plus coffee or tea. You pick the delivery time.", "Sarapan lokal buat dua: nasi kuning atau gudeg, plus kopi atau teh. Kamu pilih jam antarnya.") },
+    /* ---- Stay & Experience ---- */
+    { id: "movie-night", group: "stay", featured: true, fo: 1, kind: "set", inroom: true, transit: true, dates: "evening", per: "set", priceIDR: 99000, lead: 12, slots: ["17:00", "18:00", "19:00", "20:00"], tl: "pre.f.deliver",
+      name: L("Movie night", "Malam film"), desc: L("One pack of popcorn, snacks and drinks, prepared by a vendor to order and delivered to your room.", "Satu paket popcorn, camilan, dan minuman, disiapkan vendor sesuai pesanan dan diantar ke kamarmu.") },
+    { id: "rayain-berdua", group: "stay", featured: true, fo: 3, kind: "set", inroom: true, transit: false, dates: "evening", per: "set", priceIDR: 145000, qmax: 1, lead: 24, slots: ["10:00", "15:00", "19:00"], tl: "pre.f.deliver", msg: true,
+      choices: [{ key: "drinks", label: L("Drinks", "Minuman"), items: [L("Two coffees", "Dua kopi"), L("Two teas", "Dua teh"), L("One coffee, one tea", "Satu kopi, satu teh")] }],
+      upgrade: { label: L("Upgrade: white-gold decoration", "Upgrade: dekor putih-gold"), priceIDR: 200000 },
+      name: L("Rayain Berdua", "Rayain Berdua"), desc: L("A mini cake, two drinks and a card with your own message, packed in one box. White-gold decoration is an optional upgrade.", "Mini cake, dua minuman, dan kartu dengan pesan darimu, dalam satu box. Dekor putih-gold jadi upgrade opsional.") },
+    { id: "piknik-minggat", group: "stay", kind: "set", inroom: true, transit: false, dates: "any", per: "set", priceIDR: 135000, qmax: 1, lead: 12, slots: ["08:00", "09:00", "15:00", "16:00"], tl: "pre.f.deliver",
+      hint: L("Want to ride around? Add a motorbike rental from the same booking. It is optional.", "Mau keliling? Rental motor bisa ditambah dari booking yang sama, tidak wajib."),
+      name: L("Piknik Minggat", "Piknik Minggat"), desc: L("A picnic basket for two with a mat, filling snacks, drinks and a digital map with three Nites.at favourite spots. The basket and mat are lent to you, please return them at check-out.", "Keranjang piknik buat dua lengkap dengan tikar, makanan ringan yang lebih mengenyangkan, minuman, dan peta digital berisi tiga spot pilihan Nites.at. Keranjang dan tikar dipinjamkan, mohon dikembalikan saat check-out.") },
+    { id: "celebration-decoration", group: "stay", kind: "set", inroom: true, transit: false, dates: "evening", per: "set", priceIDR: 200000, lead: 48, slots: ["10:00", "11:00", "15:00", "16:00"], tl: "pre.f.service",
+      name: L("Decoration", "Dekorasi"), desc: L("Balloons, flowers and a cake tray for birthdays, anniversaries and other special moments.", "Balon, bunga, dan nampan kue untuk ulang tahun, anniversary, dan momen spesial lainnya.") },
+    { id: "spa-in-room", group: "stay", kind: "slot", inroom: true, transit: true, dates: "any", per: "pax", qmax: "g", qdef: "g", lead: 24, slots: ["10:00", "12:00", "14:00", "16:00", "18:00", "20:00"], tl: "pre.f.service", optLabel: "pre.f.dur",
+      options: [{ label: L("60 min", "60 menit"), priceIDR: 125000 }, { label: L("90 min", "90 menit"), priceIDR: 175000 }],
+      name: L("Spa in room", "Spa di kamar"), desc: L("A therapist comes to your room at the time you pick.", "Terapis datang ke kamarmu di jam yang kamu pilih.") },
+    /* ---- Transport & Layanan ---- */
+    { id: "motorbike-rental", group: "transport", kind: "rental", inroom: true, transit: false, dates: "start", per: "day", qmax: 2, qdef: 1, lead: 12, slots: ["08:00", "10:00", "14:00", "16:00"], retSlots: ["08:00", "10:00", "12:00", "16:00", "18:00"], tl: "pre.f.deliver", optLabel: "pre.f.type",
+      options: [{ label: L("Automatic 125 cc", "Matic 125 cc"), priceIDR: 75000 }, { label: L("Automatic 150 cc", "Matic 150 cc"), priceIDR: 110000 }],
+      name: L("Motor rental", "Rental motor"), desc: L("A motorbike with helmets, delivered to your door and collected on return day.", "Motor lengkap dengan helm, diantar sampai pintu dan diambil di hari kembali.") },
+    { id: "car-tour", group: "transport", kind: "slot", transit: false, dates: "any", per: "trip", qmax: 1, lead: 24, slots: ["07:00", "08:00", "09:00", "13:00"], tl: "pre.f.start", optLabel: "pre.f.opt",
+      options: [{ label: L("Car + driver, 12 h", "Mobil + sopir, 12 jam"), priceIDR: 650000 }, { label: L("Jogja city tour, 8 h", "Tur kota Jogja, 8 jam"), priceIDR: 700000 }, { label: L("Merapi jeep tour, 4 h", "Tur jip Merapi, 4 jam"), priceIDR: 450000 }],
+      name: L("Car & tour", "Mobil & tur"), desc: L("A car with driver or a guided tour, booked together with your room.", "Mobil dengan sopir atau tur berpemandu, dipesan bareng kamarmu.") },
+    { id: "airport-transfer", group: "transport", kind: "transfer", transit: true, per: "trip", qmax: 1, lead: 12, slots: ["06:00", "08:00", "10:00", "12:00", "14:00", "16:00", "18:00", "20:00"], tl: "pre.f.pickup", optLabel: "pre.f.route",
+      options: [{ label: L("YIA airport", "Bandara YIA"), priceIDR: 250000 }, { label: L("Adisutjipto airport", "Bandara Adisutjipto"), priceIDR: 120000 }, { label: L("Tugu station", "Stasiun Tugu"), priceIDR: 80000 }],
+      name: L("Airport transfer", "Transfer bandara"), desc: L("A private car between the airport or station and your studio.", "Mobil pribadi antara bandara atau stasiun dan studiomu.") },
+    { id: "laundry", group: "transport", kind: "pack", inroom: true, transit: false, dates: "start", per: "pack", priceIDR: 50000, qmax: 5, qdef: 1, lead: 6, slots: ["09:00", "12:00", "15:00"], tl: "pre.f.pickup",
+      name: L("Express laundry", "Laundry ekspres"), desc: L("Picked up from your door, washed, folded and returned the same day.", "Dijemput dari pintumu, dicuci, dilipat, dan kembali di hari yang sama.") }
+  ];
+  var time = (D.perks || []).filter(function (p) { return p.group === "time"; });
+  PRE.forEach(function (p) { p.pre = true; p.tbc = true; if (p.options) p.priceIDR = Math.min.apply(null, p.options.map(function (o) { return o.priceIDR; })); });
+  D.perks = time.concat(PRE);
+  /* Atur per unit: { itemId: { off: true, priceIDR: n, lead: jam } }. Kosong = ikut default. */
+  D.preorderUnits = { _note: "per-unit override, tbc" };
+  (D.units || []).forEach(function (u) { D.preorderUnits[u.slug] = {}; u.bedSize = { en: "Queen bed", id: "Kasur queen" }; });
+})();
+</script>
+<script>/* Semua teks antarmuka EN / ID. Ubah kata-kata di sini. */
+window.NITES_I18N = {
+  en: {
+    "cat.all": "All", "cat.room": "Room", "cat.home": "Home", "cat.glamping": "Glamping", "cat.camping": "Camping", "cat.villa": "Villa", "cat.hotel": "Hotel",
+    "line.room": "ROOM", "line.room.d": "Six rooms, six stories. One theme per room.",
+    "line.home": "HOME", "line.home.d": "Whole private homes with room to spread out.",
+    "tbc": "Coming soon", "soon.d": "This studio opens soon. Booking is not available yet.",
+    "nav.stays": "Stays",
+    "nav.journal": "Journal",
+    "j.title": "Journal",
+    "j.sub": "Food, things to do and local culture around your stay.",
+    "j.all": "All stories",
+    "topic.food": "Food & drink",
+    "topic.activity": "Activities",
+    "topic.culture": "Culture",
+    "topic.facilities": "Facilities",
+    "j.min": "min read",
+    "j.back": "Back to journal",
+    "j.empty": "First stories for this neighbourhood are coming soon.",
+    "j.home": "Extras worth saying yes to",
+    "perks.home.cta": "All perks & add-ons",
+    "j.mentioned": "Activities in this story",
+    "j.stay": "Stay here",
+    "j.more": "More from the journal",
+    "j.author": "By the Nites.at team",
+    "unit.nearby": "Activities nearby",
+    "unit.journal": "From the journal",
+    "p.back": "Back to perks & partners",
+    "p.perk": "Nites.at guest perk",
+    "p.near": "Stays nearby",
+    "p.featured": "Featured in",
+    "p.section": "Local partners",
+    "p.section.sub": "Services, local products and creators we know and trust. Each one gives Nites.at guests something extra.",
+    "p.join.t": "Work with us",
+    "p.join.d": "Creators, local hosts and property owners all start here. Tell us a little and we will get in touch.",
+    "p.join.name": "Your name or brand",
+    "p.join.what": "What you would like to do together",
+    "p.join.link": "Instagram or website",
+    "p.join.go": "Send",
+    "p.join.ok": "Thank you. This is a demo form, nothing was sent.",
+    "f.all": "All",
+    "f.service": "Services",
+    "f.product": "Products",
+    "f.creator": "Creators",
+    "p.join.type": "I am a",
+    "p.join.t.service": "Local service",
+    "p.join.t.product": "Product brand",
+    "p.join.t.creator": "Creator",
+    "cat.product": "Product",
+    "cat.creator": "Creator",
+    "cat.coffee": "Coffee",
+    "cat.restaurant": "Restaurant",
+    "cat.spa": "Spa",
+    "cat.culture": "Culture",
+    "cat.batik": "Batik workshop",
+    "seo.note": "Final page URL",
+    "nav.back": "Back to stays",
+    "nav.activities": "Activities",
+    "nav.shop": "Shop",
+    "nav.partnership": "Work with us",
+    "act.title": "Things to do",
+    "act.sub": "Experiences we host in Yogyakarta, bookable with your stay.",
+    "act.back": "Back to activities",
+    "act.book": "Book this with your stay: ask through your digital guide once your booking is confirmed.",
+    "tbc.price": "Price to be confirmed",
+    "cat.food": "Food",
+    "cat.walk": "Walk",
+    "pt.title": "Work with us",
+    "pt.sub": "Creator, local host or property owner: tell us how you would like to work together.",
+    "pt.t.creator": "Creator / influencer",
+    "pt.t.host": "Local activity or product partner",
+    "pt.t.owner": "Property owner",
+    "pt.contact": "WhatsApp or email",
+    "shop.page": "Shop the room",
+    "act.pp": "person",
+    "cat.ceramic": "Ceramics",
+    "cat.silver": "Silver",
+    "perks.g.time": "Check-in & out",
+    "per.pax": "per person", "per.set": "per set", "per.day": "per day", "per.stay": "per stay", "per.pack": "per 3 kg", "per.trip": "per trip", "per.portion": "per portion",
+    "book.qty": "Qty",
+    "perks.g.room": "In-room",
+    "perks.g.addon": "Add-ons",
+    "perks.partners": "Partner discounts",
+    "perks.partners.d": "Show your booking at these cafés, restaurants and stores for a guest discount.",
+    "cat.craft": "Craft workshop",
+    "nav.perks": "Perks & add-ons",
+    "nav.perks.short": "Perks",
+    "nav.h.stays": "Stays", "nav.h.perks": "Perks", "nav.h.shop": "Shop", "nav.h.play": "Trips",
+    "hero.title": "Curated stays. Local living.",
+    "hero.sub": "Hand-picked places, local neighbourhoods and a bed you will not want to leave.",
+    "search.checkin": "Check-in",
+    "search.checkout": "Check-out",
+    "search.guests": "Guests",
+    "search.go": "Show stays",
+    "stays.title": "Find your kind of night",
+    "stays.sub": "From a cozy room for a night or two to a whole house for the crew. Every place has its own character, and comfort comes first.",
+    "card.from": "from",
+    "card.night": "/ night",
+    "card.left": "left",
+    "card.soldout": "Sold out for these dates",
+    "card.available": "Available",
+    "card.guests": "guests",
+    "card.view": "View",
+    "type.hotel": "Hotel",
+    "type.villa": "Villa",
+    "type.homestay": "Homestay",
+    "type.apartment": "Apartment",
+    "bed.0": "Studio", "meta.studio": "Studio room",
+    "bed.1": "bedroom",
+    "bed.n": "bedrooms",
+    "how.title": "Why Nites.at",
+    "how.1.t": "Every stay tells a story",
+    "how.1.d": "A calm base, one clear theme, no clutter.",
+    "how.2.t": "Jogja, beyond the doorstep",
+    "how.2.d": "Local workshops, walks and partner discounts.",
+    "how.3.t": "Take the room home",
+    "how.3.d": "Posters and objects you spot are for sale.",
+    "how.4.t": "Your clock, your check-in",
+    "how.4.d": "Arrive early or leave late, as an add-on.",
+    "how.5.t": "A code instead of a key",
+    "how.5.d": "Smart lock for apartments, keybox for homes.",
+    "how.6.t": "Skip the middleman",
+    "how.6.d": "Live availability, clear prices, booked direct.",
+    "perks.teaser.t": "Stay it. Love it. Take it home.",
+    "perks.teaser.d": "Shop the posters and objects you saw in the room.",
+    "perks.teaser.cta": "Shop the room",
+    "book.s1": "Stay",
+    "book.s2": "Preorder",
+    "book.s3": "Details",
+    "book.next": "Continue",
+    "book.back": "Back",
+    "book.skip": "Skip preorder",
+    "pre.t": "Preorder for your stay", "pre.optb": "Optional",
+    "pre.opt": "Skip anytime and carry on booking your room.",
+    "pre.note": "Prepared and delivered by our vendors and paid together with your room. If a vendor can't fulfil an item, it is refunded in full.",
+    "pre.all": "See all", "pre.less": "Show less",
+    "pre.g.pkg": "Transit packages", "pre.pkg.note": "Prepared in your room before your transit starts. Book at least 1 h ahead. Not available after check-in.",
+    "pre.g.food": "Food & drink", "pre.g.stay": "Stay & experience", "pre.g.transport": "Transport & services",
+    "pre.f.msg": "Message on the card", "pre.msg.ph": "Write a short message", "pre.f.date": "Date", "pre.f.deliver": "Delivery time", "pre.f.service": "Service time", "pre.f.start": "Start time", "pre.f.pickup": "Pickup time", "pre.f.return": "Return time",
+    "pre.f.days": "Duration", "pre.f.qty": "Qty", "pre.f.dir": "Direction", "pre.f.opt": "Option", "pre.f.route": "Route", "pre.f.type": "Type", "pre.f.dur": "Length", "pre.f.back": "Return on",
+    "pre.days.u": "day(s)", "pre.dir.in": "Pickup on arrival", "pre.dir.out": "Drop-off on check-out",
+    "pre.cut": "Order at least {h} h ahead",
+    "pre.none": "No preorder items fit these dates and times.",
+    "pre.sub": "Preorder", "pre.est": "Preorder subtotal",
+    "pre.later": "Paid with your booking. Each item stays \u201cAwaiting vendor\u201d until the vendor confirms. If it can't be fulfilled, it is refunded in full.",
+    "pre.status": "Awaiting vendor",
+    "pre.adjusted": "Some choices no longer fit your new dates or room and were removed or adjusted. Please check them again.",
+    "pre.fail": "Your booking could not be saved, so nothing was sent. Please try again.",
+    "unit.demo.t": "Demo booking (not saved)",
+    "rt.t": "Room time", "rt.d": "Early check-in and late check-out are extra room time, not vendor orders. Shown only when the room is free around your dates.", "rt.none": "Early check-in and late check-out aren't available for these dates.",
+    "book.extras.d": "Optional touches for your stay.",
+    "book.sum": "Your booking",
+    "book.trip.t": "Make it a trip",
+    "book.trip.d": "Add something to do while you are here.",
+    "book.trip.add": "Add to my booking",
+    "book.trip.ok": "Added. We will confirm the plan by WhatsApp.",
+    "unit.back": "All stays",
+    "unit.story": "The space",
+    "unit.amenities": "What's included",
+    "unit.where": "Where you'll stay", "unit.where.d": "The exact address is sent after you book.", "unit.map": "Open in Google Maps",
+    "unit.book": "Book direct",
+    "unit.dates": "Dates",
+    "unit.nights": "night(s)",
+    "unit.total": "Total",
+    "unit.name": "Full name",
+    "unit.email": "Email",
+    "unit.phone": "WhatsApp number",
+    "unit.pick": "Pick your dates to see the price.",
+    "mode.night": "Per night",
+    "mode.night.d": "Check-in 14:00 · check-out 12:00",
+    "mode.transit": "Transit",
+    "mode.transit.d": "6 hours, same day · selected rooms",
+    "mode.transit.s": "Transit 6 hrs",
+    "transit.date": "Date",
+    "transit.start": "Start time",
+    "transit.until": "Until",
+    "transit.clean": "Any free slot. Direct booking only.",
+    "unit.weekend": "Fri and Sat nights are priced higher.",
+    "unit.confirm": "Confirm booking",
+    "unit.sending": "Sending…",
+    "unit.invalid": "Please choose valid dates and fill in your details.",
+    "unit.soldout": "Not available on these dates. Try other dates.",
+    "unit.ok.t": "Booking request received",
+    "unit.ok.d": "We'll send your confirmation and keyless check-in details by email and WhatsApp.",
+    "unit.demo": "Demo mode: no real booking or payment was made.",
+    "unit.err": "Something went wrong. Please try again.",
+    "unit.notfound": "We couldn't find that stay.",
+    "amen.wifi": "Fast Wi-Fi",
+    "amen.ac": "Air conditioning",
+    "amen.tv": "Smart TV with Netflix",
+    "amen.desk": "Work desk",
+    "amen.kettle": "Kettle & tea",
+    "amen.kitchenette": "Small kitchen",
+    "amen.kitchen": "Full kitchen",
+    "amen.terrace": "Private terrace",
+    "amen.water": "Water dispenser",
+    "amen.blackout": "Blackout curtains",
+    "amen.keyless": "Keyless check-in",
+    "perks.title": "Perks",
+    "perks.sub": "Preorders for your stay, prepared and delivered by our local vendors, plus discounts at our local partners.",
+    "perks.addons": "Add-ons",
+    "perks.guide": "Your digital guide",
+    "perks.guide.d": "Open the guide for your stay: Wi-Fi in one tap, how to open the door, local tips.",
+    "perks.guide.soon": "Guide links go live once your booking is confirmed.",
+    "shop.title": "Take it home",
+    "shop.sub": "Pieces from the rooms and from brands we love. Scan the QR in your stay to order.",
+    "footer.by": "by Komplex.",
+    "footer.rights": "Themed rooms and whole homes in Yogyakarta."
+  },
+  id: {
+    "cat.all": "Semua", "cat.room": "Room", "cat.home": "Home", "cat.glamping": "Glamping", "cat.camping": "Camping", "cat.villa": "Villa", "cat.hotel": "Hotel",
+    "line.room": "ROOM", "line.room.d": "Enam kamar, enam cerita. Satu tema per kamar.",
+    "line.home": "HOME", "line.home.d": "Rumah pribadi utuh dengan ruang yang lega.",
+    "tbc": "Segera hadir", "soon.d": "Studio ini segera dibuka. Booking belum tersedia.",
+    "nav.stays": "Penginapan",
+    "nav.journal": "Jurnal",
+    "j.title": "Jurnal",
+    "j.sub": "Kuliner, aktivitas, dan budaya lokal di sekitar tempat menginapmu.",
+    "topic.food": "Kuliner",
+    "topic.activity": "Aktivitas",
+    "topic.culture": "Budaya",
+    "topic.facilities": "Fasilitas",
+    "j.all": "Semua cerita",
+    "j.min": "menit baca",
+    "j.back": "Kembali ke jurnal",
+    "j.empty": "Cerita pertama untuk lingkungan ini segera hadir.",
+    "j.home": "Tambahan yang sayang dilewatkan",
+    "perks.home.cta": "Semua perks & add-on",
+    "j.mentioned": "Aktivitas dalam cerita ini",
+    "j.stay": "Menginap di sini",
+    "j.more": "Lainnya dari jurnal",
+    "j.author": "Oleh tim Nites.at",
+    "unit.nearby": "Aktivitas di sekitar",
+    "unit.journal": "Dari jurnal",
+    "p.back": "Kembali ke perks & partner",
+    "p.perk": "Perk tamu Nites.at",
+    "p.near": "Penginapan terdekat",
+    "p.featured": "Muncul di",
+    "p.section": "Partner lokal",
+    "p.section.sub": "Jasa, produk lokal, dan kreator yang kami kenal dan percaya. Tiap partner memberi tamu Nites.at sesuatu yang lebih.",
+    "p.join.t": "Kerja sama",
+    "p.join.d": "Kreator, mitra lokal, dan pemilik properti mulai dari sini. Ceritakan sedikit, kami akan menghubungi.",
+    "p.join.name": "Namamu atau nama brand",
+    "p.join.what": "Apa yang ingin dikerjakan bersama",
+    "p.join.link": "Instagram atau website",
+    "p.join.go": "Kirim",
+    "p.join.ok": "Terima kasih. Ini formulir demo, belum ada yang terkirim.",
+    "f.all": "Semua",
+    "f.service": "Jasa",
+    "f.product": "Produk",
+    "f.creator": "Kreator",
+    "p.join.type": "Saya adalah",
+    "p.join.t.service": "Jasa lokal",
+    "p.join.t.product": "Brand produk",
+    "p.join.t.creator": "Kreator",
+    "cat.product": "Produk",
+    "cat.creator": "Kreator",
+    "cat.coffee": "Kopi",
+    "cat.restaurant": "Restoran",
+    "cat.spa": "Spa",
+    "cat.culture": "Budaya",
+    "cat.batik": "Workshop batik",
+    "seo.note": "URL halaman final",
+    "nav.back": "Kembali ke penginapan",
+    "nav.activities": "Aktivitas",
+    "nav.shop": "Belanja",
+    "nav.partnership": "Kerja sama",
+    "act.title": "Yang bisa dilakukan",
+    "act.sub": "Pengalaman di Yogyakarta yang bisa dipesan bersama menginapmu.",
+    "act.back": "Kembali ke aktivitas",
+    "act.book": "Pesan bersama menginapmu: tanyakan lewat digital guide setelah booking dikonfirmasi.",
+    "tbc.price": "Harga belum final",
+    "cat.food": "Kuliner",
+    "cat.walk": "Jalan-jalan",
+    "pt.title": "Kerja sama",
+    "pt.sub": "Kreator, mitra lokal, atau pemilik properti: ceritakan bagaimana kita bisa bekerja sama.",
+    "pt.t.creator": "Kreator / influencer",
+    "pt.t.host": "Mitra aktivitas atau produk lokal",
+    "pt.t.owner": "Pemilik properti",
+    "pt.contact": "WhatsApp atau email",
+    "shop.page": "Belanja dari kamar",
+    "act.pp": "orang",
+    "cat.ceramic": "Keramik",
+    "cat.silver": "Perak",
+    "cat.craft": "Workshop kerajinan",
+    "perks.g.time": "Waktu menginap",
+    "per.pax": "per orang", "per.set": "per set", "per.day": "per hari", "per.stay": "per menginap", "per.pack": "per 3 kg", "per.trip": "per perjalanan", "per.portion": "per porsi",
+    "book.qty": "Jumlah",
+    "perks.g.room": "Di kamar",
+    "perks.g.addon": "Add-on",
+    "perks.partners": "Diskon mitra",
+    "perks.partners.d": "Tunjukkan bookingmu di kafe, restoran, dan toko ini untuk diskon tamu.",
+    "nav.perks": "Perks & add-on",
+    "nav.perks.short": "Perks",
+    "nav.h.stays": "Stay", "nav.h.perks": "Perks", "nav.h.shop": "Shop", "nav.h.play": "Trips",
+    "hero.title": "Penginapan pilihan. Hidup lokal.",
+    "hero.sub": "Tempat pilihan, lingkungan lokal, dan kasur yang bikin betah.",
+    "search.checkin": "Check-in",
+    "search.checkout": "Check-out",
+    "search.guests": "Tamu",
+    "search.go": "Lihat penginapan",
+    "stays.title": "Pilih malam versimu",
+    "stays.sub": "Dari kamar nyaman untuk semalam dua malam sampai rumah utuh untuk satu rombongan. Setiap tempat punya karakter sendiri, dan kenyamanan nomor satu.",
+    "card.from": "mulai",
+    "card.night": "/ malam",
+    "card.left": "tersisa",
+    "card.soldout": "Penuh di tanggal ini",
+    "card.available": "Tersedia",
+    "card.guests": "tamu",
+    "card.view": "Lihat",
+    "type.hotel": "Hotel",
+    "type.villa": "Villa",
+    "type.homestay": "Homestay",
+    "type.apartment": "Apartemen",
+    "bed.0": "Studio", "meta.studio": "Studio room",
+    "bed.1": "kamar tidur",
+    "bed.n": "kamar tidur",
+    "how.title": "Kenapa Nites.at",
+    "how.1.t": "Setiap penginapan punya cerita",
+    "how.1.d": "Dasar tenang, satu tema jelas, tanpa sesak.",
+    "how.2.t": "Jogja, sampai di luar pintu",
+    "how.2.d": "Workshop lokal, jalan kaki, dan diskon mitra.",
+    "how.3.t": "Bawa pulang suasana kamarnya",
+    "how.3.d": "Poster dan benda yang kamu suka bisa dibeli.",
+    "how.4.t": "Jam masukmu, jam keluarmu",
+    "how.4.d": "Datang lebih awal atau pulang lebih lambat.",
+    "how.5.t": "Kode sebagai pengganti kunci",
+    "how.5.d": "Smart lock di apartemen, keybox di rumah.",
+    "how.6.t": "Tanpa perantara",
+    "how.6.d": "Ketersediaan real-time dan harga yang jelas.",
+    "perks.teaser.t": "Menginap. Jatuh cinta. Bawa pulang.",
+    "perks.teaser.d": "Beli poster dan benda yang kamu lihat di kamar.",
+    "perks.teaser.cta": "Belanja dari kamar",
+    "book.s1": "Menginap",
+    "book.s2": "Preorder",
+    "book.s3": "Data diri",
+    "book.next": "Lanjut",
+    "book.back": "Kembali",
+    "book.skip": "Lewati preorder",
+    "pre.t": "Preorder untuk Stay Kamu", "pre.optb": "Opsional",
+    "pre.opt": "Boleh dilewati, kamar tetap bisa dibooking.",
+    "pre.note": "Disiapkan dan diantar vendor, dibayar bareng kamarmu. Kalau vendor tidak bisa memenuhi, item itu dikembalikan penuh.",
+    "pre.all": "Lihat semua", "pre.less": "Sembunyikan",
+    "pre.g.pkg": "Paket transit", "pre.pkg.note": "Disiapkan di kamar sebelum transit dimulai. Pesan minimal 1 jam sebelumnya. Tidak bisa setelah check-in.",
+    "pre.g.food": "Makan & Minum", "pre.g.stay": "Stay & Experience", "pre.g.transport": "Transport & Layanan",
+    "pre.f.msg": "Pesan di kartu", "pre.msg.ph": "Tulis pesan singkat", "pre.f.date": "Tanggal", "pre.f.deliver": "Jam antar", "pre.f.service": "Jam layanan", "pre.f.start": "Jam mulai", "pre.f.pickup": "Jam jemput", "pre.f.return": "Jam kembali",
+    "pre.f.days": "Durasi", "pre.f.qty": "Jumlah", "pre.f.dir": "Arah", "pre.f.opt": "Pilihan", "pre.f.route": "Rute", "pre.f.type": "Tipe", "pre.f.dur": "Lama", "pre.f.back": "Kembali pada",
+    "pre.days.u": "hari", "pre.dir.in": "Jemput saat tiba", "pre.dir.out": "Antar saat check-out",
+    "pre.cut": "Pesan minimal {h} jam sebelumnya",
+    "pre.none": "Belum ada preorder yang cocok dengan tanggal dan jam ini.",
+    "pre.sub": "Preorder", "pre.est": "Subtotal preorder",
+    "pre.later": "Dibayar bareng booking. Tiap item berstatus \u201cMenunggu vendor\u201d sampai vendor konfirmasi. Kalau tidak bisa dipenuhi, dana dikembalikan penuh.",
+    "pre.status": "Menunggu vendor",
+    "pre.adjusted": "Beberapa pilihan tidak cocok lagi dengan tanggal atau kamar barumu, jadi dihapus atau disesuaikan. Cek lagi ya.",
+    "pre.fail": "Pemesanan gagal tersimpan, jadi belum ada yang terkirim. Coba lagi ya.",
+    "unit.demo.t": "Booking demo (belum tersimpan)",
+    "rt.t": "Waktu kamar", "rt.d": "Early check-in dan late check-out adalah tambahan waktu kamar, bukan pesanan vendor. Hanya muncul kalau kamar kosong di sekitar tanggalmu.", "rt.none": "Early check-in dan late check-out tidak tersedia untuk tanggal ini.",
+    "book.extras.d": "Sentuhan opsional untuk menginapmu.",
+    "book.sum": "Pesananmu",
+    "book.trip.t": "Jadikan liburan",
+    "book.trip.d": "Tambah kegiatan seru selama kamu di sini.",
+    "book.trip.add": "Tambah ke pesananku",
+    "book.trip.ok": "Sudah ditambahkan. Rencananya kami konfirmasi lewat WhatsApp.",
+    "unit.back": "Semua penginapan",
+    "unit.story": "Ruangnya",
+    "unit.amenities": "Yang termasuk",
+    "unit.where": "Lokasimu", "unit.where.d": "Alamat lengkap dikirim setelah kamu booking.", "unit.map": "Buka di Google Maps",
+    "unit.book": "Pesan langsung",
+    "unit.dates": "Tanggal",
+    "unit.nights": "malam",
+    "unit.total": "Total",
+    "unit.name": "Nama lengkap",
+    "unit.email": "Email",
+    "unit.phone": "Nomor WhatsApp",
+    "unit.pick": "Pilih tanggal untuk melihat harga.",
+    "mode.night": "Per malam",
+    "mode.night.d": "Check-in 14.00 · check-out 12.00",
+    "mode.transit": "Transit",
+    "mode.transit.d": "6 jam, hari yang sama · unit tertentu",
+    "mode.transit.s": "Transit 6 jam",
+    "transit.date": "Tanggal",
+    "transit.start": "Jam mulai",
+    "transit.until": "Sampai",
+    "transit.clean": "Slot bebas selama kosong. Hanya booking langsung.",
+    "unit.weekend": "Malam Jumat dan Sabtu tarifnya lebih tinggi.",
+    "unit.confirm": "Konfirmasi pesanan",
+    "unit.sending": "Mengirim…",
+    "unit.invalid": "Pilih tanggal yang valid dan lengkapi datamu.",
+    "unit.soldout": "Tidak tersedia di tanggal ini. Coba tanggal lain.",
+    "unit.ok.t": "Permintaan pesanan diterima",
+    "unit.ok.d": "Konfirmasi dan detail check-in tanpa kunci akan kami kirim lewat email dan WhatsApp.",
+    "unit.demo": "Mode demo: belum ada pemesanan atau pembayaran sungguhan.",
+    "unit.err": "Terjadi kesalahan. Silakan coba lagi.",
+    "unit.notfound": "Penginapan tidak ditemukan.",
+    "amen.wifi": "Wi-Fi cepat",
+    "amen.ac": "AC",
+    "amen.tv": "Smart TV dengan Netflix",
+    "amen.desk": "Meja kerja",
+    "amen.kettle": "Teko listrik & teh",
+    "amen.kitchenette": "Dapur kecil",
+    "amen.kitchen": "Dapur lengkap",
+    "amen.terrace": "Teras pribadi",
+    "amen.water": "Dispenser galon",
+    "amen.blackout": "Tirai blackout",
+    "amen.keyless": "Check-in tanpa kunci",
+    "perks.title": "Perks",
+    "perks.sub": "Preorder untuk menginapmu, disiapkan dan diantar vendor lokal kami, plus diskon di mitra lokal kami.",
+    "perks.addons": "Tambahan",
+    "perks.guide": "Panduan digitalmu",
+    "perks.guide.d": "Buka panduan untuk penginapanmu: Wi-Fi satu ketukan, cara buka pintu, tips lokal.",
+    "perks.guide.soon": "Link panduan aktif setelah pesananmu dikonfirmasi.",
+    "shop.title": "Bawa pulang",
+    "shop.sub": "Semua yang ada di kamar berasal dari brand yang kami suka. Scan QR di penginapanmu untuk memesan.",
+    "footer.by": "by Komplex.",
+    "footer.rights": "Kamar bertema dan rumah utuh di Yogyakarta."
+  }
+};
+</script>
+<script>/* Ilustrasi placeholder (SVG) untuk kartu unit, galeri, dan hero.
+   Nanti diganti foto asli: taruh file di assets/img/<slug>.jpg lalu isi "photo" di data/units.json. */
+(function () {
+  var TEAL = "#0097b1", DEEP = "#0b5568", NIGHT = "#06394a", SOFT = "#dbeef2", WARM = "#ffd9a0", WOOD = "#c9a77c", WOOD2 = "#a98756", WHITE = "#f7fbfc";
+
+  function wrap(id, body, defs) {
+    return '<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">' +
+      "<defs>" +
+      '<linearGradient id="sky-' + id + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + NIGHT + '"/><stop offset="1" stop-color="' + TEAL + '"/></linearGradient>' +
+      '<radialGradient id="glow-' + id + '"><stop offset="0" stop-color="' + WARM + '" stop-opacity=".85"/><stop offset="1" stop-color="' + WARM + '" stop-opacity="0"/></radialGradient>' +
+      (defs || "") + "</defs>" + body + "</svg>";
+  }
+  function stars(id, n, w, h) {
+    var o = "", s = 7;
+    for (var i = 0; i < n; i++) {
+      s = (s * 9301 + 49297) % 233280;
+      var x = (s / 233280) * w;
+      s = (s * 9301 + 49297) % 233280;
+      var y = (s / 233280) * h;
+      o += '<circle cx="' + x.toFixed(0) + '" cy="' + y.toFixed(0) + '" r="' + (i % 4 === 0 ? 1.6 : 1) + '" fill="#fff" opacity="' + (i % 3 ? 0.55 : 0.9) + '"/>';
+    }
+    return o;
+  }
+  function moon(cx, cy, r) {
+    return '<circle cx="' + cx + '" cy="' + cy + '" r="' + (r * 2.4) + '" fill="#fff6dc" opacity=".10"/><circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="#fff6dc"/>';
+  }
+  function windowLit(x, y, w, h) {
+    return '<rect x="' + (x - 6) + '" y="' + (y - 6) + '" width="' + (w + 12) + '" height="' + (h + 12) + '" fill="url(#glow-X)" opacity=".7"/><rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" fill="' + WARM + '"/><path d="M' + (x + w / 2) + " " + y + "v" + h + "M" + x + " " + (y + h / 2) + "h" + w + '" stroke="' + DEEP + '" stroke-width="1.5" opacity=".5"/>';
+  }
+  function tree(x, y, r) {
+    return '<rect x="' + (x - 2) + '" y="' + y + '" width="4" height="' + r + '" fill="#052f3c"/><circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="#075468"/><circle cx="' + (x + r * 0.5) + '" cy="' + (y + r * 0.2) + '" r="' + r * 0.7 + '" fill="#08627a"/>';
+  }
+
+  /* --- interior base: bedroom with moonlit window --- */
+  function room(id, extra) {
+    var b = "";
+    b += '<rect width="400" height="300" fill="' + SOFT + '"/>';
+    b += '<rect y="236" width="400" height="64" fill="' + WOOD + '"/><rect y="236" width="400" height="5" fill="' + WOOD2 + '"/>';
+    /* window */
+    b += '<rect x="236" y="38" width="124" height="134" rx="3" fill="url(#sky-' + id + ')"/>' + moon(300, 84, 15) + stars(id, 9, 124, 90).replace(/cx="(\d+)"/g, function (m, v) { return 'cx="' + (236 + +v) + '"'; }).replace(/cy="(\d+)"/g, function (m, v) { return 'cy="' + (38 + +v) + '"'; });
+    b += '<rect x="236" y="38" width="124" height="134" rx="3" fill="none" stroke="#fff" stroke-width="5"/><path d="M298 38v134M236 105h124" stroke="#fff" stroke-width="3"/>';
+    b += '<rect x="214" y="30" width="30" height="148" fill="#fff" opacity=".9"/><rect x="352" y="30" width="24" height="148" fill="#fff" opacity=".9"/>';
+    /* rug */
+    b += '<ellipse cx="130" cy="266" rx="118" ry="13" fill="' + TEAL + '" opacity=".25"/>';
+    /* bed */
+    b += '<rect x="34" y="112" width="190" height="78" rx="6" fill="' + TEAL + '"/>';
+    b += '<rect x="26" y="168" width="206" height="64" rx="9" fill="#fff"/>';
+    b += '<rect x="46" y="146" width="72" height="28" rx="11" fill="#f1f8fa" stroke="#cfe3e8"/><rect x="128" y="146" width="72" height="28" rx="11" fill="#f1f8fa" stroke="#cfe3e8"/>';
+    b += '<rect x="26" y="194" width="206" height="38" rx="7" fill="#e9f3f6"/><rect x="26" y="200" width="206" height="5" fill="' + TEAL + '" opacity=".45"/>';
+    b += '<rect x="34" y="230" width="190" height="14" rx="2" fill="' + WOOD2 + '"/>';
+    /* nightstand + lamp */
+    b += '<circle cx="272" cy="170" r="52" fill="url(#glow-' + id + ')"/>';
+    b += '<rect x="250" y="200" width="44" height="40" rx="2" fill="' + WOOD2 + '"/><rect x="250" y="200" width="44" height="5" fill="#8f7048"/>';
+    b += '<rect x="271" y="184" width="3" height="16" fill="#777"/><path d="M261 184h24l-4-24h-16z" fill="#ffe9c4"/>';
+    b += '<rect x="256" y="190" width="9" height="10" rx="2" fill="#fff"/>';
+    return b + (extra || "");
+  }
+
+  var S = {
+    room: function () { return wrap("room", room("room")); },
+    room2: function () {
+      var ex = '<rect x="318" y="196" width="76" height="6" fill="' + WOOD2 + '"/><rect x="324" y="202" width="4" height="38" fill="' + WOOD2 + '"/><rect x="384" y="202" width="4" height="38" fill="' + WOOD2 + '"/>' +
+        '<path d="M336 196l8-22h26l4 22z" fill="#2c4b55"/><rect x="332" y="194" width="48" height="3" fill="#2c4b55"/>' +
+        '<rect x="300" y="214" width="8" height="26" fill="#3f6b73"/><circle cx="304" cy="206" r="10" fill="#3f9a79"/><circle cx="312" cy="212" r="7" fill="#35866a"/>';
+      return wrap("room2", room("room2", ex));
+    },
+    villa: function () {
+      var b = '<rect width="400" height="300" fill="url(#sky-villa)"/>' + stars("villa", 22, 400, 130) + moon(330, 54, 13);
+      b += '<path d="M0 190L110 120L180 160L255 70L330 150L400 130V300H0z" fill="#0c6a80"/>';
+      b += '<path d="M255 70l8-12" stroke="#cfe6ec" stroke-width="3" opacity=".6"/>';
+      b += '<path d="M0 214Q100 170 200 206T400 190V300H0z" fill="' + DEEP + '"/>';
+      b += '<rect y="240" width="400" height="60" fill="#052f3c"/>';
+      b += '<polygon points="96,166 194,118 292,166" fill="#032733"/><rect x="108" y="166" width="172" height="72" fill="' + WHITE + '"/>';
+      b += windowLit(126, 184, 48, 34).replace("glow-X", "glow-villa") + windowLit(214, 184, 48, 34).replace("glow-X", "glow-villa");
+      b += '<rect x="182" y="190" width="24" height="48" fill="' + TEAL + '"/><rect x="100" y="238" width="188" height="7" fill="' + WOOD + '"/>';
+      b += tree(66, 196, 24) + tree(332, 200, 28) + tree(358, 214, 18);
+      return wrap("villa", b);
+    },
+    homestay1: function () {
+      var b = '<rect width="400" height="300" fill="url(#sky-homestay1)"/>' + stars("hs1", 20, 400, 140) + moon(320, 56, 14);
+      b += '<path d="M0 220Q120 196 240 216T400 206V300H0z" fill="' + DEEP + '"/><rect y="244" width="400" height="56" fill="#052f3c"/>';
+      b += '<polygon points="124,156 200,104 276,156" fill="#032733"/><rect x="136" y="154" width="128" height="86" fill="' + WHITE + '"/>';
+      b += windowLit(154, 176, 40, 34).replace("glow-X", "glow-homestay1") + '<rect x="216" y="184" width="30" height="56" fill="' + TEAL + '"/>';
+      b += tree(88, 204, 26) + tree(318, 208, 22) + '<rect x="270" y="226" width="26" height="14" rx="3" fill="' + WOOD + '"/>';
+      return wrap("homestay1", b);
+    },
+    homestay3: function () {
+      var b = '<rect width="400" height="300" fill="url(#sky-homestay3)"/>' + stars("hs3", 22, 400, 140) + moon(52, 52, 12);
+      b += '<path d="M0 216Q130 190 260 212T400 200V300H0z" fill="' + DEEP + '"/><rect y="244" width="400" height="56" fill="#052f3c"/>';
+      b += '<polygon points="52,158 200,98 348,158" fill="#032733"/><rect x="66" y="156" width="268" height="86" fill="' + WHITE + '"/>';
+      b += windowLit(86, 178, 44, 34).replace("glow-X", "glow-homestay3") + windowLit(152, 178, 44, 34).replace("glow-X", "glow-homestay3") + windowLit(272, 178, 44, 34).replace("glow-X", "glow-homestay3");
+      b += '<rect x="214" y="184" width="40" height="58" fill="' + TEAL + '"/>';
+      b += tree(34, 204, 26) + tree(372, 206, 24);
+      return wrap("homestay3", b);
+    },
+    apartment: function () {
+      var b = '<rect width="400" height="300" fill="url(#sky-apartment)"/>' + stars("apt", 16, 400, 110) + moon(60, 50, 12);
+      b += '<rect x="20" y="130" width="70" height="170" fill="#0a5266"/><rect x="300" y="110" width="80" height="190" fill="#0a5266"/><rect x="96" y="160" width="40" height="140" fill="#0d6076"/>';
+      b += '<rect x="140" y="40" width="130" height="260" fill="' + WHITE + '"/><rect x="140" y="40" width="130" height="8" fill="' + DEEP + '"/>';
+      var lit = [1, 0, 1, 1, 0, 0, 1, 0, 1, 0, 1, 1, 0, 1, 0, 0, 1, 0];
+      var k = 0;
+      for (var r = 0; r < 6; r++) for (var c = 0; c < 3; c++) {
+        var x = 154 + c * 38, y = 62 + r * 34;
+        b += '<rect x="' + x + '" y="' + y + '" width="26" height="22" fill="' + (lit[k++] ? WARM : "#a9cfd8") + '"/>';
+      }
+      b += '<rect x="190" y="262" width="30" height="38" fill="' + TEAL + '"/><rect y="288" width="400" height="12" fill="#052f3c"/>';
+      return wrap("apartment", b);
+    },
+    nightstand: function () {
+      var b = '<rect width="400" height="300" fill="' + SOFT + '"/><circle cx="200" cy="120" r="150" fill="url(#glow-ns)"/>';
+      b += '<rect y="226" width="400" height="74" fill="' + WOOD + '"/><rect y="226" width="400" height="6" fill="' + WOOD2 + '"/>';
+      b += '<rect x="196" y="150" width="6" height="76" fill="#777"/><path d="M160 152h80l-14-70h-52z" fill="#ffe9c4"/>';
+      b += '<path d="M292 226v-48q0-12 12-12h30q12 0 12 12v48z" fill="#fff" stroke="#cfe3e8"/><path d="M346 188q16 0 16 12t-16 12" fill="none" stroke="#e6eef0" stroke-width="5"/>';
+      b += '<path d="M312 156q-6-12 0-22M328 156q-6-12 0-22" stroke="#fff" stroke-width="3" fill="none" opacity=".8" stroke-linecap="round"/>';
+      b += '<ellipse cx="96" cy="222" rx="50" ry="8" fill="#8f7048"/><ellipse cx="96" cy="214" rx="48" ry="9" fill="#d2b07e"/><ellipse cx="96" cy="214" rx="32" ry="5" fill="none" stroke="#a98756" stroke-width="2"/>';
+      return wrap("ns", b);
+    },
+    window: function () {
+      var b = '<rect width="400" height="300" fill="' + SOFT + '"/><rect x="90" y="30" width="220" height="230" fill="url(#sky-win)"/>' + stars("win", 22, 220, 150).replace(/cx="(\d+)"/g, function (m, v) { return 'cx="' + (90 + +v) + '"'; }).replace(/cy="(\d+)"/g, function (m, v) { return 'cy="' + (30 + +v) + '"'; }) + moon(240, 90, 20);
+      b += '<path d="M90 190Q150 150 200 180T310 168V260H90z" fill="' + DEEP + '"/>';
+      b += '<rect x="90" y="30" width="220" height="230" fill="none" stroke="#fff" stroke-width="6"/><path d="M200 30v230M90 145h220" stroke="#fff" stroke-width="3"/>';
+      b += '<path d="M64 20h46v250H64z" fill="#fff" opacity=".92"/><path d="M290 20h46v250h-46z" fill="#fff" opacity=".92"/>';
+      return wrap("win", b);
+    }
+  };
+
+  /* hero: malam di atas atap joglo, motif bintang "*" dari logo */
+  function joglo(cx, base, h, bottom, fill, lit) {
+    var l = cx - base / 2, r = cx + base / 2, q1 = cx - base / 4, q2 = cx + base / 4, ty = bottom - h * 0.46, py = bottom - h;
+    var s = '<polygon points="' + l + "," + bottom + " " + q1 + "," + ty + " " + q2 + "," + ty + " " + r + "," + bottom + '" fill="' + fill + '"/>';
+    s += '<polygon points="' + (q1 + 14) + "," + ty + " " + (cx - base * 0.09) + "," + py + " " + (cx + base * 0.09) + "," + py + " " + (q2 - 14) + "," + ty + '" fill="' + fill + '"/>';
+    s += '<rect x="' + (cx - base * 0.3) + '" y="' + (bottom - 4) + '" width="' + base * 0.6 + '" height="40" fill="' + fill + '"/>';
+    if (lit) s += '<rect x="' + (cx - 14) + '" y="' + (bottom + 8) + '" width="28" height="18" fill="' + WARM + '"/><circle cx="' + cx + '" cy="' + (bottom + 12) + '" r="40" fill="' + WARM + '" opacity=".12"/>';
+    return s;
+  }
+  S.hero = function () {
+    var b = '<svg viewBox="0 0 1440 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>' +
+      '<linearGradient id="hg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#04303d"/><stop offset=".55" stop-color="#007a94"/><stop offset="1" stop-color="#2bb3c9"/></linearGradient>' +
+      '<radialGradient id="hm"><stop offset="0" stop-color="#fff6dc" stop-opacity=".35"/><stop offset="1" stop-color="#fff6dc" stop-opacity="0"/></radialGradient></defs>';
+    b += '<rect width="1440" height="640" fill="url(#hg)"/>';
+    b += stars("h", 70, 1440, 330).replace(/<circle/g, "<circle");
+    b += '<text x="1090" y="470" font-family="Montserrat, sans-serif" font-weight="700" font-size="520" fill="#fff" opacity=".07" text-anchor="middle">*</text>';
+    b += '<circle cx="1120" cy="150" r="170" fill="url(#hm)"/><circle cx="1120" cy="150" r="42" fill="#fff6dc"/>';
+    b += '<path d="M0 470Q260 410 520 456T1040 430T1440 450V640H0z" fill="#06596e" opacity=".7"/>';
+    b += joglo(300, 330, 170, 520, "#053d4d", true) + joglo(1040, 420, 210, 524, "#053d4d", true) + joglo(1330, 260, 140, 540, "#04323f", false);
+    b += joglo(640, 240, 120, 560, "#04323f", false) + joglo(120, 220, 110, 566, "#04323f", false);
+    b += '<rect y="568" width="1440" height="72" fill="#032733"/></svg>';
+    return b;
+  };
+
+
+  /* --- partner scenes --- */
+  S.coffee = function () {
+    var b = '<rect width="400" height="300" fill="' + SOFT + '"/>';
+    b += '<circle cx="110" cy="70" r="70" fill="url(#glow-cf)"/><circle cx="290" cy="70" r="70" fill="url(#glow-cf)"/>';
+    b += '<path d="M110 0v40M290 0v40" stroke="#555" stroke-width="2"/><path d="M92 40h36l-6 26h-24zM272 40h36l-6 26h-24z" fill="#2c4b55"/>';
+    b += '<rect y="214" width="400" height="86" fill="' + WOOD + '"/><rect y="214" width="400" height="8" fill="' + WOOD2 + '"/>';
+    b += '<path d="M150 214v-60q0-14 14-14h72q14 0 14 14v60z" fill="#fff" stroke="#cfe3e8"/><path d="M250 160q30 0 30 24t-30 24" fill="none" stroke="#e6eef0" stroke-width="9"/><ellipse cx="200" cy="148" rx="48" ry="8" fill="#6b4a32"/>';
+    b += '<path d="M180 128q-8-16 0-30M204 128q-8-16 0-30M228 128q-8-16 0-30" stroke="#fff" stroke-width="4" fill="none" opacity=".85" stroke-linecap="round"/>';
+    b += '<circle cx="74" cy="236" r="18" fill="#fff" stroke="#cfe3e8"/><ellipse cx="74" cy="232" rx="13" ry="4" fill="#6b4a32"/>';
+    return wrap("cf", b);
+  };
+  S.restaurant = function () {
+    var b = '<rect width="400" height="300" fill="url(#sky-rs)"/>' + stars("rs", 10, 400, 90);
+    b += '<path d="M0 40Q200 90 400 40" stroke="#2c4b55" stroke-width="2" fill="none"/>';
+    for (var i = 0; i < 9; i++) { var x = 22 + i * 44, y = 40 + 38 * Math.sin((x / 400) * Math.PI); b += '<circle cx="' + x + '" cy="' + (y + 6).toFixed(0) + '" r="14" fill="url(#glow-rs)"/><circle cx="' + x + '" cy="' + (y + 6).toFixed(0) + '" r="4" fill="' + WARM + '"/>'; }
+    b += '<rect y="200" width="400" height="100" fill="' + WOOD + '"/><rect y="200" width="400" height="8" fill="' + WOOD2 + '"/>';
+    b += '<ellipse cx="130" cy="236" rx="62" ry="16" fill="#fff"/><ellipse cx="130" cy="232" rx="42" ry="9" fill="#c8552d"/><ellipse cx="270" cy="244" rx="62" ry="16" fill="#fff"/><ellipse cx="270" cy="240" rx="42" ry="9" fill="#7a9b3c"/>';
+    b += '<path d="M40 264l90-10M360 270l-90-12" stroke="#a98756" stroke-width="3"/>';
+    return wrap("rs", b);
+  };
+  S.spa = function () {
+    var b = '<rect width="400" height="300" fill="#e8f1ee"/><circle cx="300" cy="120" r="120" fill="url(#glow-sp)"/>';
+    b += '<rect y="226" width="400" height="74" fill="#d8c7a8"/>';
+    b += '<ellipse cx="130" cy="228" rx="64" ry="14" fill="#555"/><ellipse cx="130" cy="206" rx="48" ry="12" fill="#666"/><ellipse cx="130" cy="188" rx="32" ry="10" fill="#777"/>';
+    b += '<path d="M60 226Q20 150 70 120Q60 180 100 214M200 226Q250 160 214 110Q226 170 168 216" fill="#3f9a79" opacity=".85"/>';
+    b += '<rect x="292" y="176" width="40" height="50" rx="4" fill="#fff"/><path d="M312 176q-8-14 0-26q8 12 0 26z" fill="' + WARM + '"/>';
+    b += '<rect x="250" y="214" width="130" height="12" rx="3" fill="#fff"/><rect x="262" y="204" width="106" height="12" rx="3" fill="#cfe9ef"/>';
+    return wrap("sp", b);
+  };
+  S.batik = function () {
+    var defs = '<pattern id="bp" width="40" height="40" patternUnits="userSpaceOnUse"><rect width="40" height="40" fill="#0b4a5e"/><path d="M20 4l16 16-16 16L4 20z" fill="none" stroke="#e8d8b0" stroke-width="2"/><circle cx="20" cy="20" r="3" fill="#e8d8b0"/></pattern>';
+    var b = '<rect width="400" height="300" fill="#efe6d6"/><rect y="250" width="400" height="50" fill="' + WOOD + '"/>';
+    b += '<path d="M0 30h400" stroke="#8f7048" stroke-width="4"/><path d="M60 30l-4 8h72l-4-8M240 30l-4 8h72l-4-8" fill="#8f7048"/>';
+    b += '<rect x="50" y="38" width="90" height="190" fill="url(#bp)"/><rect x="236" y="38" width="90" height="210" fill="url(#bp)" opacity=".92"/>';
+    b += '<rect x="160" y="200" width="60" height="50" fill="#fff"/><path d="M168 200v-26l-12-8M182 200v-34" stroke="#555" stroke-width="3"/><circle cx="154" cy="165" r="5" fill="none" stroke="#555" stroke-width="3"/><path d="M356 250v-70" stroke="#a98756" stroke-width="5"/>';
+    return wrap("bt", b, defs);
+  };
+  window.NITES_SCENE_PARTNER = function (cat) { return { coffee: "coffee", restaurant: "restaurant", spa: "spa", batik: "batik", product: "nightstand", creator: "window", culture: "window" }[cat] || "coffee"; };
+
+  window.NITES_SCENE = function (kind) { return (S[kind] || S.room)(); };
+  window.NITES_SCENE_FOR = function (unit) {
+    return unit.slug.indexOf("deluxe") > -1 ? "room2" : unit.type === "hotel" ? "room" : unit.type === "villa" ? "villa" :
+      unit.bedrooms === 3 ? "homestay3" : unit.type === "homestay" ? "homestay1" : "apartment";
+  };
+
+  /* ===== 80s pop art, khas Indonesia (override) ===== */
+  var PK="#ff4f9a", YL="#ffc83d", RD="#e8412f", GR="#2fa37a", CR="#fff3dc", IN="#12323a";
+  var THEMES = {
+    listening:{wall:PK,deco:YL,m:"speaker"}, art:{wall:YL,deco:PK,m:"frame"}, slow:{wall:"#9fdde8",deco:CR,m:"plant"},
+    graphic:{wall:TEAL,deco:YL,m:"stripes"}, collector:{wall:RD,deco:CR,m:"shelf"}, vinyl:{wall:"#7a3fd0",deco:PK,m:"record"}
+  };
+  function kawung(id, c1, c2) {
+    return '<pattern id="kw-'+id+'" width="40" height="40" patternUnits="userSpaceOnUse"><rect width="40" height="40" fill="'+c1+'"/>' +
+      '<ellipse cx="10" cy="20" rx="8" ry="14" fill="'+c2+'" opacity=".35"/><ellipse cx="30" cy="20" rx="8" ry="14" fill="'+c2+'" opacity=".35"/>' +
+      '<ellipse cx="20" cy="10" rx="14" ry="8" fill="'+c2+'" opacity=".35"/><ellipse cx="20" cy="30" rx="14" ry="8" fill="'+c2+'" opacity=".35"/></pattern>';
+  }
+  function dots(id, c) { return '<pattern id="dt-'+id+'" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="7" cy="7" r="3" fill="'+c+'" opacity=".45"/></pattern>'; }
+  function popRoom(key) {
+    var t = THEMES[key] || THEMES.listening, id = "pr" + key;
+    var defs = kawung(id, t.wall, "#fff") + dots(id, "#fff");
+    var b = '<rect width="400" height="300" fill="url(#kw-'+id+')"/><rect width="400" height="300" fill="url(#dt-'+id+')" opacity=".5"/>';
+    b += '<rect y="232" width="400" height="68" fill="'+CR+'"/><rect y="232" width="400" height="5" fill="'+IN+'"/>';
+    b += '<circle cx="300" cy="96" r="58" fill="'+t.deco+'" stroke="'+IN+'" stroke-width="4"/>';
+    for (var i = 0; i < 4; i++) b += '<rect x="240" y="' + (112 + i * 12) + '" width="120" height="5" fill="'+t.wall+'" opacity=".9"/>';
+    /* bed */
+    b += '<rect x="24" y="130" width="180" height="70" rx="8" fill="'+IN+'"/><rect x="18" y="176" width="196" height="58" rx="10" fill="#fff" stroke="'+IN+'" stroke-width="4"/>';
+    b += '<rect x="18" y="196" width="196" height="34" rx="8" fill="'+t.deco+'" stroke="'+IN+'" stroke-width="4"/>';
+    b += '<rect x="40" y="150" width="62" height="28" rx="12" fill="'+YL+'" stroke="'+IN+'" stroke-width="3"/><rect x="112" y="150" width="62" height="28" rx="12" fill="'+PK+'" stroke="'+IN+'" stroke-width="3"/>';
+    /* motif */
+    var m = t.m;
+    if (m === "speaker") b += '<rect x="262" y="160" width="60" height="74" rx="6" fill="'+IN+'"/><circle cx="292" cy="182" r="9" fill="#fff"/><circle cx="292" cy="212" r="15" fill="#fff"/><circle cx="292" cy="212" r="7" fill="'+PK+'"/>';
+    if (m === "frame") b += '<rect x="250" y="40" width="64" height="84" fill="#fff" stroke="'+IN+'" stroke-width="5"/><circle cx="282" cy="72" r="14" fill="'+PK+'"/><path d="M256 118l22-30 18 20 12-12 6 22z" fill="'+TEAL+'"/><rect x="326" y="150" width="46" height="62" fill="#fff" stroke="'+IN+'" stroke-width="4"/><rect x="336" y="162" width="26" height="38" fill="'+RD+'"/>';
+    if (m === "plant") b += '<rect x="278" y="196" width="34" height="38" rx="4" fill="'+RD+'" stroke="'+IN+'" stroke-width="3"/><path d="M295 196q-30-30-6-70M295 196q30-24 16-60M295 196q-4-40 4-82" stroke="'+GR+'" stroke-width="8" fill="none" stroke-linecap="round"/>';
+    if (m === "stripes") b += '<g stroke="'+IN+'" stroke-width="4"><rect x="250" y="150" width="120" height="84" fill="'+PK+'"/><path d="M250 178h120M250 206h120" /><rect x="268" y="162" width="20" height="60" fill="'+YL+'"/><circle cx="338" cy="190" r="16" fill="#fff"/></g>';
+    if (m === "shelf") b += '<rect x="250" y="148" width="130" height="6" fill="'+IN+'"/><rect x="250" y="196" width="130" height="6" fill="'+IN+'"/><circle cx="270" cy="134" r="12" fill="'+YL+'" stroke="'+IN+'" stroke-width="3"/><rect x="292" y="120" width="20" height="28" fill="'+TEAL+'" stroke="'+IN+'" stroke-width="3"/><path d="M334 148l10-26 10 26z" fill="'+PK+'" stroke="'+IN+'" stroke-width="3"/><rect x="262" y="166" width="26" height="30" fill="#fff" stroke="'+IN+'" stroke-width="3"/><circle cx="326" cy="180" r="14" fill="'+GR+'" stroke="'+IN+'" stroke-width="3"/>';
+    if (m === "record") b += '<rect x="246" y="190" width="130" height="44" rx="6" fill="'+IN+'"/><circle cx="296" cy="168" r="42" fill="'+IN+'"/><circle cx="296" cy="168" r="30" fill="none" stroke="#555" stroke-width="2"/><circle cx="296" cy="168" r="14" fill="'+PK+'"/><circle cx="296" cy="168" r="3" fill="#fff"/><path d="M352 150l-30 18" stroke="#fff" stroke-width="4"/>';
+    return wrap(id, b, defs);
+  }
+  function popHome(key) {
+    var c = {pakem:[GR,YL],palagan:[PK,TEAL],ngaglik:[YL,RD]}[key] || [PK,TEAL], id = "ph" + key;
+    var defs = dots(id, "#fff");
+    var b = '<rect width="400" height="300" fill="'+CR+'"/><rect width="400" height="170" fill="url(#dt-'+id+')"/>';
+    b += '<circle cx="320" cy="78" r="46" fill="'+c[1]+'" stroke="'+IN+'" stroke-width="4"/>';
+    if (key === "pakem") b += '<path d="M10 190L120 60L200 150L250 100L400 190z" fill="'+TEAL+'" stroke="'+IN+'" stroke-width="4"/><path d="M96 90l24-30 22 28z" fill="#fff" opacity=".8"/>';
+    b += '<rect y="232" width="400" height="68" fill="'+c[0]+'"/><rect y="232" width="400" height="5" fill="'+IN+'"/>';
+    b += '<polygon points="62,150 200,84 338,150" fill="'+IN+'"/><polygon points="86,150 200,98 314,150" fill="'+c[1]+'" stroke="'+IN+'" stroke-width="4"/>';
+    b += '<rect x="82" y="148" width="236" height="88" fill="#fff" stroke="'+IN+'" stroke-width="4"/>';
+    b += '<rect x="104" y="170" width="52" height="38" fill="'+WARM+'" stroke="'+IN+'" stroke-width="3"/><rect x="244" y="170" width="52" height="38" fill="'+WARM+'" stroke="'+IN+'" stroke-width="3"/><rect x="176" y="178" width="48" height="58" fill="'+c[0]+'" stroke="'+IN+'" stroke-width="3"/><circle cx="214" cy="210" r="3" fill="'+IN+'"/>';
+    b += '<circle cx="46" cy="214" r="24" fill="'+GR+'" stroke="'+IN+'" stroke-width="3"/><circle cx="360" cy="216" r="20" fill="'+GR+'" stroke="'+IN+'" stroke-width="3"/>';
+    return wrap(id, b, defs);
+  }
+  Object.keys(THEMES).forEach(function (k) { S["pr_" + k] = function () { return popRoom(k); }; });
+  ["pakem","palagan","ngaglik"].forEach(function (k) { S["ph_" + k] = function () { return popHome(k); }; });
+
+  /* hero: matahari 80s bergaris, Merapi, atap joglo, pita kawung */
+  S.hero = function () {
+    var b = '<svg viewBox="0 0 1440 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>' +
+      '<linearGradient id="hg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff4f9a"/><stop offset=".55" stop-color="#ff8a5c"/><stop offset="1" stop-color="#ffc83d"/></linearGradient>' +
+      '<linearGradient id="sun" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3dc"/><stop offset="1" stop-color="#ffc83d"/></linearGradient>' +
+      '<clipPath id="sc"><circle cx="1060" cy="300" r="190"/></clipPath>' + kawung("hero", "#0097b1", "#fff") + dots("hero", "#fff") + '</defs>';
+    b += '<rect width="1440" height="640" fill="url(#hg)"/><rect width="1440" height="640" fill="url(#dt-hero)" opacity=".35"/>';
+    b += '<g clip-path="url(#sc)"><rect x="860" y="100" width="400" height="400" fill="url(#sun)"/>';
+    for (var i = 0; i < 7; i++) b += '<rect x="860" y="' + (300 + i * 26) + '" width="400" height="' + (4 + i * 3) + '" fill="#ff4f9a"/>';
+    b += '</g>';
+    b += '<path d="M420 520L700 250L780 330L860 220L1180 520z" fill="#12323a"/><path d="M820 250l40-30 36 34z" fill="#fff" opacity=".85"/>';
+    b += joglo(260, 360, 190, 520, "#12323a", true) + joglo(1180, 300, 150, 528, "#12323a", true);
+    b += '<rect y="548" width="1440" height="92" fill="url(#kw-hero)"/><rect y="544" width="1440" height="6" fill="#12323a"/>';
+    return b + '</svg>';
+  };
+
+  window.NITES_SCENE_FOR = function (unit) {
+    if (unit.theme) return (unit.line === "home" ? "ph_" : "pr_") + unit.theme;
+    return "pr_listening";
+  };
+
+  /* ===== retro minimal: blok warna + satu objek (override) ===== */
+  var TC="#e4672e", MU="#f0b63a", PL="#6b3fa0", CO="#e5584b", NV="#1f4e9a", RED="#c8362f", INK="#1d1410";
+  var RT = {
+    listening:{wall:TC,floor:MU,obj:"speaker",pouf:RED}, art:{wall:MU,floor:TC,obj:"canvas",pouf:PL},
+    slow:{wall:"#7cc6d1",floor:CR,obj:"plant",pouf:CR}, graphic:{wall:PL,floor:"#cbb8ea",obj:"ribs",pouf:MU},
+    collector:{wall:CO,floor:CR,obj:"shelf",pouf:INK}, vinyl:{wall:NV,floor:TC,obj:"record",pouf:RED}
+  };
+  function shade(id){return '<linearGradient id="sh-'+id+'" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".18"/><stop offset="1" stop-color="#000" stop-opacity=".16"/></linearGradient>';}
+  function pouf(x,y,w,c){return '<ellipse cx="'+x+'" cy="'+(y+4)+'" rx="'+(w*.62)+'" ry="'+(w*.1)+'" fill="#000" opacity=".2"/><path d="M'+(x-w/2)+' '+y+'q0-'+(w*.62)+' '+(w/2)+'-'+(w*.62)+'t'+(w/2)+' '+(w*.62)+'z" fill="'+c+'"/><path d="M'+(x-w/2)+' '+y+'q0-'+(w*.62)+' '+(w/2)+'-'+(w*.62)+'t'+(w/2)+' '+(w*.62)+'z" fill="url(#sh-X)"/>';}
+  function plantObj(x,y,sc){var o='<ellipse cx="'+x+'" cy="'+(y+3)+'" rx="'+(30*sc)+'" ry="'+(5*sc)+'" fill="#000" opacity=".2"/><path d="M'+(x-24*sc)+' '+y+'l'+(6*sc)+' -'+(40*sc)+'h'+(36*sc)+'l'+(6*sc)+' '+(40*sc)+'z" fill="#c9a06a"/>';
+    [[-60,-20],[-30,-38],[0,-46],[30,-36],[58,-18]].forEach(function(a,i){o+='<path d="M'+x+' '+(y-38*sc)+'q'+(a[0]*sc)+' '+(a[1]*2.2*sc)+' '+(a[0]*1.3*sc)+' '+(a[1]*3.2*sc)+'q-'+(8*sc)+' -'+(10*sc)+' -'+(a[0]*1.3*sc)+' -'+(a[1]*3.2*sc)+'z" fill="'+(i%2?"#2f6b4f":"#245a41")+'"/>';});
+    return o;}
+  function lamp(x,y,h,c){return '<path d="M'+x+' '+y+'v-'+h+'q0-46 50-40" stroke="'+INK+'" stroke-width="3" fill="none"/><path d="M'+(x+38)+' '+(y-h-34)+'l30 10-30 8z" fill="'+(c||NV)+'"/><ellipse cx="'+x+'" cy="'+(y+2)+'" rx="18" ry="4" fill="'+INK+'"/>';}
+  function ribs(x,w,h,c){var o="";for(var i=0;i<w/16;i++)o+='<rect x="'+(x+i*16)+'" y="0" width="8" height="'+h+'" fill="'+c+'" opacity=".55"/>';return o;}
+  function arch(x,w,top,bot,c){return '<path d="M'+x+' '+bot+'V'+(top+w/2)+'a'+(w/2)+' '+(w/2)+' 0 0 1 '+w+' 0V'+bot+'z" fill="'+c+'"/>';}
+  function rtRoom(key){
+    var t=RT[key]||RT.listening,id="rt"+key,fy=226,b='';
+    b+='<rect width="400" height="300" fill="'+t.wall+'"/>'+arch(262,110,40,fy,"#000").replace('fill="#000"','fill="#000" opacity=".14"')+ribs(10,70,fy,"#000").replace(/opacity="\.55"/g,'opacity=".10"');
+    b+='<rect y="'+fy+'" width="400" height="'+(300-fy)+'" fill="'+t.floor+'"/><rect width="400" height="300" fill="url(#sh-'+id+')"/>';
+    var o=t.obj;
+    if(o==="speaker")b+='<rect x="288" y="108" width="52" height="118" rx="8" fill="'+INK+'"/><circle cx="314" cy="138" r="10" fill="#444"/><circle cx="314" cy="186" r="20" fill="#444"/><circle cx="314" cy="186" r="9" fill="#222"/>'+lamp(62,fy,120);
+    if(o==="canvas")b+='<rect x="276" y="70" width="70" height="120" fill="#fff"/><circle cx="311" cy="112" r="20" fill="'+TC+'"/><path d="M276 190l32-44 24 28 14-14v30z" fill="'+NV+'"/>'+lamp(60,fy,120,PL);
+    if(o==="plant")b+=plantObj(310,fy,1.15)+lamp(64,fy,118,TC);
+    if(o==="ribs")b+='<rect x="276" y="170" width="76" height="56" rx="14" fill="'+MU+'"/>'+lamp(66,fy,118,MU);
+    if(o==="shelf")b+='<rect x="262" y="96" width="100" height="5" fill="'+INK+'"/><rect x="262" y="150" width="100" height="5" fill="'+INK+'"/><rect x="262" y="204" width="100" height="5" fill="'+INK+'"/><circle cx="282" cy="84" r="12" fill="'+MU+'"/><rect x="306" y="70" width="18" height="26" fill="'+NV+'"/><path d="M336 96l10-24 10 24z" fill="#fff"/><circle cx="290" cy="138" r="12" fill="#fff"/><rect x="316" y="124" width="32" height="26" fill="'+MU+'"/><circle cx="302" cy="192" r="12" fill="'+PL+'"/>'+lamp(64,fy,118,INK);
+    if(o==="record")b+='<circle cx="312" cy="120" r="64" fill="'+INK+'"/><circle cx="312" cy="120" r="44" fill="none" stroke="#444" stroke-width="2"/><circle cx="312" cy="120" r="22" fill="'+MU+'"/><circle cx="312" cy="120" r="3" fill="'+INK+'"/>'+lamp(62,fy,116,MU);
+    b+=pouf(168,fy+22,100,t.pouf).replace("sh-X",id=="x"?"x":"sh-"+id);
+    return wrap(id,b,shade(id));
+  }
+  function rtHome(key){
+    var c={pakem:[MU,"#2f6b4f",TC],palagan:[CO,"#7cc6d1",PL],ngaglik:[TC,MU,NV]}[key]||[CO,MU,PL],id="rh"+key,b='';
+    b+='<rect width="400" height="300" fill="'+CR+'"/><circle cx="318" cy="76" r="40" fill="'+c[1]+'"/>';
+    if(key==="pakem")b+='<path d="M0 190L120 80L190 150L260 100L400 190z" fill="'+c[1]+'" opacity=".6"/>';
+    b+='<rect y="226" width="400" height="74" fill="'+c[2]+'"/><rect x="70" y="120" width="260" height="108" fill="'+c[0]+'"/><rect x="58" y="108" width="284" height="16" fill="'+INK+'"/>';
+    b+=arch(168,64,142,228,CR)+'<rect x="96" y="150" width="46" height="40" fill="'+CR+'"/><rect x="258" y="150" width="46" height="40" fill="'+CR+'"/>';
+    b+=plantObj(358,228,.7)+'<ellipse cx="200" cy="230" rx="140" ry="6" fill="#000" opacity=".15"/><rect width="400" height="300" fill="url(#sh-'+id+')"/>';
+    return wrap(id,b,shade(id));
+  }
+  Object.keys(RT).forEach(function(k){S["pr_"+k]=function(){return rtRoom(k);};});
+  ["pakem","palagan","ngaglik"].forEach(function(k){S["ph_"+k]=function(){return rtHome(k);};});
+
+  S.hero=function(){
+    var b='<svg viewBox="0 0 1440 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="hs" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset="1" stop-color="#000" stop-opacity=".16"/></linearGradient></defs>';
+    b+='<rect width="1440" height="640" fill="'+TC+'"/>';
+    b+='<g transform="translate(560 0)">'+ribs(0,300,560,"#000").replace(/opacity="\.55"/g,'opacity=".12"')+'</g>';
+    b+=arch(1090,300,60,560,MU);
+    b+='<rect y="560" width="1440" height="80" fill="'+MU+'"/><rect width="1440" height="640" fill="url(#hs)"/>';
+    b+=pouf(880,576,230,RED).replace("sh-X","hs");
+    b+=lamp(700,576,330,NV).replace(/stroke-width="3"/,'stroke-width="5"');
+    b+=plantObj(1230,576,2.2);
+    return b+'</svg>';
+  };
+
+  /* ===== tile "foto menyusul": ikon pop art flat (teal / putih / oranye) ===== */
+  var OR2="#f26a21", TL="#0097b1", INK2="#12323a";
+  function soon(icon) {
+    var b = '<rect width="400" height="300" fill="#e6f4f7"/><circle cx="200" cy="132" r="84" fill="' + OR2 + '"/>';
+    b += '<g transform="translate(200 132)" stroke="' + INK2 + '" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">' + icon + "</g>";
+    b += '<text x="200" y="262" text-anchor="middle" font-family="Montserrat, sans-serif" font-size="13" font-weight="600" letter-spacing="3" fill="' + INK2 + '" opacity=".6">PHOTO COMING SOON</text>';
+    return wrap("soon", b);
+  }
+  var ICONS = {
+    movie: '<rect x="-46" y="-14" width="92" height="58" rx="5" fill="#fff"/><path d="M-46 -14l92 -22v26l-92 22z" fill="' + INK2 + '"/><path d="M-26 -19v26M-2 -25v26M22 -31v26" stroke="#fff"/>',
+    game: '<rect x="-52" y="-26" width="104" height="60" rx="26" fill="#fff"/><path d="M-30 -2h20M-20 -12v20" /><circle cx="22" cy="-8" r="5" fill="' + TL + '"/><circle cx="36" cy="6" r="5" fill="' + TL + '"/>',
+    comic: '<path d="M-54 -34h108a8 8 0 0 1 8 8v44a8 8 0 0 1 -8 8h-60l-24 22v-22h-24a8 8 0 0 1 -8 -8v-44a8 8 0 0 1 8 -8z" fill="#fff"/><text x="0" y="6" text-anchor="middle" font-family="Montserrat, sans-serif" font-size="26" font-weight="800" fill="' + OR2 + '" stroke="none">POW!</text>',
+    analog: '<rect x="-52" y="-24" width="104" height="66" rx="8" fill="#fff"/><path d="M-22 -24l8 -12h28l8 12" fill="#fff"/><circle cx="0" cy="9" r="21" fill="' + TL + '"/><circle cx="0" cy="9" r="9" fill="#fff"/>',
+    music: '<circle cx="0" cy="0" r="52" fill="' + INK2 + '"/><circle cx="0" cy="0" r="34" fill="none" stroke="#fff" stroke-width="2"/><circle cx="0" cy="0" r="17" fill="' + TL + '" stroke="none"/><circle cx="0" cy="0" r="3" fill="#fff" stroke="none"/>',
+    ads: '<rect x="-56" y="-34" width="112" height="56" rx="6" fill="#fff"/><path d="M-6 22v34M-30 56h48"/><text x="0" y="0" text-anchor="middle" font-family="Montserrat, sans-serif" font-size="22" font-weight="800" fill="' + TL + '" stroke="none">IKLAN</text>',
+    home: '<path d="M-56 4l56 -50 56 50" fill="none"/><path d="M-42 -6v52h84v-52" fill="#fff"/><rect x="-12" y="14" width="24" height="32" fill="' + TL + '"/>'
+  };
+  Object.keys(ICONS).forEach(function (k) { S["soon_" + k] = function () { return soon(ICONS[k]); }; });
+  window.NITES_SCENE_FOR = function (unit) {
+    if (unit.line === "home") return "soon_home";
+    return "soon_" + (unit.theme || "movie");
+  };
+
+  /* ===== tile minimal: ikon garis tipis ===== */
+  var LI = {
+    movie: '<rect x="-40" y="-8" width="80" height="48" rx="4"/><path d="M-40 -8l80 -20M-22 -13l8 -12M2 -19l8 -12M26 -25l8 -12"/>',
+    game: '<rect x="-48" y="-22" width="96" height="52" rx="24"/><path d="M-30 -2h18M-21 -11v18"/><circle cx="20" cy="-6" r="3"/><circle cx="32" cy="6" r="3"/>',
+    comic: '<path d="M-50 -30h100a6 6 0 0 1 6 6v40a6 6 0 0 1 -6 6h-56l-22 20v-20h-22a6 6 0 0 1 -6 -6v-40a6 6 0 0 1 6 -6z"/>',
+    analog: '<rect x="-48" y="-22" width="96" height="60" rx="8"/><path d="M-18 -22l6 -10h24l6 10"/><circle cx="0" cy="8" r="19"/><circle cx="0" cy="8" r="7"/>',
+    music: '<circle cx="0" cy="0" r="46"/><circle cx="0" cy="0" r="28"/><circle cx="0" cy="0" r="8"/>',
+    ads: '<rect x="-52" y="-30" width="104" height="52" rx="5"/><path d="M0 22v30M-24 52h48"/>',
+    home: '<path d="M-52 4l52 -46 52 46"/><path d="M-38 -6v50h76v-50"/><path d="M-10 44v-26h20v26"/>'
+  };
+  Object.keys(LI).forEach(function (k) {
+    S["soon_" + k] = function () {
+      return wrap("soon", '<rect width="400" height="300" fill="#eef4f5"/><g transform="translate(200 128)" fill="none" stroke="#0097b1" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">' + LI[k] + '</g><text x="200" y="250" text-anchor="middle" font-family="Montserrat, sans-serif" font-size="11" font-weight="500" letter-spacing="3" fill="#5f7a82">PHOTO COMING SOON</text>');
+    };
+  });
+})();
+
+window.NITES_SCENE_PARTNER = function () { return "soon_home"; };
+</script>
+<script>/* Nites.at front-end. Tanpa framework, tanpa build step. */
+(function () {
+  "use strict";
+
+  var CFG = { rateUSD: 16500, api: "/api" };
+  var D = window.NITES_I18N;
+
+  /* ---------- helpers ---------- */
+  var store = {
+    get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+    set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  };
+  var lang = store.get("nites.lang") === "id" ? "id" : "en";
+  var cur = store.get("nites.cur") === "USD" ? "USD" : "IDR";
+  var DATA = null;
+  var SPA = !!window.NITES_SPA; /* mode satu-file (artifact/preview): navigasi pakai #/ */
+  function link(page, p) {
+    p = p ? (typeof p === "string" ? p : p.toString()) : "";
+    if (SPA) return '#" data-route="' + page + (p ? "?" + p : "");
+    return (page === "home" ? "index.html" : page + ".html") + (p ? "?" + p : "");
+  }
+  function staysHref() { return SPA ? '#" data-route="stays' : "index.html#stays"; }
+  var ROUTE = { page: "home", q: "" };
+
+  function t(k) { return (D[lang] && D[lang][k]) || D.en[k] || k; }
+  function L(obj) { return obj[lang] || obj.en; }
+  function $(s, r) { return (r || document).querySelector(s); }
+  function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+  function qs() {
+    var o = {}; new URLSearchParams(SPA ? ROUTE.q : location.search).forEach(function (v, k) { o[k] = v; }); return o;
+  }
+  function iso(d) { return d.toISOString().slice(0, 10); }
+  function addDays(s, n) { var d = new Date(s + "T00:00:00Z"); d.setUTCDate(d.getUTCDate() + n); return iso(d); }
+  function today() { var d = new Date(); return iso(new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()))); }
+  function nightsBetween(a, b) {
+    if (!a || !b) return 0;
+    return Math.round((new Date(b + "T00:00:00Z") - new Date(a + "T00:00:00Z")) / 86400000);
+  }
+  function money(idr) {
+    if (cur === "USD") return "$" + Math.round(idr / CFG.rateUSD).toLocaleString("en-US");
+    return "Rp " + Math.round(idr).toLocaleString("id-ID");
+  }
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+
+  var _s = function (p) { return '<svg class="ci" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + p + "</svg>"; };
+  var CAT_ICON = {
+    all: _s('<rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/>'),
+    room: _s('<path d="M3 18V8"/><path d="M3 14h18v4"/><path d="M21 14v-2.5A2.5 2.5 0 0 0 18.5 9H11v5"/><circle cx="7" cy="11.5" r="1.6"/>'),
+    home: _s('<path d="M3.5 11 12 4l8.5 7"/><path d="M5.5 9.7V20h13V9.7"/><path d="M10 20v-5h4v5"/>'),
+    glamping: _s('<path d="M12 4 3 19h18L12 4Z"/><path d="M12 4v15"/><path d="M12 19l-3-5M12 19l3-5"/>'),
+    camping: _s('<path d="M12 3c2.5 3 4 5 4 7.5a4 4 0 0 1-8 0C8 8.5 9.5 6 12 3Z"/><path d="M5 21l7-5 7 5"/>'),
+    villa: _s('<path d="M3 20h18"/><path d="M6 20v-7l6-4 6 4v7"/><path d="M3 15c1.5 0 1.5 1 3 1s1.5-1 3-1 1.5 1 3 1 1.5-1 3-1 1.5 1 3 1 1.5-1 3-1" />'),
+    hotel: _s('<rect x="5" y="3.5" width="14" height="17" rx="1.5"/><path d="M9 8h2M13 8h2M9 12h2M13 12h2"/><path d="M10 20.5v-3.5h4v3.5"/>')
+  };
+  function phHTML(kind, cls, chip, photo) {
+    var inner = photo ? '<img src="' + esc(photo) + '" alt="" loading="lazy">' : (window.NITES_SCENE ? window.NITES_SCENE(kind) : "");
+    return '<div class="ph ' + (cls || "") + '">' + inner + (chip ? '<span class="chip">' + chip + "</span>" : "") + "</div>";
+  }
+  function lineChip(u) { return ""; }
+  function tbcBadge(u) { return u.tbc ? '<span class="tbc">' + t("tbc") + "</span>" : ""; }
+  function bedLabel(u) {
+    return t("meta.studio") + (u.bedSize ? " · " + L(u.bedSize) : "");
+  }
+
+  /* ---------- demo availability (dipakai kalau API Exely belum aktif) ---------- */
+  function hash(str) { var h = 0; for (var i = 0; i < str.length; i++) { h = (h * 31 + str.charCodeAt(i)) | 0; } return Math.abs(h); }
+  function demoFree(u, from, to) {
+    var h = hash(u.slug + from + to) % 6;
+    if (h === 0) return 0;
+    return Math.max(1, u.inventory - (h % 2 ? Math.floor(u.inventory * 0.4) : 0));
+  }
+  function getAvailability(from, to) {
+    var out = {};
+    function demo() { DATA.units.forEach(function (u) { out[u.slug] = { free: demoFree(u, from, to), demo: true }; }); return out; }
+    if (!from || !to) return Promise.resolve(null);
+    return fetch(CFG.api + "/availability?from=" + from + "&to=" + to)
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (j) {
+        if (!j || j.demo || !j.units) return demo();
+        DATA.units.forEach(function (u) { out[u.slug] = j.units[u.slug] || { free: 0 }; });
+        return out;
+      })
+      .catch(demo);
+  }
+
+  /* ---------- shared chrome ---------- */
+  function logoHTML() {
+    return '<a class="logo" href="' + link("home") + '" aria-label="nites.at"><span class="top">n<span class="dot">&#305;</span>tes</span><span class="bot">.at</span></a>';
+  }
+  function renderChrome(solid) {
+    var h = $("#site-header");
+    if (h) {
+      h.className = "site-header" + (solid ? " solid" : "");
+      h.innerHTML = '<div class="wrap">' + logoHTML() +
+        '<nav class="links"><a href="' + staysHref() + '" data-i18n="nav.h.stays"></a><a href="' + link("perks") + '" data-i18n="nav.h.perks"></a><a href="' + link("shop") + '" data-i18n="nav.h.shop"></a><a href="' + link("activities") + '" data-i18n="nav.h.play"></a></nav>' +
+        '<div class="tg"><span class="toggle" role="group" aria-label="Language"><button data-lang="en">EN</button><button data-lang="id">ID</button></span>' +
+        '<span class="toggle" role="group" aria-label="Currency"><button data-cur="IDR">IDR</button><button data-cur="USD">USD</button></span></div></div>';
+    }
+    var f = $("#site-footer");
+    if (f) {
+      f.innerHTML = '<div class="wrap">' + logoHTML() +
+        '<div class="flinks"><a href="' + link("journal") + '" data-i18n="nav.journal"></a><a href="' + link("partnership") + '" data-i18n="nav.partnership"></a></div>' +
+        '<div><span data-i18n="footer.rights"></span> <b>' + t("footer.by") + "</b></div></div>";
+    }
+  }
+  function applyI18n() {
+    document.documentElement.lang = lang;
+    $$("[data-i18n]").forEach(function (el) { el.textContent = t(el.getAttribute("data-i18n")); });
+    $$("[data-lang]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-lang") === lang)); });
+    $$("[data-cur]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-cur") === cur)); });
+    var ft = $("#site-footer b"); if (ft) ft.textContent = t("footer.by");
+  }
+  function bindToggles(rerender) {
+    document.addEventListener("click", function (e) {
+      var b = e.target.closest("button");
+      if (!b) return;
+      if (b.hasAttribute("data-lang")) { lang = b.getAttribute("data-lang"); store.set("nites.lang", lang); applyI18n(); rerender(); }
+      if (b.hasAttribute("data-cur")) { cur = b.getAttribute("data-cur"); store.set("nites.cur", cur); applyI18n(); rerender(); }
+    });
+  }
+  function loadData() {
+    if (window.NITES_DATA) { DATA = window.NITES_DATA; return Promise.resolve(DATA); }
+    return fetch("data/units.json").then(function (r) { return r.json(); }).then(function (j) { DATA = j; return j; });
+  }
+
+  /* ---------- HOME ---------- */
+  function initHome() {
+    var q = qs();
+    var art = $("#hero-art"); if (art && window.NITES_SCENE) { art.innerHTML = window.NITES_SCENE("hero").replace("<svg ", '<svg class="bg" '); }
+    var ci = $("#ci"), co = $("#co"), gs = $("#gs");
+    var min = today();
+    ci.min = min; co.min = addDays(min, 1);
+    if (q.from) ci.value = q.from;
+    if (q.to) co.value = q.to;
+    if (q.guests) gs.value = q.guests;
+    ci.addEventListener("change", function () {
+      co.min = addDays(ci.value || min, 1);
+      if (!co.value || co.value <= ci.value) co.value = addDays(ci.value, 1);
+    });
+
+    var avail = null, catSel = "all";
+    function params() {
+      var p = new URLSearchParams();
+      if (ci.value && co.value) { p.set("from", ci.value); p.set("to", co.value); }
+      if (gs.value) p.set("guests", gs.value);
+      return p;
+    }
+    function render() {
+      var hp = $("#home-posts"); if (hp) hp.innerHTML = DATA.perks.filter(function (p) { return p.pre && p.featured; }).slice(0, 3).map(perkCard).join("");
+      var g = parseInt(gs.value || "1", 10);
+      var list = DATA.units.filter(function (u) { return u.maxGuests >= g; });
+      var cats = []; list.forEach(function (u) { var k = u.line || "room"; if (cats.indexOf(k) < 0) cats.push(k); });
+      if (cats.indexOf(catSel) < 0) catSel = "all";
+      var cb = $("#cats");
+      if (cb) {
+        cb.innerHTML = cats.length < 2 ? "" : ["all"].concat(cats).map(function (k) { return '<button type="button" class="chip-f' + (k === catSel ? " on" : "") + '" data-cat="' + k + '" aria-label="' + t("cat." + k) + '" title="' + t("cat." + k) + '">' + (CAT_ICON[k] || CAT_ICON.all) + '<span class="ct">' + t("cat." + k) + "</span></button>"; }).join("");
+        cb.querySelectorAll("button").forEach(function (b) { b.addEventListener("click", function () { catSel = b.getAttribute("data-cat"); render(); }); });
+      }
+      list = list.filter(function (u) { return catSel === "all" || (u.line || "room") === catSel; });
+      var groups = {};
+      list.forEach(function (u) {
+        var a = avail && avail[u.slug];
+        var badge = "";
+        if (a) badge = a.free > 0
+          ? '<span class="badge ok">' + t("card.available") + " · " + a.free + " " + t("card.left") + "</span>"
+          : '<span class="badge no">' + t("card.soldout") + "</span>";
+        var p = params(); p.set("slug", u.slug);
+        var k = u.line || "room";
+        (groups[k] = groups[k] || []).push('<a class="card" href="' + link("unit", p) + '">' +
+          phHTML("soon_home", "", "", u.photo) +
+          '<div class="body"><h3>' + esc(L(u.name)) + "</h3>" +
+          '<div class="meta">' + bedLabel(u) + " · " + u.maxGuests + " " + t("card.guests") + "</div>" +
+          '<div class="price">' + '<span class="fr">' + t("card.from") + "</span> <b>" + money(u.priceIDR) + "</b> " + t("card.night") + "</div>" + (u.transit && DATA.stay ? '<div class="tp">' + t("mode.transit.s") + " " + money(u.transitIDR || Math.round(u.priceIDR * DATA.stay.transitPct / 100 / DATA.stay.transitRoundIDR) * DATA.stay.transitRoundIDR) + "</div>" : "") + badge + tbcBadge(u) + "</div></a>");
+      });
+      $("#units").innerHTML = Object.keys(groups).map(function (k) { return '<div class="grid' + (k === "home" ? " grid-2" : "") + '">' + groups[k].join("") + "</div>"; }).join("");
+    }
+    function search() {
+      if (ci.value && co.value && co.value > ci.value) {
+        getAvailability(ci.value, co.value).then(function (a) { avail = a; render(); });
+      } else { avail = null; render(); }
+    }
+    $("#search").addEventListener("submit", function (e) { e.preventDefault(); search(); var st = $("#stays"); if (st) st.scrollIntoView({ behavior: "smooth" }); });
+    return { render: render, search: search };
+  }
+
+  /* ---------- UNIT ---------- */
+  var AMEN_ICON = {};
+  function initUnit() {
+    var q = qs();
+    var u = DATA.units.filter(function (x) { return x.slug === q.slug; })[0];
+    var root = $("#unit");
+    if (!u) { root.innerHTML = '<p class="muted" data-i18n="unit.notfound"></p>'; return { render: function () { applyI18n(); } }; }
+
+    var ST = DATA.stay || {};
+    var canTransit = !!u.transit && u.line !== "home";
+    function dayRate(d) { var w = new Date(d + "T00:00:00Z").getUTCDay(); return (w === 5 || w === 6) ? Math.round(u.priceIDR * (1 + (ST.weekendUpliftPct || 0) / 100) / 1000) * 1000 : u.priceIDR; }
+    function nightTotal(from, to) { var s = 0, d = from; while (d < to) { s += dayRate(d); d = addDays(d, 1); } return s; }
+    function transitTotal(d) { if (u.transitIDR) return u.transitIDR; var r = ST.transitRoundIDR || 5000; return Math.round(dayRate(d) * (ST.transitPct || 50) / 100 / r) * r; }
+    function pad2(n) { return (n < 10 ? "0" : "") + n; }
+    function endTime(s) { return pad2(parseInt(s, 10) + (ST.transitHours || 6)) + ":00"; }
+    function startOpts() { var a = parseInt(ST.transitStartFrom || "06", 10), b = parseInt(ST.transitStartTo || "18", 10), o = []; for (var h = a; h <= b; h++) o.push(pad2(h) + ":00"); return o; }
+    var state = { mode: (qs().mode === "transit" && canTransit) ? "transit" : "night", tdate: q.from || "", tstart: "10:00", from: q.from || "", to: q.to || "", guests: q.guests || "2", free: null, done: false, step: 1, extras: {}, qty: {}, opt: {}, trip: {}, tripSent: false, name: "", email: "", phone: "", pre: (window.NITES_PRE_KEEP && window.NITES_PRE_KEEP.pre) || {}, preAll: false, adjNote: false, adj: { early: false, late: false, ready: false }, donePre: [], bookingId: "", demo: false };
+    document.title = L(u.name) + " · nites.at";
+    function qmax(p) { return p.per === "pax" ? u.maxGuests : p.per === "day" ? Math.max(1, nightsBetween(state.from, state.to)) : p.per === "pack" ? 5 : p.per === "trip" ? 2 : 1; }
+    function qty(p) {
+      if (p.per !== "pax" && p.per !== "day" && p.per !== "pack" && p.per !== "trip") return 1;
+      var v = state.qty[p.id]; if (!v) v = p.per === "pax" ? +state.guests || 1 : 1;
+      return Math.max(1, Math.min(qmax(p), v));
+    }
+    function optIdx(p) { return Math.min((p.options || []).length - 1, state.opt[p.id] || 0); }
+    function unitPrice(p) { return p.options ? p.options[optIdx(p)].priceIDR : p.priceIDR; }
+    function lineTotal(p) { return unitPrice(p) * qty(p); }
+    function extrasTotal() { if (state.mode === "transit") return 0; return DATA.perks.reduce(function (a, p) { return a + (state.extras[p.id] ? lineTotal(p) : 0); }, 0); }
+    function xrow(p, kind, on) {
+      return '<label class="xrow' + (on ? " on" : "") + '"><input type="checkbox" data-' + kind + '="' + p.id + '"' + (on ? " checked" : "") + '>' +
+        (p.photo ? '<img src="' + esc(p.photo) + '" alt="">' : '') +
+        '<span class="xt"><b>' + esc(L(p.name)) + '</b><span class="s">' + esc(L(p.desc)) + '</span><span class="xp">' + money(unitPrice(p)) + (p.per ? ' <span class="u">' + t("per." + p.per) + "</span>" : "") + "</span>" + (on && kind === "x" && p.options ? chips(p) : "") + (on && kind === "x" && qmax(p) > 1 ? stepper(p) : "") + "</span></label>";
+    }
+    function chips(p) {
+      return '<span class="opts" data-o="' + p.id + '">' + p.options.map(function (o, i) { return '<button type="button" data-oi="' + i + '" class="' + (i === optIdx(p) ? "on" : "") + '">' + esc(L(o.label)) + "</button>"; }).join("") + "</span>";
+    }
+    function mapBlock() {
+      var g = u.geo; if (!g) return "";
+      var href = "https://www.google.com/maps/search/?api=1&query=" + g.lat + "," + g.lng;
+      var inner = window.NITES_SPA
+        ? '<svg viewBox="0 0 400 210" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="210" fill="#e9f3f6"/><path d="M-10 150 C80 120 140 190 230 150 S360 110 420 140" stroke="#cfe6ec" stroke-width="22" fill="none"/><g stroke="#fff" stroke-width="9" fill="none" stroke-linecap="round"><path d="M0 60 L400 40"/><path d="M120 -10 L160 220"/><path d="M290 -10 L250 220"/><path d="M0 120 L400 100" stroke-width="5"/></g><g fill="#dcebef"><rect x="20" y="80" width="70" height="26" rx="5"/><rect x="180" y="70" width="60" height="22" rx="5"/><rect x="300" y="60" width="70" height="28" rx="5"/><rect x="30" y="160" width="60" height="26" rx="5"/><rect x="310" y="150" width="60" height="30" rx="5"/></g><circle cx="205" cy="105" r="46" fill="#0097b1" fill-opacity=".16" stroke="#0097b1" stroke-width="1.5"/><circle cx="205" cy="105" r="9" fill="#0097b1"/><circle cx="205" cy="105" r="3.5" fill="#fff"/></svg>'
+        : '<iframe title="map" loading="lazy" src="https://www.google.com/maps?q=' + g.lat + "," + g.lng + '&z=14&output=embed"></iframe>';
+      return '<div class="mapbox">' + inner + '</div><p class="muted note">' + esc(u.area) + " · " + t("unit.where.d") + '</p><a class="btn ghost" target="_blank" rel="noopener" href="' + href + '">' + t("unit.map") + "</a>";
+    }
+    function stepper(p) {
+      return '<span class="qty" data-q="' + p.id + '"><button type="button" data-qd="-1" aria-label="-">&minus;</button><b>' + qty(p) + '</b><button type="button" data-qd="1" aria-label="+">+</button></span>';
+    }
+    function stepBar() {
+      return '<div class="stepbar">' + [1, 2, 3].map(function (i) { return '<span class="' + (state.step === i ? "on" : state.step > i ? "past" : "") + '">' + t("book.s" + i) + "</span>"; }).join("") + "</div>";
+    }
+    /* ---------- PREORDER (vendor) ---------- */
+    var PRE = DATA.perks.filter(function (p) { return p.pre; });
+    var PGROUPS = ["pkg", "stay", "transport"];
+    var quiet = false;
+    function ucfg(p) { return ((DATA.preorderUnits || {})[u.slug] || {})[p.id] || {}; }
+    function hh(x) { return parseInt(x, 10); }
+    function pfd(d) { try { return new Date(d + "T00:00:00Z").toLocaleDateString(lang === "id" ? "id-ID" : "en-GB", { weekday: "short", day: "numeric", month: "short", timeZone: "UTC" }); } catch (e) { return d; } }
+    function leadOf(p) { var c = ucfg(p); return c.lead != null ? c.lead : (p.lead || 0); }
+    function pDates(p) {
+      if (state.mode === "transit") return state.tdate ? [state.tdate] : [];
+      var n = nightsBetween(state.from, state.to); if (n < 1) return [];
+      var a = p.dates === "morning" ? 1 : 0, b = (p.dates === "evening" || p.dates === "start") ? n - 1 : n, out = [];
+      for (var i = a; i <= b; i++) out.push(addDays(state.from, i));
+      return out;
+    }
+    function pSlots(p, date) {
+      var tr = state.mode === "transit";
+      return (p.slots || []).filter(function (x) {
+        var h = hh(x);
+        if (tr) { if (!p.transit) return false; if (h < hh(state.tstart) + 1 || h > hh(endTime(state.tstart)) - 1) return false; }
+        else {
+          if (p.inroom && date === state.from && h < hh(ST.checkIn || "14:00")) return false;
+          if (p.inroom && date === state.to && h >= hh(ST.checkOut || "12:00")) return false;
+        }
+        return Date.parse(date + "T" + x + ":00+07:00") - Date.now() >= leadOf(p) * 36e5;
+      });
+    }
+    function tDate(p, d) { return d === "out" ? state.to : state.from; }
+    function pDatesFor(p, ps) {
+      if (p.kind === "transfer") { if (state.mode === "transit") return state.tdate ? [state.tdate] : []; return nightsBetween(state.from, state.to) > 0 ? [tDate(p, ps && ps.dir)] : []; }
+      return pDates(p);
+    }
+    function pVisible(p) {
+      if (ucfg(p).off) return false;
+      if (p.kind === "package") return state.mode === "transit" && !!state.tdate && Date.parse(state.tdate + "T" + state.tstart + ":00+07:00") - Date.now() >= leadOf(p) * 36e5;
+      if (state.mode === "transit" && !p.transit) return false;
+      if (p.kind === "transfer" && state.mode !== "transit") return nightsBetween(state.from, state.to) > 0 && [state.from, state.to].some(function (d) { return pSlots(p, d).length; });
+      return pDates(p).some(function (d) { return pSlots(p, d).length; });
+    }
+    function pmax(p) { var g = +state.guests || 1; return p.qmax === "g" ? g : p.qmax === "2g" ? 2 * g : (p.qmax || 1); }
+    function pnorm(p) {
+      var ps = state.pre[p.id]; if (!ps || !ps.on) return null;
+      if (!pVisible(p)) return false;
+      if (p.kind === "package") { ps.date = state.tdate; ps.time = state.tstart; ps.qty = 1; ps._n = true; return ps; }
+      var before = [ps.date, ps.time, ps.dir, ps.days, ps.ret, ps.qty, ps.opt].join("|");
+      if (p.kind === "transfer") {
+        if (state.mode === "transit") ps.dir = "in";
+        else {
+          var first = ps.dir === "out" ? "out" : "in", other = first === "out" ? "in" : "out";
+          var dd = [first, other].filter(function (d) { return pSlots(p, tDate(p, d)).length; })[0];
+          if (!dd) return false; ps.dir = dd;
+        }
+      }
+      var ds = pDatesFor(p, ps).filter(function (d) { return pSlots(p, d).length; });
+      if (!ds.length) return false;
+      if (ds.indexOf(ps.date) < 0) ps.date = ds[0];
+      var sl = pSlots(p, ps.date); if (sl.indexOf(ps.time) < 0) ps.time = sl[0];
+      if (p.options) ps.opt = Math.max(0, Math.min(p.options.length - 1, ps.opt || 0));
+      var qd = p.qdef === "g" ? (+state.guests || 1) : (p.qdef || 1);
+      ps.qty = Math.max(1, Math.min(pmax(p), ps.qty || qd));
+      if (p.kind === "rental") {
+        var maxd = Math.max(1, nightsBetween(ps.date, state.to));
+        ps.days = Math.max(1, Math.min(maxd, ps.days || nightsBetween(state.from, state.to) || 1));
+        if ((p.retSlots || []).indexOf(ps.ret) < 0) ps.ret = p.retSlots[0];
+      }
+      var after = [ps.date, ps.time, ps.dir, ps.days, ps.ret, ps.qty, ps.opt].join("|");
+      if (!quiet && ps._n && before !== after) state.adjNote = true;
+      ps._n = true;
+      return ps;
+    }
+    function revalidate() {
+      var ch = false;
+      PRE.forEach(function (p) { var ps = state.pre[p.id]; if (ps && ps.on && pnorm(p) === false) { delete state.pre[p.id]; ch = true; } });
+      ["early-checkin", "late-checkout"].forEach(function (id) {
+        if (!state.extras[id]) return;
+        var k = id === "early-checkin" ? "early" : "late";
+        if (state.mode !== "night" || !state.adj.ready || !state.adj[k]) { state.extras[id] = false; ch = true; }
+      });
+      if (ch) state.adjNote = true;
+      window.NITES_PRE_KEEP = { pre: state.pre };
+      return ch;
+    }
+    function pUnit(p, ps) { var c = ucfg(p); return p.options ? p.options[ps.opt || 0].priceIDR : (c.priceIDR != null ? c.priceIDR : p.priceIDR); }
+    function pLine(p, ps) { return pUnit(p, ps) * ps.qty * (p.kind === "rental" ? ps.days : 1) + (p.upgrade && ps.upg ? p.upgrade.priceIDR : 0); }
+    function pChoices(p, ps, en) { return (p.choices || []).map(function (c) { var it = c.items[(ps.ch && ps.ch[c.key]) || 0]; return en ? it.en : L(it); }); }
+    function preChosen() { return PRE.filter(function (p) { var ps = state.pre[p.id]; return ps && ps.on; }); }
+    function preTotal() { return preChosen().reduce(function (a, p) { return a + pLine(p, state.pre[p.id]); }, 0); }
+    function selHTML(id, field, label, opts, cur) {
+      return '<span class="pfield"><i>' + label + '</i><select data-pf="' + id + ":" + field + '">' + opts.map(function (o) { return '<option value="' + esc(o[0]) + '"' + (String(o[0]) === String(cur) ? " selected" : "") + ">" + esc(o[1]) + "</option>"; }).join("") + "</select></span>";
+    }
+    function preFields(p, ps) {
+      var h = "", i;
+      if (p.kind === "package") return '<span class="s ph2">' + t("pre.pkg.note") + "</span>";
+      if (p.options) h += selHTML(p.id, "opt", t(p.optLabel || "pre.f.opt"), p.options.map(function (o, k) { return [k, L(o.label) + " · " + money(o.priceIDR)]; }), ps.opt || 0);
+      if (state.mode !== "transit") {
+        if (p.kind === "transfer") {
+          h += selHTML(p.id, "dir", t("pre.f.dir"), ["in", "out"].filter(function (d) { return pSlots(p, tDate(p, d)).length; }).map(function (d) { return [d, t("pre.dir." + d) + " · " + pfd(tDate(p, d))]; }), ps.dir);
+        } else {
+          var ds = pDates(p).filter(function (d) { return pSlots(p, d).length; });
+          h += selHTML(p.id, "date", t("pre.f.date"), ds.map(function (d) { return [d, pfd(d)]; }), ps.date);
+        }
+      }
+      h += selHTML(p.id, "time", t(p.tl || "pre.f.deliver"), pSlots(p, ps.date).map(function (x) { return [x, x]; }), ps.time);
+      if (p.kind === "rental") {
+        var maxd = Math.max(1, nightsBetween(ps.date, state.to)), dl = [];
+        for (i = 1; i <= maxd; i++) dl.push([i, i + " " + t("pre.days.u")]);
+        h += selHTML(p.id, "days", t("pre.f.days"), dl, ps.days) + selHTML(p.id, "ret", t("pre.f.return"), p.retSlots.map(function (x) { return [x, x]; }), ps.ret);
+      }
+      (p.choices || []).forEach(function (c) { h += selHTML(p.id, "ch_" + c.key, L(c.label), c.items.map(function (it, k) { return [k, L(it)]; }), (ps.ch && ps.ch[c.key]) || 0); });
+      if (p.msg) h += '<span class="pfield pfull"><i>' + t("pre.f.msg") + '</i><input type="text" data-pm="' + p.id + '" maxlength="120" placeholder="' + esc(t("pre.msg.ph")) + '" value="' + esc(ps.msg || "") + '"></span>';
+      if (p.upgrade) h += '<label class="pfield pfull pupg"><input type="checkbox" data-pu="' + p.id + '"' + (ps.upg ? " checked" : "") + "> " + esc(L(p.upgrade.label)) + " · +" + money(p.upgrade.priceIDR) + "</label>";
+      if (pmax(p) > 1) h += '<span class="pfield"><i>' + t("pre.f.qty") + '</i><span class="qty" data-pq="' + p.id + '"><button type="button" data-pqd="-1" aria-label="-">&minus;</button><b>' + ps.qty + '</b><button type="button" data-pqd="1" aria-label="+">+</button></span></span>';
+      return '<span class="pf">' + h + "</span>" + (p.hint ? '<span class="s ph2">' + esc(L(p.hint)) + "</span>" : "") + (p.kind === "rental" ? '<span class="s ph2">' + t("pre.f.back") + " " + pfd(addDays(ps.date, ps.days)) + "</span>" : "");
+    }
+    function preRow(p) {
+      var ps = state.pre[p.id], on = !!(ps && ps.on), c = ucfg(p);
+      var price = on ? pUnit(p, ps) : (c.priceIDR != null && !p.options ? c.priceIDR : p.priceIDR);
+      return '<div class="xrow pre' + (on ? " on" : "") + '"><label class="xl"><input type="checkbox" data-pre="' + p.id + '"' + (on ? " checked" : "") + '><span class="xt"><b>' + esc(L(p.name)) + '</b><span class="s">' + esc(L(p.desc)) + '</span><span class="xp">' +
+        (p.options && !on ? t("card.from") + " " : "") + money(price) + ' <span class="u">' + t("per." + p.per) + '</span></span><span class="s">' + t("pre.cut").replace("{h}", leadOf(p)) + "</span></span></label>" + (on ? preFields(p, ps) : "") + "</div>";
+    }
+    function preBlock() {
+      var c = preChosen(); if (!c.length) return "";
+      return '<div class="presum"><b>' + t("pre.sub") + "</b>" + c.map(function (p) {
+        var ps = state.pre[p.id];
+        return "<div>" + esc(L(p.name)) + (ps.qty > 1 ? " × " + ps.qty : "") + (p.kind === "rental" ? " · " + ps.days + " " + t("pre.days.u") : "") + (p.options ? " · " + esc(L(p.options[ps.opt || 0].label)) : "") + (p.choices ? " · " + esc(pChoices(p, ps).join(", ")) : "") + (p.upgrade && ps.upg ? " · " + esc(L(p.upgrade.label)) : "") + " · " + (state.mode === "transit" ? "" : pfd(ps.date) + " ") + ps.time + " · " + money(pLine(p, ps)) + ' <span class="pst">' + t("pre.status") + "</span></div>";
+      }).join("") + '<div class="t"><span>' + t("pre.est") + "</span><span>" + money(preTotal()) + '</span></div><p class="note muted">' + t("pre.later") + "</p></div>";
+    }
+    function timeBlock(n) {
+      if (state.mode !== "night" || n < 1 || state.free === 0 || !state.adj.ready) return "";
+      var list = DATA.perks.filter(function (p) { return p.group === "time" && (p.id === "early-checkin" ? state.adj.early : state.adj.late); });
+      return '<div class="roomtime"><h4>' + t("rt.t") + "</h4>" + (state.adjNote ? '<p class="note err">' + t("pre.adjusted") + "</p>" : "") +
+        (list.length ? '<p class="muted note">' + t("rt.d") + "</p>" + list.map(function (p) { return xrow(p, "x", !!state.extras[p.id]); }).join("") : '<p class="note muted">' + t("rt.none") + "</p>") + "</div>";
+    }
+    function loadAdj(done) {
+      state.adj = { early: false, late: false, ready: false };
+      if (state.mode !== "night" || nightsBetween(state.from, state.to) < 1 || state.free === 0) { done(); return; }
+      Promise.all([getAvailability(addDays(state.from, -1), state.from), getAvailability(state.to, addDays(state.to, 1))]).then(function (r) {
+        function ok(a, k) { var e = a && a[u.slug]; if (!e) return false; if (e.adj && e.adj[k] != null) return !!e.adj[k]; return e.free > 0; }
+        state.adj = { early: ok(r[0], "early"), late: ok(r[1], "late"), ready: true }; done();
+      }).catch(function () { done(); });
+    }
+    function summary(n) {
+      if (state.mode === "transit") {
+        return '<div class="totals"><b>' + t("book.sum") + "</b><div>" + t("mode.transit.s") + " · " + esc(state.tdate || "") + " · " + state.tstart + "–" + endTime(state.tstart) + '</div><div class="t"><span>' + t("unit.total") + "</span><span>" + money(transitTotal(state.tdate) + preTotal()) + "</span></div>" + preBlock() + "</div>";
+      }
+      var rows = '<div>' + money(nightTotal(state.from, state.to)) + " · " + n + " " + t("unit.nights") + '</div>';
+      DATA.perks.forEach(function (p) { if (state.extras[p.id]) rows += "<div>" + esc(L(p.name)) + (qty(p) > 1 ? " × " + qty(p) : "") + " · " + money(lineTotal(p)) + "</div>"; });
+      return '<div class="totals"><b>' + t("book.sum") + "</b>" + rows + '<div class="t"><span>' + t("unit.total") + "</span><span>" + money(nightTotal(state.from, state.to) + extrasTotal() + preTotal()) + "</span></div>" + preBlock() + "</div>";
+    }
+
+    function render() {
+      revalidate();
+      var n = nightsBetween(state.from, state.to);
+      var amen = u.amenities.map(function (a) { return "<li>" + t("amen." + a) + "</li>"; }).join("");
+      var form;
+      if (state.done) {
+        var acts = DATA.activities.filter(function (x) { return !x.units || x.units.indexOf(u.slug) > -1; });
+        form = '<div class="ok-panel"><h3>' + (state.demo ? t("unit.demo.t") : t("unit.ok.t")) + '</h3><p>' + (state.demo ? t("unit.demo") : t("unit.ok.d")) + '</p>' +
+          (state.bookingId ? '<p class="note muted">ID · <b>' + esc(state.bookingId) + "</b></p>" : "") +
+          (state.donePre.length ? '<div class="presum"><b>' + t("pre.sub") + "</b>" + state.donePre.map(function (x) { return "<div>" + esc(x.name) + (x.qty > 1 ? " × " + x.qty : "") + " · " + x.date + " " + x.time + ' <span class="pst">' + t("pre.status") + "</span></div>"; }).join("") + '<p class="note muted">' + t("pre.later") + "</p></div>" : "") + "</div>" +
+          '<div class="trip"><h3>' + t("book.trip.t") + '</h3><p class="muted note">' + t("book.trip.d") + "</p>" +
+          acts.map(function (x) { return xrow({ id: x.slug, photo: x.photo, name: x.name, desc: x.tagline, priceIDR: x.priceIDR }, "trip", !!state.trip[x.slug]); }).join("") +
+          (state.tripSent ? '<p class="note ok-note">' + t("book.trip.ok") + "</p>" : '<button class="btn" type="button" id="f-trip">' + t("book.trip.add") + "</button>") + "</div>";
+      } else {
+        var msg = "";
+        if (state.err) msg = '<p class="note err">' + state.err + "</p>";
+        else if (state.free === 0) msg = '<p class="note err">' + t("unit.soldout") + "</p>";
+        var body = "";
+        var modeBar = canTransit ? '<div class="modebar" role="tablist"><button type="button" data-mode="night" class="' + (state.mode === "night" ? "on" : "") + '"><b>' + t("mode.night") + "</b><span>" + t("mode.night.d") + '</span></button><button type="button" data-mode="transit" class="' + (state.mode === "transit" ? "on" : "") + '"><b>' + t("mode.transit") + "</b><span>" + t("mode.transit.d") + "</span></button></div>" : "";
+        if (state.step === 1 && state.mode === "transit") {
+          var tOk = !!state.tdate;
+          body = modeBar + '<div class="row"><div class="field"><label>' + t("transit.date") + '</label><input type="date" id="f-td" min="' + today() + '" value="' + state.tdate + '"></div>' +
+            '<div class="field"><label>' + t("transit.start") + '</label><select id="f-ts">' + startOpts().map(function (o) { return '<option value="' + o + '"' + (o === state.tstart ? " selected" : "") + ">" + o + "</option>"; }).join("") + "</select></div></div>" +
+            '<p class="note muted">' + t("transit.until") + " " + endTime(state.tstart) + " · " + t("transit.clean") + "</p>" +
+            '<div class="field"><label>' + t("search.guests") + '</label><select id="f-g">' +
+            Array.apply(null, { length: u.maxGuests }).map(function (_, i) { return '<option value="' + (i + 1) + '"' + (String(i + 1) === String(state.guests) ? " selected" : "") + ">" + (i + 1) + "</option>"; }).join("") + "</select></div>" +
+            (tOk ? '<div class="totals"><div>' + t("mode.transit.s") + " · " + state.tstart + "–" + endTime(state.tstart) + '</div><div class="t"><span>' + t("unit.total") + "</span><span>" + money(transitTotal(state.tdate)) + "</span></div></div>" : '<p class="note muted">' + t("unit.pick") + "</p>") +
+            msg + '<button class="btn" type="button" id="f-next"' + (!tOk ? " disabled" : "") + ">" + t("book.next") + "</button>";
+        } else if (state.step === 1) {
+          body = modeBar + '<div class="row"><div class="field"><label>' + t("search.checkin") + " · " + (ST.checkIn || "14:00") + '</label><input type="date" id="f-ci" min="' + today() + '" value="' + state.from + '"></div>' +
+            '<div class="field"><label>' + t("search.checkout") + " · " + (ST.checkOut || "12:00") + '</label><input type="date" id="f-co" min="' + addDays(state.from || today(), 1) + '" value="' + state.to + '"></div></div>' +
+            '<div class="field"><label>' + t("search.guests") + '</label><select id="f-g">' +
+            Array.apply(null, { length: u.maxGuests }).map(function (_, i) { return '<option value="' + (i + 1) + '"' + (String(i + 1) === String(state.guests) ? " selected" : "") + ">" + (i + 1) + "</option>"; }).join("") + "</select></div>" +
+            (n > 0
+              ? '<div class="totals"><div>' + n + " " + t("unit.nights") + '</div><div class="t"><span>' + t("unit.total") + "</span><span>" + money(nightTotal(state.from, state.to)) + '</span></div><p class="note muted">' + t("unit.weekend") + "</p></div>"
+              : '<p class="note muted">' + t("unit.pick") + "</p>") +
+            timeBlock(n) + msg + '<button class="btn" type="button" id="f-next"' + (state.free === 0 || n < 1 ? " disabled" : "") + ">" + t("book.next") + "</button>";
+        } else if (state.step === 2) {
+          var vis = PRE.filter(pVisible), feat = vis.filter(function (p) { return p.featured; }), rest = vis.filter(function (p) { return !p.featured; });
+          feat.sort(function (a, b) { return (a.fo || 0) - (b.fo || 0); }); feat = feat.concat(rest.slice(0, Math.max(0, 3 - feat.length))); rest = vis.filter(function (p) { return feat.indexOf(p) < 0; });
+          var picked = rest.filter(function (p) { return state.pre[p.id] && state.pre[p.id].on; });
+          var shown = feat.concat(state.preAll ? [] : picked);
+          var allHTML = state.preAll ? PGROUPS.map(function (g) { var l = rest.filter(function (p) { return p.group === g; }); return l.length ? "<h4>" + t("pre.g." + g) + "</h4>" + l.map(preRow).join("") : ""; }).join("") : "";
+          body = '<h3 class="pre-t">' + t("pre.t") + ' <span class="pre-opt">' + t("pre.optb") + '</span></h3><p class="muted note">' + t("pre.opt") + '</p><p class="muted note">' + t("pre.note") + "</p>" +
+            (state.adjNote ? '<p class="note err">' + t("pre.adjusted") + "</p>" : "") +
+            shown.map(preRow).join("") + (vis.length ? "" : '<p class="note muted">' + t("pre.none") + "</p>") +
+            (rest.length ? '<button type="button" class="btn ghost pre-all" id="f-all">' + (state.preAll ? t("pre.less") : t("pre.all") + " (" + rest.length + ")") + "</button>" : "") + allHTML +
+            summary(n) + '<div class="btnrow"><button class="btn ghost" type="button" id="f-back">' + t("book.back") + '</button><button class="btn" type="button" id="f-next">' + (preChosen().length ? t("book.next") : t("book.skip")) + "</button></div>";
+        } else {
+          body = summary(n) +
+            '<div class="field"><label>' + t("unit.name") + '</label><input id="f-n" autocomplete="name" value="' + esc(state.name) + '"></div>' +
+            '<div class="field"><label>' + t("unit.email") + '</label><input id="f-e" type="email" autocomplete="email" value="' + esc(state.email) + '"></div>' +
+            '<div class="field"><label>' + t("unit.phone") + '</label><input id="f-p" type="tel" autocomplete="tel" placeholder="+62" value="' + esc(state.phone) + '"></div>' +
+            msg + '<div class="btnrow"><button class="btn ghost" type="button" id="f-back">' + t("book.back") + '</button><button class="btn" id="f-go">' + t("unit.confirm") + "</button></div>";
+        }
+        form = u.tbc ? '<div class="ok-panel"><h3>' + t("tbc") + "</h3><p>" + t("soon.d") + "</p></div>" : '<form id="bf" novalidate>' + stepBar() + body + "</form>";
+      }
+      root.innerHTML =
+        '<p class="crumb" style="padding-top:0"><a href="' + staysHref() + '">&larr; ' + t("unit.back") + "</a></p>" +
+        '<div class="unit-grid"><div class="unit-info">' +
+        '<div class="gallery">' + (function () { var ph = u.photos || []; var g = phHTML("soon_home", "main", lineChip(u), ph[0] || u.photo); ph.slice(1, 3).forEach(function (p) { g += phHTML("soon_home", "", "", p); }); return g; })() + "</div>" +
+        "<h1>" + esc(L(u.name)) + '</h1><div class="meta muted">' + bedLabel(u) + " · " + u.maxGuests + " " + t("card.guests") + "</div>" +
+        "<h3>" + t("unit.story") + '</h3><p class="muted">' + esc(L(u.story)) + "</p>" +
+        "<h3>" + t("unit.amenities") + '</h3><ul class="amen">' + amen + "</ul>" +
+        "<h3>" + t("unit.where") + "</h3>" + mapBlock() + "</div>" +
+        '<aside class="book"><div class="price-line">' + '<span class="fr">' + t("card.from") + "</span> <b>" + money(u.priceIDR) + "</b> " + t("card.night") + (canTransit ? ' <span class="tp">· ' + t("mode.transit.s") + " " + money(transitTotal("2026-01-05")) + "</span>" : "") + "</div>" + form + "</aside></div>";
+      bind();
+    }
+
+    function checkAvail() {
+      if (nightsBetween(state.from, state.to) > 0) {
+        getAvailability(state.from, state.to).then(function (a) {
+          state.free = a ? a[u.slug].free : null; state.demoNote = !!(a && a[u.slug].demo); loadAdj(render);
+        });
+      } else { state.free = null; state.adj = { early: false, late: false, ready: false }; render(); }
+    }
+
+    function keep() {
+      var n = $("#f-n"), e = $("#f-e"), p = $("#f-p");
+      if (n) state.name = n.value; if (e) state.email = e.value; if (p) state.phone = p.value;
+    }
+    function bind() {
+      var trip = $("#f-trip");
+      document.querySelectorAll("#unit input[data-trip]").forEach(function (c) { c.addEventListener("change", function () { state.trip[c.getAttribute("data-trip")] = c.checked; c.parentNode.classList.toggle("on", c.checked); }); });
+      if (trip) trip.addEventListener("click", function () { state.tripSent = true; render(); });
+      var f = $("#bf"); if (!f) return;
+      var ci = $("#f-ci"), co = $("#f-co"), g = $("#f-g"), td = $("#f-td"), ts = $("#f-ts");
+      document.querySelectorAll("#bf .modebar button").forEach(function (b) { b.addEventListener("click", function () { state.mode = b.getAttribute("data-mode"); state.err = ""; state.step = 1; if (state.mode === "night" && state.from && state.to && !state.adj.ready) checkAvail(); else render(); }); });
+      if (td) td.addEventListener("change", function () { state.tdate = td.value; render(); });
+      if (ts) ts.addEventListener("change", function () { state.tstart = ts.value; render(); });
+      if (ci) ci.addEventListener("change", function () {
+        state.from = ci.value; if (!state.to || state.to <= state.from) state.to = addDays(state.from, 1); state.err = ""; checkAvail();
+      });
+      if (co) co.addEventListener("change", function () { state.to = co.value; state.err = ""; checkAvail(); });
+      if (g) g.addEventListener("change", function () { state.guests = g.value; });
+      document.querySelectorAll("#bf input[data-x]").forEach(function (c) { c.addEventListener("change", function () { state.extras[c.getAttribute("data-x")] = c.checked; render(); }); });
+      document.querySelectorAll("#bf .opts button").forEach(function (b) {
+        b.addEventListener("click", function (e) { e.preventDefault(); e.stopPropagation(); state.opt[b.parentNode.getAttribute("data-o")] = +b.getAttribute("data-oi"); render(); });
+      });
+      document.querySelectorAll("#bf .qty button").forEach(function (b) {
+        b.addEventListener("click", function (e) {
+          if (!b.parentNode.hasAttribute("data-q")) return;
+          e.preventDefault(); e.stopPropagation();
+          var id = b.parentNode.getAttribute("data-q"), p = DATA.perks.filter(function (x) { return x.id === id; })[0];
+          state.qty[id] = Math.max(1, Math.min(qmax(p), qty(p) + (+b.getAttribute("data-qd")))); render();
+        });
+      });
+      function preOf(id) { return PRE.filter(function (x) { return x.id === id; })[0]; }
+      function renorm(p) { quiet = true; pnorm(p); quiet = false; }
+      document.querySelectorAll("#bf input[data-pre]").forEach(function (c) {
+        c.addEventListener("change", function () {
+          var id = c.getAttribute("data-pre"), p = preOf(id);
+          if (c.checked) { state.pre[id] = { on: true }; renorm(p); } else { delete state.pre[id]; }
+          render();
+        });
+      });
+      document.querySelectorAll("#bf select[data-pf]").forEach(function (sel) {
+        sel.addEventListener("change", function () {
+          var a = sel.getAttribute("data-pf").split(":"), p = preOf(a[0]), ps = state.pre[a[0]]; if (!ps) return;
+          if (a[1].indexOf("ch_") === 0) { ps.ch = ps.ch || {}; ps.ch[a[1].slice(3)] = +sel.value; }
+          else ps[a[1]] = (a[1] === "opt" || a[1] === "days") ? +sel.value : sel.value;
+          renorm(p); render();
+        });
+      });
+      document.querySelectorAll("#bf .qty[data-pq] button").forEach(function (b) {
+        b.addEventListener("click", function (e) {
+          e.preventDefault(); e.stopPropagation();
+          var id = b.parentNode.getAttribute("data-pq"), p = preOf(id), ps = state.pre[id]; if (!ps) return;
+          ps.qty = (ps.qty || 1) + (+b.getAttribute("data-pqd")); renorm(p); render();
+        });
+      });
+      document.querySelectorAll("#bf input[data-pm]").forEach(function (inp) { inp.addEventListener("input", function () { var ps = state.pre[inp.getAttribute("data-pm")]; if (ps) ps.msg = inp.value; }); });
+      document.querySelectorAll("#bf input[data-pu]").forEach(function (c) { c.addEventListener("change", function () { var ps = state.pre[c.getAttribute("data-pu")]; if (ps) ps.upg = c.checked; render(); }); });
+      var fa = $("#f-all"); if (fa) fa.addEventListener("click", function () { state.preAll = !state.preAll; render(); });
+      var nx = $("#f-next"), bk = $("#f-back");
+      if (nx) nx.addEventListener("click", function () { if (state.step === 2) state.adjNote = false; state.step = Math.min(3, state.step + 1); state.err = ""; render(); window.scrollTo(0, $(".book").getBoundingClientRect().top + window.pageYOffset - 70); });
+      if (bk) bk.addEventListener("click", function () { keep(); state.step = Math.max(1, state.step - 1); state.err = ""; render(); });
+      f.addEventListener("submit", function (e) {
+        e.preventDefault();
+        if (state.step !== 3) return;
+        keep();
+        var name = state.name.trim(), email = state.email.trim(), phone = state.phone.trim();
+        var tr = state.mode === "transit";
+        var n = tr ? 1 : nightsBetween(state.from, state.to);
+        if (n < 1 || (tr && !state.tdate) || !name || !/^\S+@\S+\.\S+$/.test(email) || !phone) { state.err = t("unit.invalid"); render(); return; }
+        if (revalidate()) { state.err = t("pre.adjusted"); render(); return; }
+        var btn = $("#f-go"); btn.disabled = true; btn.textContent = t("unit.sending");
+        var chosen = DATA.perks.filter(function (p) { return state.extras[p.id]; }).map(function (p) { return { id: p.id, qty: qty(p), unitIDR: unitPrice(p), per: p.per, option: p.options ? L(p.options[optIdx(p)].label) : undefined }; });
+        var pre = preChosen().map(function (p) {
+          var ps = state.pre[p.id], rental = p.kind === "rental";
+          return { id: p.id, group: p.group, name: p.name.en, qty: ps.qty, unitIDR: pUnit(p, ps), priceIDR: pLine(p, ps), option: p.options ? p.options[ps.opt || 0].label.en : undefined, choices: p.choices ? pChoices(p, ps, true) : undefined, message: p.msg ? (ps.msg || "") : undefined, upgrade: p.upgrade ? !!ps.upg : undefined, date: ps.date, time: ps.time,
+            days: rental ? ps.days : undefined, returnDate: rental ? addDays(ps.date, ps.days) : undefined, returnTime: rental ? ps.ret : undefined, direction: p.kind === "transfer" ? ps.dir : undefined, status: "pending_vendor", billed: true };
+        });
+        var body = { slug: u.slug, mode: tr ? "transit" : "night", startTime: tr ? state.tstart : (ST.checkIn || "14:00"), endTime: tr ? endTime(state.tstart) : (ST.checkOut || "12:00"), checkin: tr ? state.tdate : state.from, checkout: tr ? state.tdate : state.to, guests: +state.guests, name: name, email: email, phone: phone, extras: chosen, preorders: pre, preorderTotalIDR: preTotal(), totalIDR: (tr ? transitTotal(state.tdate) : nightTotal(state.from, state.to) + extrasTotal()) + preTotal(), lang: lang, currency: cur };
+        function finish(j, demo) { state.done = true; state.demo = demo; state.donePre = pre; state.bookingId = (j && j.id) || (demo ? "DEMO-" + Math.random().toString(36).slice(2, 8).toUpperCase() : ""); state.err = ""; state.pre = {}; window.NITES_PRE_KEEP = null; render(); }
+        fetch(CFG.api + "/create-booking", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) })
+          .then(function (r) { return r.ok ? r.json() : Promise.reject(r); })
+          .then(function (j) { if (!j || j.ok === false || (!j.demo && !j.id)) throw new Error("not saved"); finish(j, !!j.demo); })
+          .catch(function () { if (window.NITES_SPA) finish(null, true); else { state.err = t("pre.fail"); render(); } }); /* preview statis = demo; di produksi gagal simpan = tampilkan error, bukan "terkirim" */
+      });
+    }
+
+    if (state.from && state.to) checkAvail(); else render();
+    return { render: render };
+  }
+
+  /* ---------- PERKS ---------- */
+  function perkCard(p) {
+    return '<div class="card">' + phHTML("soon_home", "", "", p.photo) + '<div class="body"><h3>' + esc(L(p.name)) + '</h3><p class="muted" style="font-size:.9rem">' + esc(L(p.desc)) + '</p><div class="price">' + '<span class="fr">' + t("card.from") + "</span> <b>" + money(p.priceIDR) + "</b>" + (p.per ? ' <span class="u">' + t("per." + p.per) + "</span>" : "") + "</div>" + "" + "</div></div>";
+  }
+  function initPerks() {
+    function render() {
+      var IC = { plane: '<path d="M21 4L3 11l6 2.5L11.5 20 14 14l7-10zM9 13.5l12-9.5"/>', shirt: '<path d="M8 4l-5 3 2.5 4L8 10v10h8V10l2.5 1L21 7l-5-3a4 4 0 0 1-8 0z"/>' };
+      function rowHTML(p) {
+        return '<div class="mini"><div style="display:flex;gap:14px;align-items:center"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#0097b1" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none">' + (IC[p.icon] || "") + "</svg><div><b>" + esc(L(p.name)) + '</b><div class="s">' + esc(L(p.desc)) + '</div></div></div><div style="text-align:right;flex:none"><div class="s">' + '<span class="fr">' + t("card.from") + "</span> <b>" + money(p.priceIDR) + "</b>" + (p.per ? ' <span class="u">' + t("per." + p.per) + "</span>" : "") + "</div>" + "" + "</div></div>";
+      }
+      ["pkg", "stay", "transport"].forEach(function (g) {
+        $("#perk-" + g).innerHTML = DATA.perks.filter(function (p) { return p.pre && p.group === g; }).map(perkCard).join("");
+      });
+      $("#perk-partners").innerHTML = DATA.partners.map(function (x) {
+        return '<div class="card">' + phHTML("soon_home", "", "", x.photo) + '<div class="body"><h3>' + esc(L(x.name)) + '</h3><p class="muted" style="font-size:.9rem">' + esc(L(x.tagline)) + '</p><div class="perk-line">' + esc(L(x.perk)) + "</div></div></div>";
+      }).join("");
+    }
+    return { render: render };
+  }
+
+  /* ---------- JOURNAL / PARTNERS ---------- */
+  function unitBySlug(sl) { return DATA.units.filter(function (x) { return x.slug === sl; })[0]; }
+  function activityBySlug(sl) { return DATA.activities.filter(function (x) { return x.slug === sl; })[0]; }
+  function postBySlug(sl) { return DATA.posts.filter(function (x) { return x.slug === sl; })[0]; }
+  function areaName(id) { var a = DATA.areas.filter(function (x) { return x.id === id; })[0]; return a ? a.name : id; }
+  function fmtDate(iso) { try { return new Date(iso + "T00:00:00Z").toLocaleDateString(lang === "id" ? "id-ID" : "en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }); } catch (e) { return iso; } }
+  function seoNote(path, schema) {
+    return SPA ? '<p class="seo-note">' + t("seo.note") + ": <code>" + path + "</code> · schema " + schema + " · hreflang EN/ID · sitemap.xml</p>" : "";
+  }
+  function postCard(p) {
+    var u = unitBySlug((p.stays || [])[0] || "irama");
+    return '<a class="card" href="' + link("post", "slug=" + p.slug) + '">' + phHTML("soon_home", "", t("topic." + p.topic), p.photo) +
+      '<div class="body"><div class="meta">' + fmtDate(p.date) + " · " + p.read + " " + t("j.min") + "</div><h3>" + esc(L(p.title)) + '</h3><p class="muted" style="font-size:.9rem">' + esc(L(p.excerpt)) + "</p></div></a>";
+  }
+  function activityCard(a) {
+    return '<a class="card" href="' + link("activity", "slug=" + a.slug) + '">' + phHTML("soon_home", "", t("cat." + a.category), a.photo) +
+      '<div class="body"><div class="meta">' + esc(L(a.duration)) + "</div><h3>" + esc(L(a.name)) + '</h3><p class="muted" style="font-size:.9rem">' + esc(L(a.tagline)) + '</p><div class="price">' + '<span class="fr">' + t("card.from") + "</span> <b>" + money(a.priceIDR) + "</b> / " + t("act.pp") + "</div>" + "" + "</div></a>";
+  }
+  function stayCard(u) {
+    return '<a class="card" href="' + link("unit", "slug=" + u.slug) + '">' + phHTML("soon_home", "", lineChip(u), u.photo) +
+      '<div class="body"><h3>' + esc(L(u.name)) + '</h3><div class="meta">' + bedLabel(u) + '</div><div class="price">' + '<span class="fr">' + t("card.from") + "</span> <b>" + money(u.priceIDR) + "</b> " + t("card.night") + "</div></div></a>";
+  }
+  function unitExtras(u) {
+    var pts = DATA.activities.filter(function (x) { return x.units.indexOf(u.slug) > -1; });
+    var ps = DATA.posts.filter(function (x) { return x.stays.indexOf(u.slug) > -1; });
+    var o = "";
+    if (pts.length) o += "<h3>" + t("unit.nearby") + '</h3><div class="mini-list">' + pts.map(function (x) {
+      return '<a class="mini" href="' + link("activity", "slug=" + x.slug) + '"><span><span class="k">' + t("cat." + x.category) + "</span><br>" + esc(L(x.name)) + '</span><span class="s">' + money(x.priceIDR) + "</span></a>";
+    }).join("") + "</div>";
+    if (ps.length) o += "<h3>" + t("unit.journal") + '</h3><div class="mini-list">' + ps.map(function (x) {
+      return '<a class="mini" href="' + link("post", "slug=" + x.slug) + '"><span>' + esc(L(x.title)) + '</span><span class="s">' + x.read + " " + t("j.min") + "</span></a>";
+    }).join("") + "</div>";
+    return o;
+  }
+
+  function initJournal() {
+    var q = qs(), area = q.topic || "all";
+    function render() {
+      var chips = '<div class="chips"><a class="chip-f' + (area === "all" ? " on" : "") + '" href="' + link("journal") + '">' + t("j.all") + "</a>" +
+        ["food", "activity", "culture", "facilities"].map(function (a) { return '<a class="chip-f' + (area === a ? " on" : "") + '" href="' + link("journal", "topic=" + a) + '">' + t("topic." + a) + "</a>"; }).join("") + "</div>";
+      var list = DATA.posts.filter(function (p) { return area === "all" || p.topic === area; });
+      $("#view").innerHTML = '<div class="sec-head"><h1>' + (area === "all" ? "" : t("topic." + area) + " · ") + t("j.title") + '</h1><p class="muted">' + t("j.sub") + "</p></div>" + chips +
+        (list.length ? '<div class="grid">' + list.map(postCard).join("") + "</div>" : '<p class="muted">' + t("j.empty") + "</p>") +
+        seoNote(area === "all" ? "/journal/" : "/journal/" + area + ".html", "Blog / CollectionPage");
+    }
+    return { render: render };
+  }
+
+  function initPost() {
+    var p = postBySlug(qs().slug);
+    function render() {
+      if (!p) { $("#view").innerHTML = '<p class="muted">' + t("unit.notfound") + "</p>"; return; }
+      var u = unitBySlug(p.stays[0]);
+      document.title = L(p.title) + " · nites.at";
+      var more = DATA.posts.filter(function (x) { return x.slug !== p.slug; }).slice(0, 2);
+      $("#view").innerHTML = '<p class="crumb" style="padding-top:0"><a href="' + link("journal") + '">&larr; ' + t("j.back") + "</a></p>" +
+        '<article class="article"><div class="meta muted" style="font-size:.85rem">' + t("topic." + p.topic) + " · " + fmtDate(p.date) + " · " + p.read + " " + t("j.min") + "</div>" +
+        "<h1>" + esc(L(p.title)) + '</h1><p class="muted">' + t("j.author") + "</p>" +
+        '<div class="hero-img">' + phHTML("soon_home") + "</div>" +
+        L(p.body).map(function (x) { return '<p class="txt">' + esc(x) + "</p>"; }).join("") + "</article>" +
+        '<div class="block"><h3>' + t("j.mentioned") + '</h3><div class="grid">' + p.activities.map(function (s) { return activityCard(activityBySlug(s)); }).join("") + "</div></div>" +
+        '<div class="block"><h3>' + t("j.stay") + '</h3><div class="grid">' + p.stays.map(function (s) { return stayCard(unitBySlug(s)); }).join("") + "</div></div>" +
+        '<div class="block"><h3>' + t("j.more") + '</h3><div class="grid">' + more.map(postCard).join("") + "</div></div>" +
+        seoNote("/journal/" + p.slug + ".html  ·  /id/journal/" + p.slug + ".html", "Article + BreadcrumbList");
+    }
+    return { render: render };
+  }
+
+  function initActivity() {
+    var pt = activityBySlug(qs().slug);
+    function render() {
+      if (!pt) { $("#view").innerHTML = '<p class="muted">' + t("unit.notfound") + "</p>"; return; }
+      document.title = L(pt.name) + " · nites.at";
+      $("#view").innerHTML = '<p class="crumb" style="padding-top:0"><a href="' + link("activities") + '">&larr; ' + t("act.back") + "</a></p>" +
+        '<article class="article"><div class="meta muted" style="font-size:.85rem">' + t("cat." + pt.category) + " · " + esc(L(pt.duration)) + "</div>" +
+        "<h1>" + esc(L(pt.name)) + '</h1><p class="muted">' + esc(L(pt.tagline)) + "</p>" +
+        '<div class="hero-img">' + phHTML("soon_home", "", "", pt.photo) + "</div>" +
+        '<p class="txt">' + esc(L(pt.about)) + "</p>" +
+        '<div class="perk-box"><span class="brand">' + t("card.from") + " " + money(pt.priceIDR) + " / " + t("act.pp") + "</span><p>" + t("act.book") + "</p>" + "" + "</div></article>" +
+        '<div class="block"><h3>' + t("p.near") + '</h3><div class="grid">' + pt.units.slice(0, 3).map(function (s) { return stayCard(unitBySlug(s)); }).join("") + "</div></div>" +
+        (pt.posts.length ? '<div class="block"><h3>' + t("p.featured") + '</h3><div class="grid">' + pt.posts.map(function (s) { return postCard(postBySlug(s)); }).join("") + "</div></div>" : "") +
+        seoNote("/activities/" + pt.slug + ".html", "Event/Service + BreadcrumbList");
+    }
+    return { render: render };
+  }
+  function initActivities() {
+    function render() {
+      $("#act-grid").innerHTML = DATA.activities.map(activityCard).join("");
+    }
+    return { render: render };
+  }
+  function initShop() {
+    function render() {
+      $("#shop-grid").innerHTML = DATA.shop.map(function (s) {
+        return '<div class="card">' + phHTML("soon_home", "", "", s.photo) + '<div class="body"><span class="brand">' + esc(s.brand) + "</span><h3>" + esc(L(s.name)) + '</h3><p class="muted" style="font-size:.9rem">' + esc(L(s.desc)) + "</p></div></div>";
+      }).join("");
+    }
+    return { render: render };
+  }
+  function initPartnership() {
+    function render() {
+      var jf = $("#join-form");
+      if (jf && !jf.getAttribute("data-bound")) {
+        jf.setAttribute("data-bound", "1");
+        jf.addEventListener("submit", function (e) { e.preventDefault(); jf.innerHTML = '<p class="note">' + t("p.join.ok") + "</p>"; });
+      }
+    }
+    return { render: render };
+  }
+
+  /* ---------- boot ---------- */
+  var ctl = null, page = null;
+  function re() { renderChrome(page !== "home"); if (ctl) ctl.render(); applyI18n(); }
+  function start(p) {
+    page = p; ctl = null; renderChrome(page !== "home"); applyI18n();
+    loadData().then(function () {
+      ctl = { home: initHome, unit: initUnit, perks: initPerks, journal: initJournal, post: initPost, activity: initActivity, activities: initActivities, shop: initShop, partnership: initPartnership }[page]();
+      if (page === "home") ctl.search(); else ctl.render();
+      applyI18n();
+    });
+  }
+  document.addEventListener("DOMContentLoaded", function () {
+    bindToggles(re);
+    if (!SPA) { start(document.body.getAttribute("data-page")); return; }
+    function route() {
+      var h = ROUTE.page;
+      var tpl = ["unit", "perks", "journal", "post", "activity", "activities", "shop", "partnership"].indexOf(h) > -1 ? h : "home";
+      $("#app").innerHTML = $("#tpl-" + tpl).innerHTML;
+      start(tpl);
+      setTimeout(function () { var st = $("#stays"); if (h === "stays" && st) st.scrollIntoView(); else window.scrollTo(0, 0); }, 60);
+    }
+    document.addEventListener("click", function (e) {
+      var a = e.target.closest("a[data-route]");
+      if (!a) return;
+      e.preventDefault();
+      var r = a.getAttribute("data-route").split("?");
+      ROUTE = { page: r[0], q: r[1] || "" };
+      route();
+    });
+    route();
+  });
+})();
+</script>
