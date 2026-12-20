@@ -415,6 +415,7 @@ section.after-perks { padding-top: 0; }
 :is(#perk-pkg, #perk-stay, #perk-transport) .card .body { display: flex; flex-direction: column; flex: 1; }
 :is(#perk-pkg, #perk-stay, #perk-transport) .card .body p { margin: 0; }
 :is(#perk-pkg, #perk-stay, #perk-transport) .card .price { margin-top: auto; padding-top: 10px; }
+.hero-photo img{object-position:center 33%!important}@media(max-width:700px){.hero-photo img{object-position:center 50%!important}}
 </style>
 <div id="app"></div>
 <template id="tpl-home">
@@ -427,7 +428,7 @@ section.after-perks { padding-top: 0; }
       <h1 data-i18n="hero.title"></h1>
       <p class="sub" data-i18n="hero.sub"></p>
     </div>
-    <div class="hero-photo"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="sky-soon" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#06394a"/><stop offset="1" stop-color="#0097b1"/></linearGradient><radialGradient id="glow-soon"><stop offset="0" stop-color="#ffd9a0" stop-opacity=".85"/><stop offset="1" stop-color="#ffd9a0" stop-opacity="0"/></radialGradient></defs><rect width="400" height="300" fill="#eef4f5"/><g transform="translate(200 128)" fill="none" stroke="#0097b1" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M-52 4l52 -46 52 46"/><path d="M-38 -6v50h76v-50"/><path d="M-10 44v-26h20v26"/></g><text x="200" y="250" text-anchor="middle" font-family="Montserrat, sans-serif" font-size="11" font-weight="500" letter-spacing="3" fill="#5f7a82">PHOTO COMING SOON</text></svg></div>
+    <div class="hero-photo"><img src="img/hero.jpg" alt="Nites.at studio: coffee and tea corner with kettle, cups and fresh orchid" fetchpriority="high"></div>
   </div>
 </div>
 <div class="search-wrap"><div class="wrap">
@@ -543,10 +544,10 @@ section.after-perks { padding-top: 0; }
   function mkName(v) { return isObj((D.areas && D.areas[0] || {}).name) ? { en: v, id: v } : v; }
   var ROOMS = [
     { name: "Downtown", price: 275000, aid: "taman-melati", area: "Taman Melati", story: "Studio bedroom at Taman Melati" },
-    { name: "Midtown", price: 300000, aid: "barsa-city", area: "Barsa City", story: "Studio bedroom at Barsa City" },
-    { name: "Cityscape", price: 350000, aid: "amarta-yudistira", area: "Amarta Yudistira", story: "Studio bedroom at Amarta Yudistira" },
+    { name: "Midtown", price: 350000, aid: "barsa-city", area: "Barsa City", story: "Studio bedroom at Barsa City" },
+    { name: "Cityscape", price: 300000, aid: "amarta-yudistira", area: "Amarta Yudistira", story: "Studio bedroom at Amarta Yudistira" },
     { name: "Parkside", price: 300000, aid: "greenpark", area: "Greenpark", story: "Studio bedroom at Greenpark" },
-    { name: "Highrise", price: 350000, aid: "altuz", area: "Altuz", story: "Studio bedroom at Altuz" },
+    { name: "Highrise", price: 325000, aid: "altuz", area: "Altuz", story: "Studio bedroom at Altuz" },
     { name: "Urban View", price: 425000, aid: "mataram-city", area: "Mataram City", story: "Studio bedroom at Mataram City", soon: true }
   ];
   var HOMES = [];
@@ -605,7 +606,7 @@ section.after-perks { padding-top: 0; }
       upgrade: { label: L("Upgrade: white-gold decoration", "Upgrade: dekor putih-gold"), priceIDR: 200000 },
       name: L("Rayain Berdua", "Rayain Berdua"), desc: L("Mini cake, two drinks and a card with your own message.", "Mini cake, dua minuman, dan kartu dengan pesan darimu.") },
     { id: "piknik-minggat", group: "stay", kind: "set", inroom: true, transit: false, dates: "any", per: "set", priceIDR: 135000, qmax: 1, lead: 12, slots: ["08:00", "09:00", "15:00", "16:00"], tl: "pre.f.deliver",
-      hint: L("Want to ride around? Add a motorbike rental from the same booking. It is optional.", "Mau keliling? Rental motor bisa ditambah dari booking yang sama, tidak wajib."),
+      hint: L("Want to ride around? Add a motorbike or car rental from the same booking. It is optional.", "Mau keliling? Rental motor atau mobil bisa ditambah dari booking yang sama, tidak wajib."),
       name: L("Piknik Minggat", "Piknik Minggat"), desc: L("Basket and mat for two, snacks and drinks. Return at check-out.", "Keranjang dan tikar, camilan, minuman. Kembalikan saat check-out.") },
     { id: "celebration-decoration", group: "stay", kind: "set", inroom: true, transit: false, dates: "evening", per: "set", priceIDR: 200000, lead: 48, slots: ["10:00", "11:00", "15:00", "16:00"], tl: "pre.f.service",
       name: L("Decoration", "Dekorasi"), desc: L("Balloons, flowers and a cake tray for your special moment.", "Balon, bunga, dan nampan kue untuk momen spesial kamu.") },
@@ -614,8 +615,9 @@ section.after-perks { padding-top: 0; }
       name: L("Spa in room", "Spa di kamar"), desc: L("A therapist comes to your room at the time you pick.", "Terapis datang ke kamarmu di jam yang kamu pilih.") },
     /* ---- Transport & Layanan ---- */
     { id: "motorbike-rental", group: "transport", kind: "rental", inroom: true, transit: false, dates: "start", per: "day", qmax: 2, qdef: 1, lead: 12, slots: ["08:00", "10:00", "14:00", "16:00"], retSlots: ["08:00", "10:00", "12:00", "16:00", "18:00"], tl: "pre.f.deliver", optLabel: "pre.f.type",
-      options: [{ label: L("Automatic 125 cc", "Matic 125 cc"), priceIDR: 75000 }, { label: L("Automatic 150 cc", "Matic 150 cc"), priceIDR: 110000 }],
-      name: L("Motor rental", "Rental motor"), desc: L("A motorbike with helmets, delivered and collected at your door.", "Motor dengan helm, diantar dan diambil di depan pintu.") },
+      options: [{ label: L("Motorbike", "Motor"), priceIDR: 90000, weekendIDR: 110000, peakIDR: 140000, qmax: 1 }, { label: L("Self-drive car", "Mobil lepas kunci"), priceIDR: 300000, weekendIDR: 340000, peakIDR: 450000, qmax: 1 }],
+      hint: L("Stay package: choose one, a motorbike or a car. Only with your stay, rate follows the day. A valid driver's licence and ID are needed at hand-over.", "Paket menginap: pilih satu, motor atau mobil. Hanya bersama menginap, tarif mengikuti hari. Perlu SIM aktif dan KTP saat serah terima."),
+      name: L("Motor or car", "Motor atau mobil"), desc: L("One motorbike or one car with your stay, delivered to your door.", "Satu motor atau satu mobil selama menginap, diantar ke pintumu.") },
     { id: "car-tour", group: "transport", kind: "slot", transit: false, dates: "any", per: "trip", qmax: 1, lead: 24, slots: ["07:00", "08:00", "09:00", "13:00"], tl: "pre.f.start", optLabel: "pre.f.opt",
       options: [{ label: L("Car + driver, 12 h", "Mobil + sopir, 12 jam"), priceIDR: 650000 }, { label: L("Jogja city tour, 8 h", "Tur kota Jogja, 8 jam"), priceIDR: 700000 }, { label: L("Merapi jeep tour, 4 h", "Tur jip Merapi, 4 jam"), priceIDR: 450000 }],
       name: L("Car & tour", "Mobil & tur"), desc: L("A car with driver or a guided tour, booked with your room.", "Mobil dengan sopir atau tur berpemandu, dipesan bareng kamar.") },
@@ -630,7 +632,9 @@ section.after-perks { padding-top: 0; }
   D.perks = time.concat(PRE);
   /* Atur per unit: { itemId: { off: true, priceIDR: n, lead: jam } }. Kosong = ikut default. */
   D.preorderUnits = { _note: "per-unit override, tbc" };
-  (D.units || []).forEach(function (u) { D.preorderUnits[u.slug] = {}; u.bedSize = { en: "Queen bed", id: "Kasur queen" }; });
+  var TIER = { sinema: [275000, 350000, 440000], pariwara: [350000, 440000, 560000], dingdong: [300000, 375000, 480000], komik: [300000, 375000, 480000], klise: [325000, 410000, 520000], irama: [425000, 530000, 680000] };
+  (D.units || []).forEach(function (u) { D.preorderUnits[u.slug] = {}; u.bedSize = { en: "Queen bed", id: "Kasur queen" }; var PH = { komik: "greenpark", pariwara: "barsa-city", klise: "altuz" }[u.slug]; if (PH) { u.photos = [1, 2, 3, 4, 5, 6].map(function (n) { return "img/" + PH + "-" + n + ".jpg"; }); u.photo = u.photos[0]; } var t = TIER[u.slug]; if (t) { u.priceIDR = t[0]; u.weekendIDR = t[1]; u.peakIDR = t[2]; } });
+  if (D.stay) { D.stay.peak = [["2026-12-24", "2027-01-01"]]; delete D.stay.weekendUpliftPct; }
 })();
 </script>
 <script>/* Semua teks antarmuka EN / ID. Ubah kata-kata di sini. */
@@ -804,12 +808,12 @@ window.NITES_I18N = {
     "mode.night": "Per night",
     "mode.night.d": "Check-in 14:00 · check-out 12:00",
     "mode.transit": "Transit",
-    "mode.transit.d": "6 hours, same day · selected rooms",
+    "mode.transit.d": "6 hours, same day · weekdays only",
     "mode.transit.s": "Transit 6 hrs",
     "transit.date": "Date",
     "transit.start": "Start time",
     "transit.until": "Until",
-    "transit.clean": "Any free slot. Direct booking only.",
+    "transit.clean": "Weekdays only (Sun-Thu, not on peak dates). Direct booking only.", "transit.wk": "Transit is only available on weekdays (Sun-Thu) and not on peak dates. Please pick another date.",
     "unit.weekend": "Fri and Sat nights are priced higher.",
     "unit.confirm": "Confirm booking",
     "unit.sending": "Sending…",
@@ -819,6 +823,9 @@ window.NITES_I18N = {
     "unit.ok.d": "We'll send your confirmation and keyless check-in details by email and WhatsApp.",
     "unit.demo": "Demo mode: no real booking or payment was made.",
     "unit.err": "Something went wrong. Please try again.",
+    "unit.taken": "Those dates were just taken. Please choose other dates.",
+    "unit.held.d": "Your studio is held for 60 minutes. Tap the button below to get the payment details on WhatsApp, and send your payment before the hold ends.", "unit.held.wa": "Get payment details on WhatsApp", "unit.held.msg": "Hi Nites.at, I just booked {code} ({unit}, {from} to {to}). Total {total}. Please send the payment details.",
+    "transit.wa": "Transit stays are confirmed on WhatsApp. We opened a chat with your details, just send it.",
     "unit.notfound": "We couldn't find that stay.",
     "amen.wifi": "Fast Wi-Fi",
     "amen.ac": "Air conditioning",
@@ -1011,12 +1018,12 @@ window.NITES_I18N = {
     "mode.night": "Per malam",
     "mode.night.d": "Check-in 14.00 · check-out 12.00",
     "mode.transit": "Transit",
-    "mode.transit.d": "6 jam, hari yang sama · unit tertentu",
+    "mode.transit.d": "6 jam, hari yang sama · hanya weekday",
     "mode.transit.s": "Transit 6 jam",
     "transit.date": "Tanggal",
     "transit.start": "Jam mulai",
     "transit.until": "Sampai",
-    "transit.clean": "Slot bebas selama kosong. Hanya booking langsung.",
+    "transit.clean": "Hanya weekday (Min-Kam, bukan tanggal peak). Hanya booking langsung.", "transit.wk": "Transit hanya tersedia di weekday (Min-Kam) dan bukan tanggal peak. Pilih tanggal lain ya.",
     "unit.weekend": "Malam Jumat dan Sabtu tarifnya lebih tinggi.",
     "unit.confirm": "Konfirmasi pesanan",
     "unit.sending": "Mengirim…",
@@ -1026,6 +1033,9 @@ window.NITES_I18N = {
     "unit.ok.d": "Konfirmasi dan detail check-in tanpa kunci akan kami kirim lewat email dan WhatsApp.",
     "unit.demo": "Mode demo: belum ada pemesanan atau pembayaran sungguhan.",
     "unit.err": "Terjadi kesalahan. Silakan coba lagi.",
+    "unit.taken": "Tanggal itu baru saja terisi. Pilih tanggal lain ya.",
+    "unit.held.d": "Studiomu kami tahan selama 60 menit. Ketuk tombol di bawah untuk minta detail pembayaran lewat WhatsApp, lalu bayar sebelum waktu tahan habis.", "unit.held.wa": "Minta detail pembayaran di WhatsApp", "unit.held.msg": "Halo Nites.at, aku baru booking {code} ({unit}, {from} sampai {to}). Total {total}. Mohon info pembayarannya ya.",
+    "transit.wa": "Menginap transit dikonfirmasi lewat WhatsApp. Chat dengan detailmu sudah kami buka, tinggal kirim.",
     "unit.notfound": "Penginapan tidak ditemukan.",
     "amen.wifi": "Wi-Fi cepat",
     "amen.ac": "AC",
@@ -1416,7 +1426,7 @@ window.NITES_SCENE_PARTNER = function () { return "soon_home"; };
 (function () {
   "use strict";
 
-  var CFG = { rateUSD: 16500, api: "/api" };
+  var CFG = { rateUSD: 16500, api: "/api", fn: "https://txdjnvipuhhkbuofbntl.supabase.co/functions/v1" };
   var D = window.NITES_I18N;
 
   /* ---------- helpers ---------- */
@@ -1487,14 +1497,16 @@ window.NITES_SCENE_PARTNER = function () { return "soon_home"; };
     var out = {};
     function demo() { DATA.units.forEach(function (u) { out[u.slug] = { free: demoFree(u, from, to), demo: true }; }); return out; }
     if (!from || !to) return Promise.resolve(null);
-    return fetch(CFG.api + "/availability?from=" + from + "&to=" + to)
+    function open() { DATA.units.forEach(function (u) { out[u.slug] = { free: 1 }; }); return out; }
+    return fetch(CFG.fn + "/nites-availability?from=" + from + "&to=" + to)
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (j) {
-        if (!j || j.demo || !j.units) return demo();
-        DATA.units.forEach(function (u) { out[u.slug] = j.units[u.slug] || { free: 0 }; });
+        if (!j || !j.units) return open();
+        var m = {}; j.units.forEach(function (x) { m[x.slug] = x; });
+        DATA.units.forEach(function (u) { out[u.slug] = { free: (m[u.slug] && m[u.slug].available) ? 1 : (m[u.slug] ? 0 : 1) }; });
         return out;
       })
-      .catch(demo);
+      .catch(open);
   }
 
   /* ---------- shared chrome ---------- */
@@ -1607,13 +1619,15 @@ window.NITES_SCENE_PARTNER = function () { return "soon_home"; };
 
     var ST = DATA.stay || {};
     var canTransit = !!u.transit && u.line !== "home";
-    function dayRate(d) { var w = new Date(d + "T00:00:00Z").getUTCDay(); return (w === 5 || w === 6) ? Math.round(u.priceIDR * (1 + (ST.weekendUpliftPct || 0) / 100) / 1000) * 1000 : u.priceIDR; }
+    function tierOf(d) { if ((ST.peak || []).some(function (r) { return d >= r[0] && d <= r[1]; })) return "pk"; var w = new Date(d + "T00:00:00Z").getUTCDay(); return (w === 5 || w === 6) ? "we" : "wd"; }
+    function rateOf(o, d) { var t = tierOf(d); return t === "pk" ? (o.peakIDR || o.priceIDR) : t === "we" ? (o.weekendIDR || o.priceIDR) : o.priceIDR; }
+    function dayRate(d) { return rateOf(u, d); }
     function nightTotal(from, to) { var s = 0, d = from; while (d < to) { s += dayRate(d); d = addDays(d, 1); } return s; }
     function transitTotal(d) { if (u.transitIDR) return u.transitIDR; var r = ST.transitRoundIDR || 5000; return Math.round(dayRate(d) * (ST.transitPct || 50) / 100 / r) * r; }
     function pad2(n) { return (n < 10 ? "0" : "") + n; }
     function endTime(s) { return pad2(parseInt(s, 10) + (ST.transitHours || 6)) + ":00"; }
     function startOpts() { var a = parseInt(ST.transitStartFrom || "06", 10), b = parseInt(ST.transitStartTo || "18", 10), o = []; for (var h = a; h <= b; h++) o.push(pad2(h) + ":00"); return o; }
-    var state = { mode: (qs().mode === "transit" && canTransit) ? "transit" : "night", tdate: q.from || "", tstart: "10:00", from: q.from || "", to: q.to || "", guests: q.guests || "2", free: null, done: false, step: 1, extras: {}, qty: {}, opt: {}, trip: {}, tripSent: false, name: "", email: "", phone: "", pre: (window.NITES_PRE_KEEP && window.NITES_PRE_KEEP.pre) || {}, preAll: false, adjNote: false, adj: { early: false, late: false, ready: false }, donePre: [], bookingId: "", demo: false };
+    var state = { mode: (qs().mode === "transit" && canTransit) ? "transit" : "night", tdate: q.from || "", tstart: "10:00", from: q.from || "", to: q.to || "", guests: q.guests || "2", free: null, done: false, step: 1, extras: {}, qty: {}, opt: {}, trip: {}, tripSent: false, name: "", email: "", phone: "", pre: (window.NITES_PRE_KEEP && window.NITES_PRE_KEEP.pre) || {}, preAll: false, adjNote: false, adj: { early: false, late: false, ready: false }, donePre: [], bookingId: "", demo: false, held: false };
     document.title = L(u.name) + " · nites.at";
     function qmax(p) { return p.per === "pax" ? u.maxGuests : p.per === "day" ? Math.max(1, nightsBetween(state.from, state.to)) : p.per === "pack" ? 5 : p.per === "trip" ? 2 : 1; }
     function qty(p) {
@@ -1686,7 +1700,7 @@ window.NITES_SCENE_PARTNER = function () { return "soon_home"; };
       if (p.kind === "transfer" && state.mode !== "transit") return nightsBetween(state.from, state.to) > 0 && [state.from, state.to].some(function (d) { return pSlots(p, d).length; });
       return pDates(p).some(function (d) { return pSlots(p, d).length; });
     }
-    function pmax(p) { var g = +state.guests || 1; return p.qmax === "g" ? g : p.qmax === "2g" ? 2 * g : (p.qmax || 1); }
+    function pmax(p, ps) { var g = +state.guests || 1; var o = p.options && ps ? p.options[ps.opt || 0] : null; if (o && o.qmax != null) return o.qmax; return p.qmax === "g" ? g : p.qmax === "2g" ? 2 * g : (p.qmax || 1); }
     function pnorm(p) {
       var ps = state.pre[p.id]; if (!ps || !ps.on) return null;
       if (!pVisible(p)) return false;
@@ -1706,7 +1720,7 @@ window.NITES_SCENE_PARTNER = function () { return "soon_home"; };
       var sl = pSlots(p, ps.date); if (sl.indexOf(ps.time) < 0) ps.time = sl[0];
       if (p.options) ps.opt = Math.max(0, Math.min(p.options.length - 1, ps.opt || 0));
       var qd = p.qdef === "g" ? (+state.guests || 1) : (p.qdef || 1);
-      ps.qty = Math.max(1, Math.min(pmax(p), ps.qty || qd));
+      ps.qty = Math.max(1, Math.min(pmax(p, ps), ps.qty || qd));
       if (p.kind === "rental") {
         var maxd = Math.max(1, nightsBetween(ps.date, state.to));
         ps.days = Math.max(1, Math.min(maxd, ps.days || nightsBetween(state.from, state.to) || 1));
@@ -1730,7 +1744,12 @@ window.NITES_SCENE_PARTNER = function () { return "soon_home"; };
       return ch;
     }
     function pUnit(p, ps) { var c = ucfg(p); return p.options ? p.options[ps.opt || 0].priceIDR : (c.priceIDR != null ? c.priceIDR : p.priceIDR); }
-    function pLine(p, ps) { return pUnit(p, ps) * ps.qty * (p.kind === "rental" ? ps.days : 1) + (p.upgrade && ps.upg ? p.upgrade.priceIDR : 0); }
+    function pLine(p, ps) {
+      var base;
+      if (p.kind === "rental" && p.options) { var o = p.options[ps.opt || 0], sum = 0; for (var i = 0; i < ps.days; i++) sum += rateOf(o, addDays(ps.date, i)); base = sum * ps.qty; }
+      else base = pUnit(p, ps) * ps.qty * (p.kind === "rental" ? ps.days : 1);
+      return base + (p.upgrade && ps.upg ? p.upgrade.priceIDR : 0);
+    }
     function pChoices(p, ps, en) { return (p.choices || []).map(function (c) { var it = c.items[(ps.ch && ps.ch[c.key]) || 0]; return en ? it.en : L(it); }); }
     function preChosen() { return PRE.filter(function (p) { var ps = state.pre[p.id]; return ps && ps.on; }); }
     function preTotal() { return preChosen().reduce(function (a, p) { return a + pLine(p, state.pre[p.id]); }, 0); }
@@ -1758,7 +1777,7 @@ window.NITES_SCENE_PARTNER = function () { return "soon_home"; };
       (p.choices || []).forEach(function (c) { h += selHTML(p.id, "ch_" + c.key, L(c.label), c.items.map(function (it, k) { return [k, L(it)]; }), (ps.ch && ps.ch[c.key]) || 0); });
       if (p.msg) h += '<span class="pfield pfull"><i>' + t("pre.f.msg") + '</i><input type="text" data-pm="' + p.id + '" maxlength="120" placeholder="' + esc(t("pre.msg.ph")) + '" value="' + esc(ps.msg || "") + '"></span>';
       if (p.upgrade) h += '<label class="pfield pfull pupg"><input type="checkbox" data-pu="' + p.id + '"' + (ps.upg ? " checked" : "") + "> " + esc(L(p.upgrade.label)) + " · +" + money(p.upgrade.priceIDR) + "</label>";
-      if (pmax(p) > 1) h += '<span class="pfield"><i>' + t("pre.f.qty") + '</i><span class="qty" data-pq="' + p.id + '"><button type="button" data-pqd="-1" aria-label="-">&minus;</button><b>' + ps.qty + '</b><button type="button" data-pqd="1" aria-label="+">+</button></span></span>';
+      if (pmax(p, ps) > 1) h += '<span class="pfield"><i>' + t("pre.f.qty") + '</i><span class="qty" data-pq="' + p.id + '"><button type="button" data-pqd="-1" aria-label="-">&minus;</button><b>' + ps.qty + '</b><button type="button" data-pqd="1" aria-label="+">+</button></span></span>';
       return '<span class="pf">' + h + "</span>" + (p.hint ? '<span class="s ph2">' + esc(L(p.hint)) + "</span>" : "") + (p.kind === "rental" ? '<span class="s ph2">' + t("pre.f.back") + " " + pfd(addDays(ps.date, ps.days)) + "</span>" : "");
     }
     function preRow(p) {
@@ -1804,8 +1823,9 @@ window.NITES_SCENE_PARTNER = function () { return "soon_home"; };
       var form;
       if (state.done) {
         var acts = DATA.activities.filter(function (x) { return !x.units || x.units.indexOf(u.slug) > -1; });
-        form = '<div class="ok-panel"><h3>' + (state.demo ? t("unit.demo.t") : t("unit.ok.t")) + '</h3><p>' + (state.demo ? t("unit.demo") : t("unit.ok.d")) + '</p>' +
+        form = '<div class="ok-panel"><h3>' + (state.demo ? t("unit.demo.t") : t("unit.ok.t")) + '</h3><p>' + (state.demo ? t("unit.demo") : (state.held ? t("unit.held.d") : t("unit.ok.d"))) + '</p>' +
           (state.bookingId ? '<p class="note muted">ID · <b>' + esc(state.bookingId) + "</b></p>" : "") +
+          (state.held && state.bookingId ? '<a class="btn" target="_blank" rel="noopener" href="https://wa.me/6281211018010?text=' + encodeURIComponent(t("unit.held.msg").replace("{code}", state.bookingId).replace("{unit}", L(u.name)).replace("{from}", state.heldFrom).replace("{to}", state.heldTo).replace("{total}", money(state.heldTotal || 0))) + '">' + t("unit.held.wa") + "</a>" : "") +
           (state.donePre.length ? '<div class="presum"><b>' + t("pre.sub") + "</b>" + state.donePre.map(function (x) { return "<div>" + esc(x.name) + (x.qty > 1 ? " × " + x.qty : "") + " · " + x.date + " " + x.time + ' <span class="pst">' + t("pre.status") + "</span></div>"; }).join("") + '<p class="note muted">' + t("pre.later") + "</p></div>" : "") + "</div>" +
           '<div class="trip"><h3>' + t("book.trip.t") + '</h3><p class="muted note">' + t("book.trip.d") + "</p>" +
           acts.map(function (x) { return xrow({ id: x.slug, photo: x.photo, name: x.name, desc: x.tagline, priceIDR: x.priceIDR }, "trip", !!state.trip[x.slug]); }).join("") +
@@ -1817,13 +1837,13 @@ window.NITES_SCENE_PARTNER = function () { return "soon_home"; };
         var body = "";
         var modeBar = canTransit ? '<div class="modebar" role="tablist"><button type="button" data-mode="night" class="' + (state.mode === "night" ? "on" : "") + '"><b>' + t("mode.night") + "</b><span>" + t("mode.night.d") + '</span></button><button type="button" data-mode="transit" class="' + (state.mode === "transit" ? "on" : "") + '"><b>' + t("mode.transit") + "</b><span>" + t("mode.transit.d") + "</span></button></div>" : "";
         if (state.step === 1 && state.mode === "transit") {
-          var tOk = !!state.tdate;
+          var tOk = !!state.tdate && tierOf(state.tdate) === "wd"; var tBad = !!state.tdate && !tOk;
           body = modeBar + '<div class="row"><div class="field"><label>' + t("transit.date") + '</label><input type="date" id="f-td" min="' + today() + '" value="' + state.tdate + '"></div>' +
             '<div class="field"><label>' + t("transit.start") + '</label><select id="f-ts">' + startOpts().map(function (o) { return '<option value="' + o + '"' + (o === state.tstart ? " selected" : "") + ">" + o + "</option>"; }).join("") + "</select></div></div>" +
             '<p class="note muted">' + t("transit.until") + " " + endTime(state.tstart) + " · " + t("transit.clean") + "</p>" +
             '<div class="field"><label>' + t("search.guests") + '</label><select id="f-g">' +
             Array.apply(null, { length: u.maxGuests }).map(function (_, i) { return '<option value="' + (i + 1) + '"' + (String(i + 1) === String(state.guests) ? " selected" : "") + ">" + (i + 1) + "</option>"; }).join("") + "</select></div>" +
-            (tOk ? '<div class="totals"><div>' + t("mode.transit.s") + " · " + state.tstart + "–" + endTime(state.tstart) + '</div><div class="t"><span>' + t("unit.total") + "</span><span>" + money(transitTotal(state.tdate)) + "</span></div></div>" : '<p class="note muted">' + t("unit.pick") + "</p>") +
+            (tOk ? '<div class="totals"><div>' + t("mode.transit.s") + " · " + state.tstart + "–" + endTime(state.tstart) + '</div><div class="t"><span>' + t("unit.total") + "</span><span>" + money(transitTotal(state.tdate)) + "</span></div></div>" : '<p class="note muted">' + t(tBad ? "transit.wk" : "unit.pick") + "</p>") +
             msg + '<button class="btn" type="button" id="f-next"' + (!tOk ? " disabled" : "") + ">" + t("book.next") + "</button>";
         } else if (state.step === 1) {
           body = modeBar + '<div class="row"><div class="field"><label>' + t("search.checkin") + " · " + (ST.checkIn || "14:00") + '</label><input type="date" id="f-ci" min="' + today() + '" value="' + state.from + '"></div>' +
@@ -1857,7 +1877,7 @@ window.NITES_SCENE_PARTNER = function () { return "soon_home"; };
       root.innerHTML =
         '<p class="crumb" style="padding-top:0"><a href="' + staysHref() + '">&larr; ' + t("unit.back") + "</a></p>" +
         '<div class="unit-grid"><div class="unit-info">' +
-        '<div class="gallery">' + (function () { var ph = u.photos || []; var g = phHTML("soon_home", "main", lineChip(u), ph[0] || u.photo); ph.slice(1, 3).forEach(function (p) { g += phHTML("soon_home", "", "", p); }); return g; })() + "</div>" +
+        '<div class="gallery">' + (function () { var ph = u.photos || []; window.__phAll = ph; var g = phHTML("soon_home", "main", lineChip(u), ph[0] || u.photo); ph.slice(1, 3).forEach(function (p) { g += phHTML("soon_home", "", "", p); }); return g; })() + "</div>" +
         "<h1>" + esc(L(u.name)) + '</h1><div class="meta muted">' + bedLabel(u) + " · " + u.maxGuests + " " + t("card.guests") + "</div>" +
         "<h3>" + t("unit.story") + '</h3><p class="muted">' + esc(L(u.story)) + "</p>" +
         "<h3>" + t("unit.amenities") + '</h3><ul class="amen">' + amen + "</ul>" +
@@ -1941,8 +1961,9 @@ window.NITES_SCENE_PARTNER = function () { return "soon_home"; };
         var name = state.name.trim(), email = state.email.trim(), phone = state.phone.trim();
         var tr = state.mode === "transit";
         var n = tr ? 1 : nightsBetween(state.from, state.to);
-        if (n < 1 || (tr && !state.tdate) || !name || !/^\S+@\S+\.\S+$/.test(email) || !phone) { state.err = t("unit.invalid"); render(); return; }
+        if (n < 1 || (tr && (!state.tdate || tierOf(state.tdate) !== "wd")) || !name || !/^\S+@\S+\.\S+$/.test(email) || !phone) { state.err = t("unit.invalid"); render(); return; }
         if (revalidate()) { state.err = t("pre.adjusted"); render(); return; }
+        if (tr) { var wt = "Hi Nites.at, I would like a transit stay at " + L(u.name) + " on " + state.tdate + ", " + state.tstart + "-" + endTime(state.tstart) + ", " + state.guests + " guest(s). Name: " + name + "."; window.open("https://wa.me/6281211018010?text=" + encodeURIComponent(wt), "_blank"); state.err = t("transit.wa"); render(); return; }
         var btn = $("#f-go"); btn.disabled = true; btn.textContent = t("unit.sending");
         var chosen = DATA.perks.filter(function (p) { return state.extras[p.id]; }).map(function (p) { return { id: p.id, qty: qty(p), unitIDR: unitPrice(p), per: p.per, option: p.options ? L(p.options[optIdx(p)].label) : undefined }; });
         var pre = preChosen().map(function (p) {
@@ -1951,11 +1972,15 @@ window.NITES_SCENE_PARTNER = function () { return "soon_home"; };
             days: rental ? ps.days : undefined, returnDate: rental ? addDays(ps.date, ps.days) : undefined, returnTime: rental ? ps.ret : undefined, direction: p.kind === "transfer" ? ps.dir : undefined, status: "pending_vendor", billed: true };
         });
         var body = { slug: u.slug, mode: tr ? "transit" : "night", startTime: tr ? state.tstart : (ST.checkIn || "14:00"), endTime: tr ? endTime(state.tstart) : (ST.checkOut || "12:00"), checkin: tr ? state.tdate : state.from, checkout: tr ? state.tdate : state.to, guests: +state.guests, name: name, email: email, phone: phone, extras: chosen, preorders: pre, preorderTotalIDR: preTotal(), totalIDR: (tr ? transitTotal(state.tdate) : nightTotal(state.from, state.to) + extrasTotal()) + preTotal(), lang: lang, currency: cur };
-        function finish(j, demo) { state.done = true; state.demo = demo; state.donePre = pre; state.bookingId = (j && j.id) || (demo ? "DEMO-" + Math.random().toString(36).slice(2, 8).toUpperCase() : ""); state.err = ""; state.pre = {}; window.NITES_PRE_KEEP = null; render(); }
-        fetch(CFG.api + "/create-booking", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) })
-          .then(function (r) { return r.ok ? r.json() : Promise.reject(r); })
-          .then(function (j) { if (!j || j.ok === false || (!j.demo && !j.id)) throw new Error("not saved"); finish(j, !!j.demo); })
-          .catch(function () { if (window.NITES_SPA) finish(null, true); else { state.err = t("pre.fail"); render(); } }); /* preview statis = demo; di produksi gagal simpan = tampilkan error, bukan "terkirim" */
+        function noteOf(x) { return [x.choices ? JSON.stringify(x.choices) : "", x.message ? "msg: " + x.message : "", x.returnDate ? "return " + x.returnDate + " " + (x.returnTime || "") : "", x.direction ? "dir " + x.direction : ""].filter(Boolean).join(" | ").slice(0, 300); }
+        var items = DATA.perks.filter(function (p) { return !p.pre && state.extras[p.id]; }).map(function (p) { return { item_id: p.id, option: p.options ? p.options[optIdx(p)].label.en : undefined, qty: qty(p) }; });
+        pre.forEach(function (x) { items.push({ item_id: x.id, option: x.option, qty: x.qty, days: x.days, upgrade: x.upgrade, delivery_date: x.date, delivery_slot: x.time, note: noteOf(x) }); });
+        var payload = { unit: u.slug, check_in: state.from, check_out: state.to, guests: +state.guests, guest_name: name, guest_email: email, guest_phone: phone, lang: lang, items: items };
+        function finish(j) { if (j.payment_url) { window.location.href = j.payment_url; return; } state.done = true; state.demo = false; state.held = true; state.donePre = pre; state.bookingId = j.code; state.heldTotal = j.total; state.heldFrom = state.from; state.heldTo = state.to; state.err = ""; state.pre = {}; window.NITES_PRE_KEEP = null; render(); }
+        fetch(CFG.fn + "/nites-create-booking", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) })
+          .then(function (r) { return r.json().catch(function () { return { ok: false }; }); })
+          .then(function (j) { if (!j || j.ok !== true || !j.code) throw j; finish(j); })
+          .catch(function (e) { state.err = (e && e.error === "dates_unavailable") ? t("unit.taken") : t("pre.fail"); render(); });
       });
     }
 
@@ -2167,5 +2192,57 @@ window.NITES_SCENE_PARTNER = function () { return "soon_home"; };
   a.addEventListener("touchstart", refresh, { passive: true });
   function init() { document.body.appendChild(a); refresh(); new MutationObserver(refresh).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] }); }
   if (document.body) init(); else document.addEventListener("DOMContentLoaded", init);
+})();
+</script>
+<script>/* Banner status booking setelah kembali dari halaman bayar */
+(function () {
+  var m = /[?&]booking=(NT[A-Z0-9]{8})/i.exec(location.search); if (!m) return;
+  var code = m[1].toUpperCase(), id = (document.documentElement.lang === "id");
+  var T = { paid: id ? "Pembayaran diterima. Booking {c} terkonfirmasi, detail check-in kami kirim lewat email dan WhatsApp." : "Payment received. Booking {c} is confirmed. Check-in details will arrive by email and WhatsApp.",
+    pending_payment: id ? "Booking {c} menunggu pembayaran. Kalau baru saja bayar, muat ulang halaman ini sebentar lagi." : "Booking {c} is waiting for payment. If you have just paid, reload this page in a moment.",
+    expired: id ? "Booking {c} sudah kedaluwarsa. Silakan pesan lagi." : "Booking {c} has expired. Please book again.",
+    other: id ? "Status booking {c}: " : "Booking {c} status: " };
+  fetch("https://txdjnvipuhhkbuofbntl.supabase.co/functions/v1/nites-booking-status?code=" + code).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+    if (!j) return;
+    var msg = (T[j.status] || (T.other + j.status)).replace("{c}", code);
+    var d = document.createElement("div");
+    d.setAttribute("role", "status");
+    d.style.cssText = "position:fixed;left:12px;right:12px;top:12px;z-index:9999;background:#0b2a33;color:#fff;padding:14px 44px 14px 16px;border-radius:12px;font:500 14px/1.4 system-ui,sans-serif;box-shadow:0 8px 30px rgba(0,0,0,.25)";
+    d.textContent = msg;
+    var x = document.createElement("button"); x.type = "button"; x.textContent = "\u00d7"; x.setAttribute("aria-label", "Close");
+    x.style.cssText = "position:absolute;right:10px;top:8px;background:none;border:0;color:#fff;font-size:22px;cursor:pointer";
+    x.onclick = function () { d.remove(); };
+    d.appendChild(x); document.body.appendChild(d);
+  }).catch(function () {});
+})();
+</script>
+
+<style>
+#lb { position: fixed; inset: 0; z-index: 9999; background: rgba(8,20,24,.96); display: none; flex-direction: column; }
+#lb.on { display: flex; }
+#lb .strip { flex: 1; display: flex; overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; }
+#lb .strip img { flex: 0 0 100%; width: 100%; height: 100%; object-fit: contain; scroll-snap-align: center; }
+#lb button { position: absolute; top: 14px; right: 14px; width: 44px; height: 44px; border-radius: 50%; border: 0; background: rgba(255,255,255,.16); color: #fff; font-size: 26px; line-height: 1; cursor: pointer; }
+#lb .cnt { position: absolute; left: 0; right: 0; bottom: 18px; text-align: center; color: #fff; font-size: .85rem; opacity: .85; }
+.gallery .ph { cursor: zoom-in; }
+</style>
+<div id="lb" aria-hidden="true"><button type="button" id="lb-x" aria-label="Close">&times;</button><div class="strip" id="lb-s"></div><div class="cnt" id="lb-c"></div></div>
+<script>
+(function () {
+  var lb = document.getElementById("lb"), st = document.getElementById("lb-s"), ct = document.getElementById("lb-c");
+  function upd() { var n = st.children.length; var i = Math.round(st.scrollLeft / Math.max(st.clientWidth, 1)); ct.textContent = (i + 1) + " / " + n; }
+  function close() { lb.classList.remove("on"); st.innerHTML = ""; document.body.style.overflow = ""; }
+  document.addEventListener("click", function (e) {
+    var ph = e.target.closest && e.target.closest(".gallery .ph");
+    if (!ph || !window.__phAll || !window.__phAll.length || !ph.querySelector("img")) return;
+    var idx = Array.prototype.indexOf.call(ph.parentNode.children, ph);
+    st.innerHTML = window.__phAll.filter(Boolean).map(function (p) { return '<img src="' + p + '" alt="">'; }).join("");
+    lb.classList.add("on"); document.body.style.overflow = "hidden";
+    st.scrollLeft = 0; upd();
+  });
+  st.addEventListener("scroll", upd);
+  document.getElementById("lb-x").addEventListener("click", close);
+  lb.addEventListener("click", function (e) { if (e.target === lb) close(); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
 })();
 </script>
