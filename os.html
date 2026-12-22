@@ -241,11 +241,11 @@ const ICON={today:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-
 const svg=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${ICON[k]}</svg>`;
 let LOGO='<span class="logo" aria-label="nites.at"><span class="top">n<span class="dot">&#305;</span>tes</span><span class="bot">.at</span></span>';
 const NAMES={today:"Today",cal:"Calendar",book:"Bookings",tasks:"Tasks",extra:"Extras",fin:"Overview",opex:"Opex",tax:"Tax",rep:"Reports",radar:"Health Radar",rev:"Revenue Engine",exp:"Experience Engine",agents:"Property Agents",audit:"Property Audit",builder:"Module Builder",tools:"Tools Library",props:"Properties",team:"Team & Access"};
-ICON.hk='<rect x="3" y="7" width="18" height="13" rx="2"/><circle cx="12" cy="13.5" r="3.5"/><path d="M8 7l1.5-3h5L16 7"/>';NAMES.hk="Housekeeping";
-const GROUPS=[["Operations",["today","cal","book","tasks","hk","extra"]],["Finance",["fin","opex","tax","rep"]],["Komplex Tools",["radar","rev","exp","agents"]],["Admin",["props","team"]]];
+ICON.hk='<rect x="3" y="7" width="18" height="13" rx="2"/><circle cx="12" cy="13.5" r="3.5"/><path d="M8 7l1.5-3h5L16 7"/>';NAMES.hk="Housekeeping";ICON.price='<path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.2"/>';NAMES.price="Harga";
+const GROUPS=[["Operations",["today","cal","book","tasks","hk","extra","price"]],["Finance",["fin","opex","tax","rep"]],["Komplex Tools",["radar","rev","exp","agents"]],["Admin",["props","team"]]];
 const ROLES={
- owner:{n:"Owner",pages:["today","cal","book","tasks","hk","extra","fin","opex","tax","rep","radar","rev","exp","agents","props","team"],agents:true,queue:["ops","fin"],money:true},
- manager:{n:"Manager",pages:["today","cal","book","tasks","hk","extra","radar","rev","exp","agents","props"],agents:false,queue:["ops"],money:true},
+ owner:{n:"Owner",pages:["today","cal","book","tasks","hk","extra","price","fin","opex","tax","rep","radar","rev","exp","agents","props","team"],agents:true,queue:["ops","fin"],money:true},
+ manager:{n:"Manager",pages:["today","cal","book","tasks","hk","extra","price","radar","rev","exp","agents","props"],agents:false,queue:["ops"],money:true},
  finance:{n:"Finance",pages:["fin","opex","tax","rep","radar","agents"],agents:false,queue:["fin"],money:true},
  staff:{n:"Staff",pages:["today","cal","tasks","hk"],agents:false,queue:[],money:false},
  property:{n:"Property owner",pages:["rep"],agents:false,queue:[],money:true}};
@@ -1644,6 +1644,78 @@ PG.tasks=function(){return window.LIVE?hkPage():_tasks()};
 var _hkData=hkData;hkData=function(){return window.LIVE&&S.hkL?S.hkL:_hkData()};
 var NC='<div class="card" style="border-color:#E8B84B;margin-bottom:12px"><small style="color:var(--gold)">Sample data · this page is not connected to live bookings yet.</small></div>';
 ["fin","opex","tax","rep","radar","rev","exp","agents","audit","builder","tools","props","team"].forEach(function(k){if(typeof PG[k]!=="function")return;var f=PG[k];PG[k]=function(){return window.LIVE?NC+f():f()}});
+
+/* ---------- Harga (dynamic pricing) ---------- */
+var PRICE={loaded:false,busy:false,s:null,units:[],peaks:[],lows:[],ovs:[],prev:null,ouSel:"",err:""};
+function priceLoad(){
+ if(PRICE.busy)return;PRICE.busy=true;
+ Promise.all([
+  sb.from("nites_pricing_settings").select("*").eq("id",1).maybeSingle(),
+  sb.from("nites_units").select("id,slug,name,building,status,price_per_night,price_floor,price_cap").neq("status","hidden").order("sort_order"),
+  sb.from("nites_peak_dates").select("*").order("start_date"),
+  sb.from("nites_low_season").select("*").order("start_date"),
+  sb.from("nites_price_overrides").select("*").gte("day",ymd(0)).order("day")
+ ]).then(function(r){
+  PRICE.err=(r[0].error||r[1].error||r[2].error||r[3].error||r[4].error)?"Gagal memuat data harga":"";
+  PRICE.s=r[0].data||{weekend_pct:25,peak_pct:60,los_tiers:[],early_bird_days:30,early_bird_pct:5,last_minute_days:2,last_minute_pct:10,round_to:0};
+  PRICE.units=r[1].data||[];PRICE.peaks=r[2].data||[];PRICE.lows=r[3].data||[];PRICE.ovs=r[4].data||[];
+  if(!PRICE.ouSel&&PRICE.units[0])PRICE.ouSel=PRICE.units[0].id;
+  PRICE.loaded=true;PRICE.busy=false;
+  return fetch(SB_URL+"/functions/v1/nites-quote",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({from:ymd(0),to:ymd(14)})}).then(function(x){return x.ok?x.json():null}).catch(function(){return null});
+ }).then(function(j){PRICE.prev=j;if(S.page==="price")render()}).catch(function(){PRICE.busy=false;PRICE.err="Gagal memuat data harga";PRICE.loaded=true;if(S.page==="price")render()});
+}
+function priceSave(p){return p.then(function(r){if(r.error){toast("Gagal menyimpan");return}toast("Tersimpan");PRICE.loaded=false;PRICE.prev=null;priceLoad()})}
+PG.price=function(){
+ if(!window.LIVE)return '<h1>Harga</h1><div class="card"><small>Masuk dulu untuk mengatur harga.</small></div>';
+ if(!PRICE.loaded){priceLoad();return '<h1>Harga</h1><div class="card"><small>Memuat...</small></div>'}
+ var s=PRICE.s,inp=function(k,v,w){return '<input class="sel" type="number" min="0" data-hg="'+k+'" value="'+(v==null?"":v)+'" style="width:'+(w||84)+'px;text-align:right">'};
+ var tiers=(s.los_tiers||[]).slice(0,3);while(tiers.length<3)tiers.push({min:"",pct:""});
+ var h='<h1>Harga</h1>'+(PRICE.err?'<div class="card" style="border-color:#E8B84B"><small>'+PRICE.err+'</small></div>':"")+
+ '<div class="card"><b>Aturan umum</b><small style="display:block;margin:4px 0 10px">Angka dalam persen. Semua aturan dikalikan berurutan, lalu dibatasi harga terendah dan tertinggi tiap unit.</small>'+
+ '<div class="row"><div class="grow"><b>Jumat dan Sabtu naik</b></div>'+inp("weekend_pct",s.weekend_pct)+'<span>%</span></div>'+
+ '<div class="row"><div class="grow"><b>Peak dan libur naik</b><small>Bisa diganti per periode di bawah</small></div>'+inp("peak_pct",s.peak_pct)+'<span>%</span></div>'+
+ '<div class="row"><div class="grow"><b>Early bird</b><small>Check-in minimal sekian hari lagi</small></div>'+inp("early_bird_days",s.early_bird_days,60)+'<span>hari, diskon</span>'+inp("early_bird_pct",s.early_bird_pct,60)+'<span>%</span></div>'+
+ '<div class="row"><div class="grow"><b>Last-minute</b><small>Check-in paling lambat sekian hari lagi</small></div>'+inp("last_minute_days",s.last_minute_days,60)+'<span>hari, diskon</span>'+inp("last_minute_pct",s.last_minute_pct,60)+'<span>%</span></div>'+
+ tiers.map(function(t,i){return '<div class="row"><div class="grow"><b>Diskon menginap panjang '+(i+1)+'</b><small>Kosongkan untuk menonaktifkan</small></div>'+'<input class="sel" type="number" min="1" data-hg-los="'+i+'" data-f="min" value="'+t.min+'" style="width:60px;text-align:right"><span>malam atau lebih, diskon</span><input class="sel" type="number" min="0" data-hg-los="'+i+'" data-f="pct" value="'+t.pct+'" style="width:60px;text-align:right"><span>%</span></div>'}).join("")+
+ '<div class="row"><div class="grow"><b>Pembulatan harga</b><small>Mati secara bawaan</small></div><select class="sel" data-hg="round_to">'+[[0,"Tanpa pembulatan"],[1000,"Ke Rp1.000"],[5000,"Ke Rp5.000"],[10000,"Ke Rp10.000"]].map(function(o){return '<option value="'+o[0]+'"'+(+s.round_to===o[0]?" selected":"")+'>'+o[1]+'</option>'}).join("")+'</select></div></div>';
+ h+='<div class="card"><b>Harga dasar per unit</b><small style="display:block;margin:4px 0 10px">Dasar adalah harga malam biasa. Terendah dan tertinggi adalah pagar pengaman.</small>'+PRICE.units.map(function(u){return '<div class="row"><div class="grow"><b>'+esc(u.name)+'</b><small>'+esc(u.building||"")+(u.status!=="active"?" · belum dibuka":"")+'</small></div><label><small>Dasar</small><br>'+'<input class="sel" type="number" min="0" data-hg-u="'+u.id+'" data-f="price_per_night" value="'+u.price_per_night+'" style="width:96px;text-align:right"></label> <label><small>Terendah</small><br><input class="sel" type="number" min="0" data-hg-u="'+u.id+'" data-f="price_floor" value="'+(u.price_floor||"")+'" style="width:96px;text-align:right"></label> <label><small>Tertinggi</small><br><input class="sel" type="number" min="0" data-hg-u="'+u.id+'" data-f="price_cap" value="'+(u.price_cap||"")+'" style="width:96px;text-align:right"></label></div>'}).join("")+'</div>';
+ h+='<div class="card"><b>Peak dan libur</b><small style="display:block;margin:4px 0 10px">Persen kosong berarti pakai angka umum.</small>'+
+  (PRICE.peaks.map(function(p){return '<div class="row"><div class="grow"><b>'+esc(p.label||"Peak")+'</b><small>'+p.start_date+' sampai '+p.end_date+(p.pct!=null?" · +"+p.pct+"%":"")+'</small></div><button class="btn" data-hg-del="nites_peak_dates:'+p.id+'">Hapus</button></div>'}).join("")||'<div class="row"><small>Belum ada</small></div>')+
+  '<div class="row" style="flex-wrap:wrap;gap:6px"><input class="sel" type="date" id="hg-pk-s"><input class="sel" type="date" id="hg-pk-e"><input class="sel" id="hg-pk-l" placeholder="Nama (mis. Lebaran)" style="width:150px"><input class="sel" type="number" id="hg-pk-p" placeholder="%" style="width:64px"><button class="btn" data-hg-add="peak">Tambah</button></div></div>';
+ h+='<div class="card"><b>Low season</b><small style="display:block;margin:4px 0 10px">Harga turun dari dasar, di situs tampil dengan harga coret dan label Hemat.</small>'+
+  (PRICE.lows.map(function(p){return '<div class="row"><div class="grow"><b>'+esc(p.label||"Low season")+'</b><small>'+p.start_date+' sampai '+p.end_date+' · turun '+p.pct+'%</small></div><button class="btn" data-hg-del="nites_low_season:'+p.id+'">Hapus</button></div>'}).join("")||'<div class="row"><small>Belum ada</small></div>')+
+  '<div class="row" style="flex-wrap:wrap;gap:6px"><input class="sel" type="date" id="hg-lo-s"><input class="sel" type="date" id="hg-lo-e"><input class="sel" id="hg-lo-l" placeholder="Nama" style="width:150px"><input class="sel" type="number" id="hg-lo-p" placeholder="% turun" style="width:84px"><button class="btn" data-hg-add="low">Tambah</button></div></div>';
+ h+='<div class="card"><b>Harga manual per tanggal</b><small style="display:block;margin:4px 0 10px">Harga final untuk satu tanggal dan satu unit. Mengalahkan semua aturan lain.</small>'+
+  (PRICE.ovs.map(function(o){var u=PRICE.units.filter(function(x){return x.id===o.unit_id})[0];return '<div class="row"><div class="grow"><b>'+o.day+'</b><small>'+esc(u?u.name:"")+' · '+rp(o.price)+'</small></div><button class="btn" data-hg-del="nites_price_overrides:'+o.unit_id+'|'+o.day+'">Hapus</button></div>'}).join("")||'<div class="row"><small>Belum ada</small></div>')+
+  '<div class="row" style="flex-wrap:wrap;gap:6px"><select class="sel" id="hg-ov-u">'+PRICE.units.map(function(u){return '<option value="'+u.id+'">'+esc(u.name)+'</option>'}).join("")+'</select><input class="sel" type="date" id="hg-ov-d"><input class="sel" type="number" id="hg-ov-p" placeholder="Harga" style="width:104px"><button class="btn" data-hg-add="ov">Tambah</button></div></div>';
+ var pv=PRICE.prev;
+ if(pv&&pv.units){var days=Object.keys((pv.units[0]||{}).days||{});
+  h+='<div class="card" style="overflow:auto"><b>Harga 14 hari ke depan</b><small style="display:block;margin:4px 0 10px">Harga satu malam sebelum diskon menginap, early bird, dan last-minute.</small><table style="font-size:12px;border-collapse:collapse;min-width:100%"><tr><th style="text-align:left;padding:3px 6px">Tanggal</th>'+pv.units.map(function(u){var n=PRICE.units.filter(function(x){return x.slug===u.slug})[0];return '<th style="text-align:right;padding:3px 6px">'+esc(n?n.name:u.slug)+'</th>'}).join("")+'</tr>'+days.map(function(d){return '<tr><td style="padding:3px 6px">'+d+'</td>'+pv.units.map(function(u){var x=u.days[d];return '<td style="text-align:right;padding:3px 6px">'+rp(x.p)+(x.s?' <small style="color:#3bb273">-'+x.s+'%</small>':"")+'</td>'}).join("")+'</tr>'}).join("")+'</table></div>';
+ }
+ return h
+};
+document.addEventListener("change",function(e){
+ var t=e.target;if(!t||!t.getAttribute)return;
+ var k=t.getAttribute("data-hg"),lu=t.getAttribute("data-hg-u"),ls=t.getAttribute("data-hg-los");
+ if(k){var v=Math.max(0,parseInt(t.value,10)||0),p={updated_at:new Date().toISOString()};p[k]=v;priceSave(sb.from("nites_pricing_settings").update(p).eq("id",1).select())}
+ else if(lu){var f=t.getAttribute("data-f"),n=t.value===""?null:Math.max(0,parseInt(t.value,10)||0);if(f==="price_per_night"&&!n){toast("Harga dasar tidak boleh kosong");return}var q={};q[f]=n;priceSave(sb.from("nites_units").update(q).eq("id",lu).select())}
+ else if(ls!==null){var rows=document.querySelectorAll("[data-hg-los]"),by={};rows.forEach(function(el){var i=el.getAttribute("data-hg-los");by[i]=by[i]||{};by[i][el.getAttribute("data-f")]=parseInt(el.value,10)||0});
+  var arr=Object.keys(by).map(function(i){return by[i]}).filter(function(x){return x.min>0&&x.pct>0}).sort(function(a,b){return a.min-b.min});
+  priceSave(sb.from("nites_pricing_settings").update({los_tiers:arr,updated_at:new Date().toISOString()}).eq("id",1).select())}
+},true);
+document.addEventListener("click",function(e){
+ var t=e.target.closest&&e.target.closest("[data-hg-add],[data-hg-del]");if(!t)return;
+ var del=t.getAttribute("data-hg-del"),add=t.getAttribute("data-hg-add"),g=function(i){var el=document.getElementById(i);return el?el.value:""};
+ if(del){if(!confirm("Hapus aturan ini?"))return;var a=del.split(":"),tb=a[0],q=sb.from(tb).delete();
+  if(tb==="nites_price_overrides"){var b=a[1].split("|");q=q.eq("unit_id",b[0]).eq("day",b[1])}else q=q.eq("id",a[1]);
+  priceSave(q.select());return}
+ if(add==="peak"){if(!g("hg-pk-s")||!g("hg-pk-e")||g("hg-pk-e")<g("hg-pk-s")){toast("Isi tanggal mulai dan akhir");return}
+  var pp=parseInt(g("hg-pk-p"),10);priceSave(sb.from("nites_peak_dates").insert({start_date:g("hg-pk-s"),end_date:g("hg-pk-e"),label:g("hg-pk-l")||null,pct:isNaN(pp)?null:pp}).select())}
+ else if(add==="low"){var lp=parseInt(g("hg-lo-p"),10);if(!g("hg-lo-s")||!g("hg-lo-e")||g("hg-lo-e")<g("hg-lo-s")||!(lp>0&&lp<=90)){toast("Isi tanggal dan persen turun (1 sampai 90)");return}
+  priceSave(sb.from("nites_low_season").insert({start_date:g("hg-lo-s"),end_date:g("hg-lo-e"),pct:lp,label:g("hg-lo-l")||null}).select())}
+ else if(add==="ov"){var op=parseInt(g("hg-ov-p"),10);if(!g("hg-ov-d")||!(op>0)){toast("Isi tanggal dan harga");return}
+  priceSave(sb.from("nites_price_overrides").upsert({unit_id:g("hg-ov-u"),day:g("hg-ov-d"),price:op}).select())}
+},true);
 
 /* ---------- actions ---------- */
 function setStatus(uuid,s){
