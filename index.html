@@ -128,6 +128,9 @@ section { padding: 72px 0; }
 .totals .t { display: flex; justify-content: space-between; font-weight: 600; }
 .note { font-size: .85rem; }
 .note.err { color: #a1555a; }
+.bank-box { background: #fff; border: 1px solid rgba(0,0,0,.12); border-radius: 12px; padding: 14px; display: grid; gap: 6px; }
+.bank-no { font-size: 1.35rem; font-weight: 700; letter-spacing: .04em; }
+.bank-copy { font: inherit; font-size: .8rem; padding: 4px 10px; border-radius: 999px; border: 1px solid currentColor; background: transparent; cursor: pointer; margin-left: 8px; }
 .ok-panel { background: var(--teal-soft); border-radius: 14px; padding: 20px; display: grid; gap: 8px; }
 
 /* Perks */
@@ -833,7 +836,7 @@ window.NITES_I18N = {
     "unit.demo": "Demo mode: no real booking or payment was made.",
     "unit.err": "Something went wrong. Please try again.",
     "unit.taken": "Those dates were just taken. Please choose other dates.",
-    "unit.held.d": "Your studio is held for 60 minutes. Tap the button below to get the payment details on WhatsApp, and send your payment before the hold ends.", "unit.held.wa": "Get payment details on WhatsApp", "unit.held.msg": "Hi Nites.at, I just booked {code} ({unit}, {from} to {to}). Total {total}. Please send the payment details.",
+    "unit.held.d": "Your studio is held for 60 minutes. Transfer the total to the account below before the hold ends, then send your proof of payment on WhatsApp.", "unit.held.wa": "Send proof of payment on WhatsApp", "unit.held.msg": "Hi Nites.at, I just booked {code} ({unit}, {from} to {to}). Total {total}. I have transferred, here is my proof of payment.", "unit.bank.t": "Bank transfer", "unit.bank.n": "BCA · Inspira Sinergi Futura PT", "unit.bank.a": "Amount to transfer", "unit.bank.c": "Copy number", "unit.bank.ok": "Copied", "unit.bank.note": "Add the booking ID in the transfer note. Your booking is confirmed once we receive the payment.",
     "transit.wa": "Transit stays are confirmed on WhatsApp. We opened a chat with your details, just send it.",
     "unit.notfound": "We couldn't find that stay.",
     "amen.wifi": "Fast Wi-Fi",
@@ -857,7 +860,7 @@ window.NITES_I18N = {
     "shop.sub": "Pieces from the rooms and from brands we love. Scan the QR in your stay to order.",
     "footer.by": "by Komplex.",
     "footer.rights": "Curated studio stays in Yogyakarta.",
-    "nav.terms": "Terms & Conditions", "nav.privacy": "Privacy Policy", "nav.refund": "Cancellation & Refund", "nav.contact": "Contact", "footer.co": "Nites.at is operated by PT Inspira Sinergi Futura (Komplex), Yogyakarta, Indonesia."
+    "nav.terms": "Terms & Conditions", "nav.privacy": "Privacy Policy", "nav.refund": "Cancellation & Refund", "nav.contact": "Contact", "nav.about": "About us", "nav.how": "How it works", "footer.co": "Nites.at is operated by PT Inspira Sinergi Futura (Komplex), Yogyakarta, Indonesia."
   },
   id: {
     "cat.all": "Semua", "cat.room": "Room", "cat.home": "Home", "cat.glamping": "Glamping", "cat.camping": "Camping", "cat.villa": "Villa", "cat.hotel": "Hotel",
@@ -1044,7 +1047,7 @@ window.NITES_I18N = {
     "unit.demo": "Mode demo: belum ada pemesanan atau pembayaran sungguhan.",
     "unit.err": "Terjadi kesalahan. Silakan coba lagi.",
     "unit.taken": "Tanggal itu baru saja terisi. Pilih tanggal lain ya.",
-    "unit.held.d": "Studiomu kami tahan selama 60 menit. Ketuk tombol di bawah untuk minta detail pembayaran lewat WhatsApp, lalu bayar sebelum waktu tahan habis.", "unit.held.wa": "Minta detail pembayaran di WhatsApp", "unit.held.msg": "Halo Nites.at, aku baru booking {code} ({unit}, {from} sampai {to}). Total {total}. Mohon info pembayarannya ya.",
+    "unit.held.d": "Studiomu kami tahan selama 60 menit. Transfer total pembayaran ke rekening di bawah sebelum waktu tahan habis, lalu kirim bukti transfer lewat WhatsApp.", "unit.held.wa": "Kirim bukti transfer di WhatsApp", "unit.held.msg": "Halo Nites.at, aku baru booking {code} ({unit}, {from} sampai {to}). Total {total}. Aku sudah transfer, ini bukti transfernya.", "unit.bank.t": "Transfer bank", "unit.bank.n": "BCA · Inspira Sinergi Futura PT", "unit.bank.a": "Jumlah yang ditransfer", "unit.bank.c": "Salin nomor", "unit.bank.ok": "Tersalin", "unit.bank.note": "Cantumkan ID booking di berita transfer. Booking dikonfirmasi setelah pembayaran kami terima.",
     "transit.wa": "Menginap transit dikonfirmasi lewat WhatsApp. Chat dengan detailmu sudah kami buka, tinggal kirim.",
     "unit.notfound": "Penginapan tidak ditemukan.",
     "amen.wifi": "Wi-Fi cepat",
@@ -1068,7 +1071,7 @@ window.NITES_I18N = {
     "shop.sub": "Semua yang ada di kamar berasal dari brand yang kami suka. Scan QR di penginapanmu untuk memesan.",
     "footer.by": "by Komplex.",
     "footer.rights": "Studio pilihan untuk menginap di Yogyakarta.",
-    "nav.terms": "Syarat & Ketentuan", "nav.privacy": "Kebijakan Privasi", "nav.refund": "Pembatalan & Refund", "nav.contact": "Kontak", "footer.co": "Nites.at dioperasikan oleh PT Inspira Sinergi Futura (Komplex), Yogyakarta, Indonesia."
+    "nav.terms": "Syarat & Ketentuan", "nav.privacy": "Kebijakan Privasi", "nav.refund": "Pembatalan & Refund", "nav.contact": "Kontak", "nav.about": "Tentang kami", "nav.how": "Cara pesan", "footer.co": "Nites.at dioperasikan oleh PT Inspira Sinergi Futura (Komplex), Yogyakarta, Indonesia."
   }
 };
 </script>
@@ -1537,7 +1540,7 @@ window.NITES_SCENE_PARTNER = function () { return "soon_home"; };
     if (f) {
       f.innerHTML = '<div class="wrap">' + logoHTML() +
         '<div class="flinks"><a href="' + link("journal") + '" data-i18n="nav.journal"></a><a href="' + link("partnership") + '" data-i18n="nav.partnership"></a></div>' +
-        '<div class="flinks legal-links"><a href="' + link("terms") + '">' + t("nav.terms") + '</a><a href="' + link("privacy") + '">' + t("nav.privacy") + '</a><a href="' + link("refund") + '">' + t("nav.refund") + '</a><a href="' + link("contact") + '">' + t("nav.contact") + '</a></div>' +
+        '<div class="flinks legal-links"><a href="' + link("about") + '">' + t("nav.about") + '</a><a href="' + link("how") + '">' + t("nav.how") + '</a><a href="' + link("terms") + '">' + t("nav.terms") + '</a><a href="' + link("privacy") + '">' + t("nav.privacy") + '</a><a href="' + link("refund") + '">' + t("nav.refund") + '</a><a href="' + link("contact") + '">' + t("nav.contact") + '</a></div>' +
         '<div><span data-i18n="footer.rights"></span> <b>' + t("footer.by") + "</b></div><p class=\"muted note\" style=\"margin-top:8px\">" + t("footer.co") + "</p></div>";
     }
   }
@@ -1836,6 +1839,7 @@ window.NITES_SCENE_PARTNER = function () { return "soon_home"; };
         var acts = DATA.activities.filter(function (x) { return !x.units || x.units.indexOf(u.slug) > -1; });
         form = '<div class="ok-panel"><h3>' + (state.demo ? t("unit.demo.t") : t("unit.ok.t")) + '</h3><p>' + (state.demo ? t("unit.demo") : (state.held ? t("unit.held.d") : t("unit.ok.d"))) + '</p>' +
           (state.bookingId ? '<p class="note muted">ID · <b>' + esc(state.bookingId) + "</b></p>" : "") +
+          (state.held && state.bookingId ? '<div class="bank-box"><b>' + t("unit.bank.t") + '</b><div class="bank-n">' + t("unit.bank.n") + '</div><div class="bank-no"><span id="bank-no">0377469333</span> <button type="button" class="bank-copy" id="bank-copy">' + t("unit.bank.c") + '</button></div><div class="bank-a">' + t("unit.bank.a") + ': <b>' + money(state.heldTotal || 0) + '</b></div><p class="note muted">' + t("unit.bank.note") + '</p></div>' : "") +
           (state.held && state.bookingId ? '<a class="btn" target="_blank" rel="noopener" href="https://wa.me/6281211018010?text=' + encodeURIComponent(t("unit.held.msg").replace("{code}", state.bookingId).replace("{unit}", L(u.name)).replace("{from}", state.heldFrom).replace("{to}", state.heldTo).replace("{total}", money(state.heldTotal || 0))) + '">' + t("unit.held.wa") + "</a>" : "") +
           (state.donePre.length ? '<div class="presum"><b>' + t("pre.sub") + "</b>" + state.donePre.map(function (x) { return "<div>" + esc(x.name) + (x.qty > 1 ? " × " + x.qty : "") + " · " + x.date + " " + x.time + ' <span class="pst">' + t("pre.status") + "</span></div>"; }).join("") + '<p class="note muted">' + t("pre.later") + "</p></div>" : "") + "</div>" +
           '<div class="trip"><h3>' + t("book.trip.t") + '</h3><p class="muted note">' + t("book.trip.d") + "</p>" +
@@ -1910,6 +1914,8 @@ window.NITES_SCENE_PARTNER = function () { return "soon_home"; };
       if (n) state.name = n.value; if (e) state.email = e.value; if (p) state.phone = p.value;
     }
     function bind() {
+      var bc = $("#bank-copy");
+      if (bc) bc.addEventListener("click", function () { var n = "0377469333"; try { navigator.clipboard.writeText(n); } catch (e) {} bc.textContent = t("unit.bank.ok"); });
       var trip = $("#f-trip");
       document.querySelectorAll("#unit input[data-trip]").forEach(function (c) { c.addEventListener("change", function () { state.trip[c.getAttribute("data-trip")] = c.checked; c.parentNode.classList.toggle("on", c.checked); }); });
       if (trip) trip.addEventListener("click", function () { state.tripSent = true; render(); });
@@ -2136,7 +2142,7 @@ window.NITES_SCENE_PARTNER = function () { return "soon_home"; };
     terms: {
       en: { t: "Terms & Conditions", p: [
         ["About Nites.at", "Nites.at is a direct-booking website for curated studio apartment stays in Yogyakarta, operated by PT Inspira Sinergi Futura under the Komplex brand. By booking through nites.at you agree to these terms."],
-        ["Bookings and payment", "Prices are shown in Indonesian Rupiah per night and depend on the date: weekday, weekend (Friday and Saturday nights) or high season. The total is shown before you pay. Payment is made online through our payment partner DOKU (cards, virtual account, QRIS and e-wallets). A booking is confirmed only after payment is received. An unpaid booking is held for 60 minutes and then released automatically."],
+        ["Bookings and payment", "Prices are shown in Indonesian Rupiah per night and depend on the date: weekday, weekend (Friday and Saturday nights) or high season. The total is shown before you pay. Payment is made by bank transfer to the account shown after you book (BCA, in the name of Inspira Sinergi Futura PT). A booking is confirmed only after payment is received. An unpaid booking is held for 60 minutes and then released automatically."],
         ["Check-in and check-out", "Check-in is from 14:00 and check-out is by 12:00. Early check-in and late check-out are optional paid extras, subject to availability. Transit stays last 6 hours, are available on weekdays only (not Friday, Saturday or high season dates) and must be booked directly on nites.at."],
         ["Stay packages and preorders", "Motorbike or car rental is sold only as part of a stay, one vehicle per booking. Preorder items (food, drinks, decorations and similar) are prepared and delivered by our partners and are confirmed after vendor acceptance. Rental vehicles are used at the guest's own responsibility, with a valid licence."],
         ["Guest responsibilities", "Guests must give accurate details, stay within the maximum number of guests for the unit, respect the building rules and neighbours, and use the unit lawfully. Smoking, parties and illegal activity are not allowed. Guests are responsible for damage or loss caused during the stay."],
@@ -2147,7 +2153,7 @@ window.NITES_SCENE_PARTNER = function () { return "soon_home"; };
       ] },
       id: { t: "Syarat & Ketentuan", p: [
         ["Tentang Nites.at", "Nites.at adalah situs pemesanan langsung untuk menginap di studio apartemen pilihan di Yogyakarta, dioperasikan oleh PT Inspira Sinergi Futura di bawah merek Komplex. Dengan memesan lewat nites.at, kamu menyetujui syarat ini."],
-        ["Pemesanan dan pembayaran", "Harga ditampilkan dalam Rupiah per malam dan bergantung pada tanggal: weekday, weekend (malam Jumat dan Sabtu) atau high season. Total harga terlihat sebelum kamu membayar. Pembayaran dilakukan online lewat mitra pembayaran kami, DOKU (kartu, virtual account, QRIS dan e-wallet). Pemesanan baru terkonfirmasi setelah pembayaran diterima. Pemesanan yang belum dibayar ditahan selama 60 menit, lalu dilepas otomatis."],
+        ["Pemesanan dan pembayaran", "Harga ditampilkan dalam Rupiah per malam dan bergantung pada tanggal: weekday, weekend (malam Jumat dan Sabtu) atau high season. Total harga terlihat sebelum kamu membayar. Pembayaran dilakukan lewat transfer bank ke rekening yang tampil setelah kamu memesan (BCA, atas nama Inspira Sinergi Futura PT). Pemesanan baru terkonfirmasi setelah pembayaran diterima. Pemesanan yang belum dibayar ditahan selama 60 menit, lalu dilepas otomatis."],
         ["Check-in dan check-out", "Check-in mulai pukul 14.00 dan check-out paling lambat pukul 12.00. Early check-in dan late check-out adalah tambahan berbayar sesuai ketersediaan. Menginap transit berlangsung 6 jam, hanya tersedia di hari weekday (bukan Jumat, Sabtu atau tanggal high season) dan harus dipesan langsung di nites.at."],
         ["Paket menginap dan preorder", "Sewa motor atau mobil hanya dijual sebagai bagian dari paket menginap, satu kendaraan per pemesanan. Item preorder (makanan, minuman, dekorasi dan sejenisnya) disiapkan dan diantar oleh mitra kami dan dikonfirmasi setelah vendor menerima. Kendaraan sewaan digunakan dengan tanggung jawab tamu sendiri, dengan SIM yang berlaku."],
         ["Tanggung jawab tamu", "Tamu wajib memberi data yang benar, tidak melebihi jumlah tamu maksimum unit, menaati aturan gedung dan menghormati tetangga, serta memakai unit secara sah. Merokok, pesta dan kegiatan ilegal tidak diperbolehkan. Tamu bertanggung jawab atas kerusakan atau kehilangan selama menginap."],
@@ -2160,9 +2166,9 @@ window.NITES_SCENE_PARTNER = function () { return "soon_home"; };
     privacy: {
       en: { t: "Privacy Policy", p: [
         ["Who we are", "Nites.at is operated by PT Inspira Sinergi Futura (Komplex), Yogyakarta, Indonesia. This policy explains how we handle your personal data when you use nites.at."],
-        ["What we collect", "Name, phone number, email address, stay dates, number of guests, preorder choices and any notes you send us. Payment status is recorded after you pay. Your card or e-wallet details are entered on the secure DOKU payment page and are never stored by us."],
+        ["What we collect", "Name, phone number, email address, stay dates, number of guests, preorder choices and any notes you send us. Payment status is recorded once your transfer is received. We do not collect or store card or e-wallet details."],
         ["How we use it", "To confirm and manage your booking, take payment, send booking emails and WhatsApp messages, prepare your stay and preorders, provide support, and meet legal and accounting duties."],
-        ["Who we share it with", "Only with providers needed to run the service: our payment partner DOKU, email delivery and hosting providers, and partners who prepare or deliver your preorders (name, unit and delivery time only). We do not sell your data."],
+        ["Who we share it with", "Only with providers needed to run the service: our bank (for receiving payments and refunds), email delivery and hosting providers, and partners who prepare or deliver your preorders (name, unit and delivery time only). We do not sell your data."],
         ["How long we keep it", "Booking records are kept as long as needed for accounting, tax and legal purposes, then deleted or anonymised."],
         ["Your rights", "You may ask to see, correct or delete your personal data, subject to legal record-keeping duties. Send your request through the Contact page or WhatsApp."],
         ["Security", "Data is stored with reputable cloud providers with access limited to authorised people. No system is perfectly secure, but we take reasonable measures to protect your information."],
@@ -2170,9 +2176,9 @@ window.NITES_SCENE_PARTNER = function () { return "soon_home"; };
       ] },
       id: { t: "Kebijakan Privasi", p: [
         ["Siapa kami", "Nites.at dioperasikan oleh PT Inspira Sinergi Futura (Komplex), Yogyakarta, Indonesia. Kebijakan ini menjelaskan cara kami mengelola data pribadimu saat memakai nites.at."],
-        ["Data yang kami kumpulkan", "Nama, nomor telepon, alamat email, tanggal menginap, jumlah tamu, pilihan preorder dan catatan yang kamu kirim. Status pembayaran dicatat setelah kamu membayar. Data kartu atau e-wallet dimasukkan di halaman pembayaran DOKU yang aman dan tidak pernah kami simpan."],
+        ["Data yang kami kumpulkan", "Nama, nomor telepon, alamat email, tanggal menginap, jumlah tamu, pilihan preorder dan catatan yang kamu kirim. Status pembayaran dicatat setelah transfermu kami terima. Kami tidak mengumpulkan atau menyimpan data kartu maupun e-wallet."],
         ["Untuk apa dipakai", "Untuk mengonfirmasi dan mengelola pemesanan, menerima pembayaran, mengirim email dan pesan WhatsApp terkait pemesanan, menyiapkan menginap dan preorder, memberi bantuan, serta memenuhi kewajiban hukum dan pembukuan."],
-        ["Dibagikan ke siapa", "Hanya ke penyedia yang dibutuhkan untuk menjalankan layanan: mitra pembayaran DOKU, penyedia pengiriman email dan hosting, serta mitra yang menyiapkan atau mengantar preorder (hanya nama, unit dan waktu antar). Kami tidak menjual datamu."],
+        ["Dibagikan ke siapa", "Hanya ke penyedia yang dibutuhkan untuk menjalankan layanan: bank kami (untuk menerima pembayaran dan refund), penyedia pengiriman email dan hosting, serta mitra yang menyiapkan atau mengantar preorder (hanya nama, unit dan waktu antar). Kami tidak menjual datamu."],
         ["Berapa lama disimpan", "Catatan pemesanan disimpan selama diperlukan untuk pembukuan, pajak dan hukum, lalu dihapus atau dianonimkan."],
         ["Hakmu", "Kamu bisa meminta melihat, memperbaiki atau menghapus data pribadimu, dengan memperhatikan kewajiban penyimpanan catatan menurut hukum. Kirim permintaan lewat halaman Kontak atau WhatsApp."],
         ["Keamanan", "Data disimpan di penyedia cloud terpercaya dengan akses terbatas untuk orang yang berwenang. Tidak ada sistem yang sepenuhnya aman, tetapi kami menjalankan langkah wajar untuk melindungi informasimu."],
@@ -2185,16 +2191,54 @@ window.NITES_SCENE_PARTNER = function () { return "soon_home"; };
         ["Transit stays", "The same rules apply, counted from the transit start time."],
         ["Preorders and extras", "Preorder items can be cancelled free of charge until our partner starts preparing them. After that they are non-refundable. Early check-in, late check-out and vehicle packages follow the room booking rules."],
         ["If we cancel", "If we have to cancel or cannot provide the unit, you receive a full refund or a free move to other dates or another unit."],
-        ["How to cancel", "Message us on WhatsApp +62 812 1101 8010 with your booking code. Date changes are possible subject to availability."],
-        ["How refunds are paid", "Refunds go back to the original payment method through DOKU and usually take 7 to 14 working days to appear, depending on your bank or e-wallet. Payment gateway fees may be deducted where the provider does not return them."]
+        ["Changing your dates", "You may move your stay once, free of charge, if you ask at least 72 hours before check-in and the new dates are available. Any difference in the nightly rate between the old and new dates is paid or credited. Changes requested later than that follow the cancellation rules above."],
+        ["How to cancel", "Message us on WhatsApp +62 812 1101 8010 with your booking code. We confirm your request in writing."],
+        ["How refunds are paid", "Refunds are paid by bank transfer to the account you give us, usually within a few working days after we confirm your refund."]
       ] },
       id: { t: "Kebijakan Pembatalan & Refund", p: [
         ["Pemesanan kamar", "Batal minimal 72 jam sebelum check-in: refund penuh. Batal 24 sampai 72 jam sebelum check-in: refund 50%. Batal kurang dari 24 jam sebelum check-in atau tidak datang (no-show): tidak ada refund."],
         ["Menginap transit", "Aturan yang sama berlaku, dihitung dari jam mulai transit."],
         ["Preorder dan tambahan", "Item preorder bisa dibatalkan gratis selama mitra kami belum mulai menyiapkan. Setelah itu tidak bisa di-refund. Early check-in, late check-out dan paket kendaraan mengikuti aturan pemesanan kamar."],
         ["Jika kami yang membatalkan", "Jika kami harus membatalkan atau tidak dapat menyediakan unit, kamu mendapat refund penuh atau pindah gratis ke tanggal atau unit lain."],
-        ["Cara membatalkan", "Kirim pesan WhatsApp ke +62 812 1101 8010 beserta kode booking. Perubahan tanggal bisa dilakukan sesuai ketersediaan."],
-        ["Cara refund dibayarkan", "Refund dikembalikan ke metode pembayaran awal lewat DOKU dan biasanya masuk dalam 7 sampai 14 hari kerja, tergantung bank atau e-wallet. Biaya payment gateway dapat dipotong jika penyedia tidak mengembalikannya."]
+        ["Mengubah tanggal", "Kamu bisa memindahkan jadwal menginap satu kali tanpa biaya jika meminta minimal 72 jam sebelum check-in dan tanggal barunya tersedia. Selisih tarif per malam antara tanggal lama dan baru dibayar atau dikreditkan. Perubahan yang diminta lebih lambat mengikuti aturan pembatalan di atas."],
+        ["Cara membatalkan", "Kirim pesan WhatsApp ke +62 812 1101 8010 beserta kode booking. Kami mengonfirmasi permintaanmu secara tertulis."],
+        ["Cara refund dibayarkan", "Refund dibayarkan lewat transfer bank ke rekening yang kamu berikan, biasanya dalam beberapa hari kerja setelah refund kami konfirmasi."]
+      ] }
+    },
+    about: {
+      en: { t: "About Nites.at", p: [
+        ["Who we are", "Nites.at is a stay brand of Komplex, based in Yogyakarta. The legal entity behind Nites.at and Komplex is PT Inspira Sinergi Futura. PT Inspira Sinergi Futura operates this website, receives booking payments by bank transfer, and is responsible for reservations, guest service, changes, cancellations and refunds."],
+        ["Our units", "The studio apartments you see on nites.at are operated by Nites.at through rental and management agreements with the unit owners. We take care of furnishing, cleaning, guest communication and day-to-day operations for every unit we list."],
+        ["Who is responsible", "For every booking made on nites.at, PT Inspira Sinergi Futura is your point of contact: it receives your payment, confirms your reservation, manages your stay and handles any refund. Third-party partners only prepare or deliver optional preorder items such as meals and decorations."],
+        ["Questions", "Reach us any time through the Contact page or WhatsApp +62 812 1101 8010."]
+      ] },
+      id: { t: "Tentang Nites.at", p: [
+        ["Siapa kami", "Nites.at adalah merek menginap dari Komplex, berbasis di Yogyakarta. Badan hukum di balik Nites.at dan Komplex adalah PT Inspira Sinergi Futura. PT Inspira Sinergi Futura mengoperasikan situs ini, menerima pembayaran pemesanan lewat transfer bank, dan bertanggung jawab atas reservasi, layanan tamu, perubahan, pembatalan dan refund."],
+        ["Unit kami", "Studio apartemen yang kamu lihat di nites.at dioperasikan oleh Nites.at melalui perjanjian sewa dan pengelolaan dengan pemilik unit. Kami mengurus perlengkapan, kebersihan, komunikasi dengan tamu dan operasional harian untuk setiap unit yang kami tampilkan."],
+        ["Siapa yang bertanggung jawab", "Untuk setiap pemesanan di nites.at, PT Inspira Sinergi Futura adalah pihak yang kamu hubungi: menerima pembayaranmu, mengonfirmasi reservasi, mengelola masa menginapmu dan menangani refund. Mitra pihak ketiga hanya menyiapkan atau mengantar item preorder opsional seperti makanan dan dekorasi."],
+        ["Pertanyaan", "Hubungi kami kapan saja lewat halaman Kontak atau WhatsApp +62 812 1101 8010."]
+      ] }
+    },
+    how: {
+      en: { t: "How booking works", p: [
+        ["1. Choose your dates", "Pick check-in, check-out and the number of guests on the home page, then open a unit to see the price for your dates. Weekday, weekend and high-season rates are applied automatically."],
+        ["2. Add optional extras", "Early check-in, late check-out, motorbike or car (stay package only) and preorder items such as breakfast or movie night can be added before you pay."],
+        ["3. Enter your details", "Give your name, phone number and email, check the total, and confirm. Your dates are held for 60 minutes while you pay."],
+        ["4. Pay by transfer", "Transfer the total to the BCA account shown after you book, then send your proof of payment on WhatsApp. Your reservation is confirmed once payment is received. If payment is not completed within 60 minutes the hold is released."],
+        ["5. Confirmation", "You receive a confirmation with your booking code. Keep it for any change or question."],
+        ["6. Before arrival", "We send your arrival details through WhatsApp before check-in so you know how to get in."],
+        ["7. Check-in and check-out", "Check-in is from 14:00 and check-out is by 12:00. Early check-in and late check-out are available as paid options. Transit stays last 6 hours on weekdays. During your stay, message us on WhatsApp for anything you need."],
+        ["8. Changes and cancellation", "To change dates or cancel, message us on WhatsApp with your booking code. See the Cancellation & Refund page for the rules."]
+      ] },
+      id: { t: "Cara pesan", p: [
+        ["1. Pilih tanggal", "Pilih check-in, check-out dan jumlah tamu di halaman utama, lalu buka unit untuk melihat harga di tanggalmu. Tarif weekday, weekend dan high season diterapkan otomatis."],
+        ["2. Tambah ekstra (opsional)", "Early check-in, late check-out, motor atau mobil (hanya paket menginap) dan item preorder seperti sarapan atau movie night bisa ditambahkan sebelum membayar."],
+        ["3. Isi data diri", "Isi nama, nomor telepon dan email, cek total, lalu konfirmasi. Tanggalmu ditahan selama 60 menit selagi kamu membayar."],
+        ["4. Bayar lewat transfer", "Transfer total pembayaran ke rekening BCA yang tampil setelah kamu memesan, lalu kirim bukti transfer lewat WhatsApp. Reservasi terkonfirmasi setelah pembayaran diterima. Jika pembayaran tidak selesai dalam 60 menit, penahanan dilepas."],
+        ["5. Konfirmasi", "Kamu menerima konfirmasi beserta kode booking. Simpan kode itu untuk perubahan atau pertanyaan."],
+        ["6. Sebelum tiba", "Kami mengirim detail kedatangan lewat WhatsApp sebelum check-in supaya kamu tahu cara masuk."],
+        ["7. Check-in dan check-out", "Check-in mulai pukul 14.00 dan check-out paling lambat pukul 12.00. Early check-in dan late check-out tersedia sebagai opsi berbayar. Menginap transit berlangsung 6 jam di hari weekday. Selama menginap, kirim pesan WhatsApp untuk kebutuhan apa pun."],
+        ["8. Perubahan dan pembatalan", "Untuk mengubah tanggal atau membatalkan, kirim pesan WhatsApp beserta kode booking. Aturannya ada di halaman Pembatalan & Refund."]
       ] }
     },
     contact: {
@@ -2244,7 +2288,7 @@ window.NITES_SCENE_PARTNER = function () { return "soon_home"; };
     if (!SPA) { start(document.body.getAttribute("data-page")); return; }
     function route() {
       var h = ROUTE.page;
-      var tpl = ["unit", "perks", "journal", "post", "activity", "activities", "shop", "partnership"].indexOf(h) > -1 ? h : (["terms", "privacy", "refund", "contact"].indexOf(h) > -1 ? "legal" : "home");
+      var tpl = ["unit", "perks", "journal", "post", "activity", "activities", "shop", "partnership"].indexOf(h) > -1 ? h : (["terms", "privacy", "refund", "contact", "about", "how"].indexOf(h) > -1 ? "legal" : "home");
       $("#app").innerHTML = $("#tpl-" + tpl).innerHTML;
       start(tpl);
       setTimeout(function () { var st = $("#stays"); if (h === "stays" && st) st.scrollIntoView(); else window.scrollTo(0, 0); }, 60);
