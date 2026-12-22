@@ -1515,8 +1515,41 @@ ov.setAttribute("style","position:fixed;inset:0;z-index:99999;background:#080E1A
 ov.innerHTML='<form id="lvf" style="width:100%;max-width:340px"><div style="font-size:12px;letter-spacing:.14em;color:#8BA4C8">KOMPLEX OS · NITES.AT</div><h1 style="font-size:26px;margin:8px 0 18px;font-weight:600">Sign in</h1><input id="lvem" type="email" autocomplete="username" placeholder="Email" required style="width:100%;box-sizing:border-box;padding:13px 14px;margin-bottom:10px;border-radius:10px;border:1px solid #1A2840;background:#0D1625;color:#F0F6FF;font-size:16px"><input id="lvpw" type="password" autocomplete="current-password" placeholder="Password" required style="width:100%;box-sizing:border-box;padding:13px 14px;margin-bottom:12px;border-radius:10px;border:1px solid #1A2840;background:#0D1625;color:#F0F6FF;font-size:16px"><button id="lvgo" type="submit" style="width:100%;padding:13px;border:0;border-radius:10px;background:#19B8D0;color:#04222a;font-weight:700;font-size:16px;cursor:pointer">Sign in</button><div id="lverr" role="alert" style="color:#EF4444;font-size:14px;margin-top:12px;min-height:18px"></div></form>';
 document.body.appendChild(ov);
 var so=document.createElement("button");so.textContent="Sign out";so.setAttribute("style","position:fixed;right:12px;bottom:12px;z-index:60;background:transparent;border:1px solid #1A2840;color:#8BA4C8;border-radius:8px;padding:5px 10px;font-size:12px;cursor:pointer;display:none");document.body.appendChild(so);
-function showLogin(msg){ov.style.display="flex";so.style.display="none";document.getElementById("lverr").textContent=msg||""}
-function start(){ov.style.display="none";so.style.display="block";load();setInterval(function(){load(true)},60000)}
+/* ---------- booking sound ---------- */
+var SND={ctx:null,on:false},SEEN=null,BASE_TITLE=document.title,TT=null;
+var sbtn=document.createElement("button");sbtn.textContent="Aktifkan suara";sbtn.setAttribute("style","position:fixed;right:92px;bottom:12px;z-index:60;background:transparent;border:1px solid #1A2840;color:#8BA4C8;border-radius:8px;padding:5px 10px;font-size:12px;cursor:pointer;display:none");document.body.appendChild(sbtn);
+var bnr=document.createElement("div");bnr.setAttribute("style","position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:100000;max-width:92vw;background:#0F1A2E;border:1px solid #2B6BFF;color:#F0F6FF;border-radius:12px;padding:10px 16px;font:500 13px/1.4 Inter,system-ui,sans-serif;box-shadow:0 8px 30px rgba(0,0,0,.35);cursor:pointer;display:none");document.body.appendChild(bnr);
+bnr.addEventListener("click",function(){bnr.style.display="none"});
+function chime(kind){
+ if(!SND.on||!SND.ctx)return;var c=SND.ctx,t=c.currentTime;if(c.state==="suspended")c.resume();
+ var seq=kind==="paid"?[[784,0],[988,.16],[1319,.32],[1568,.5]]:[[660,0],[880,.2]];
+ seq.forEach(function(n){var o=c.createOscillator(),g=c.createGain();o.type="sine";o.frequency.value=n[0];
+  g.gain.setValueAtTime(.0001,t+n[1]);g.gain.exponentialRampToValueAtTime(.3,t+n[1]+.02);g.gain.exponentialRampToValueAtTime(.0001,t+n[1]+.34);
+  o.connect(g);g.connect(c.destination);o.start(t+n[1]);o.stop(t+n[1]+.36)})
+}
+function announce(kind,text){
+ chime(kind);bnr.textContent=text;bnr.style.display="block";clearTimeout(bnr.t);bnr.t=setTimeout(function(){bnr.style.display="none"},12000);
+ document.title=(kind==="paid"?"Lunas · ":"Booking baru · ")+BASE_TITLE;clearTimeout(TT);TT=setTimeout(function(){document.title=BASE_TITLE},30000)
+}
+sbtn.addEventListener("click",function(){
+ if(!SND.on){try{SND.ctx=SND.ctx||new (window.AudioContext||window.webkitAudioContext)();SND.on=true;sbtn.textContent="Suara: aktif";sbtn.style.color="#7CE0A3";chime("new")}catch(e){toast("Browser ini tidak mendukung suara")}}
+ else{SND.on=false;sbtn.textContent="Aktifkan suara";sbtn.style.color="#8BA4C8"}
+});
+function watch(){
+ var cur={};RAW.bks.forEach(function(b){cur[b.code]=b;});
+ if(SEEN){
+  var paid=[],fresh=[];
+  Object.keys(cur).forEach(function(k){var b=cur[k],was=SEEN[k];
+   if(b.status==="paid"&&was!=="paid")paid.push(b);
+   else if(b.status==="pending_payment"&&was===undefined)fresh.push(b)});
+  var nm=function(b){return b.code+" · "+(b.nites_units?b.nites_units.name:"")+" · "+(b.guest_name||"")};
+  if(paid.length)announce("paid","Pembayaran masuk (lunas): "+paid.map(nm).join("  |  "));
+  else if(fresh.length)announce("new","Booking baru, menunggu bayar: "+fresh.map(nm).join("  |  "))
+ }
+ SEEN={};Object.keys(cur).forEach(function(k){SEEN[k]=cur[k].status})
+}
+function showLogin(msg){ov.style.display="flex";so.style.display="none";sbtn.style.display="none";document.getElementById("lverr").textContent=msg||""}
+function start(){ov.style.display="none";so.style.display="block";sbtn.style.display="block";load();setInterval(function(){load(true)},20000)}
 document.getElementById("lvf").addEventListener("submit",function(e){e.preventDefault();var b=document.getElementById("lvgo");b.disabled=true;document.getElementById("lverr").textContent="";
  sb.auth.signInWithPassword({email:document.getElementById("lvem").value.trim(),password:document.getElementById("lvpw").value}).then(function(r){b.disabled=false;if(r.error){document.getElementById("lverr").textContent="Wrong email or password.";return}start()})});
 so.addEventListener("click",function(){sb.auth.signOut().then(function(){window.LIVE=false;location.reload()})});
@@ -1535,6 +1568,7 @@ function load(silent){
   var bad=r.slice(0,3).find(function(x){return x.error});
   if(bad){if(/JWT|permission|denied|401|403/i.test(bad.error.message||"")){showLogin("This account has no access.");return}toast("Could not load data");return}
   RAW.bks=r[0].data||[];RAW.items=r[1].data||[];RAW.hk=r[2].data||[];RAW.act=(r[3]&&r[3].data)||[];
+  try{watch()}catch(e){console.error(e)}
   apply(silent)
  }).catch(function(){LOADING=false;toast("Connection problem")})
 }
