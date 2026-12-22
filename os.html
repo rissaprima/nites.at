@@ -1247,7 +1247,7 @@ team(){const M=[["today","Today"],["cal","Calendar"],["book","Bookings"],["tasks
  <div class="card" style="overflow-x:auto"><table class="mx" style="min-width:520px"><tr><th>Area</th>${keys.map(k=>`<th>${ROLES[k].n}</th>`).join("")}</tr>${M.map(m=>`<tr><td>${m[1]}</td>${keys.map(k=>`<td class="${ROLES[k].pages.includes(m[0])?"y":"n"}">${ROLES[k].pages.includes(m[0])?(m[0]==="agents"?"view":"✓"):"–"}</td>`).join("")}</tr>`).join("")}<tr><td>Change agents</td>${keys.map(k=>`<td class="${ROLES[k].agents?"y":"n"}">${ROLES[k].agents?"✓":"–"}</td>`).join("")}</tr><tr><td>Approve price changes</td>${keys.map(k=>`<td class="${ROLES[k].queue.includes("ops")?"y":"n"}">${ROLES[k].queue.includes("ops")?"✓":"–"}</td>`).join("")}</tr><tr><td>Approve payouts and costs</td>${keys.map(k=>`<td class="${ROLES[k].queue.includes("fin")?"y":"n"}">${ROLES[k].queue.includes("fin")?"✓":"–"}</td>`).join("")}</tr></table></div>
  <h2>Members</h2><div class="card">${mem.map(m=>`<div class="row"><div class="av">${m[0][0]}</div><div class="grow"><b>${m[0]}</b><small>${m[2]}</small></div><span class="pill p-t">${ROLES[m[1]].n}</span></div>`).join("")}<div style="margin-top:10px"><button class="btn" data-act="invite">+ Invite member</button></div></div>`}};
 const allowedAct=()=>R().money;
-function feedHTML(){return FEED.map(f=>`<div class="r"><span class="t">${f.t}</span><span class="w">${f.w}</span><span>${f.h?'<span class="gd">◆ </span>':""}${f.m}</span></div>`).join("")}
+function feedHTML(){if(window.LIVE&&!FEED.length)return '<div class="r"><span></span><span></span><span>No activity yet</span></div>';return FEED.map(f=>`<div class="r"><span class="t">${f.t}</span><span class="w">${f.w}</span><span>${f.h?'<span class="gd">◆ </span>':""}${f.m}</span></div>`).join("")}
 function lock(){return `<div class="lockp"><div><div class="ic">🔒</div><b>Not available for your role</b><div style="margin-top:4px">Ask the Owner for access.</div></div></div>`}
 function nitesPage(){return (allowed(S.page)?PG[S.page]():lock())+docModal()}
 function afterSet(pid,path){syncAll();S.sync=hm();const m=path.match(/^units\.(\d+)\.rate$/);if(m){const u=PD[pid].units[+m[1]];pushFeed("Pricing",u.n+" rate set to "+rpf(u.rate),0)}toast("Saved · live on nites.at");render()}
@@ -1259,7 +1259,7 @@ function topbar(){const r=R(),n=qVis().length,pn=r.queue.length>0;const ic=(d)=>
  <button class="ib" data-th="${S.theme==="dark"?"light":"dark"}" aria-label="Switch theme">${ic(S.theme==="dark"?sun:moon)}</button>
  ${pn?`<button class="ib" data-qb aria-label="Needs you">${ic(bell)}${n?`<span class="n">${n}</span>`:""}</button>`:""}<span class="live hm"><i></i>LIVE</span></div>`}
 function rail(){const r=R();return `<aside class="rail ${S.menu?"open":""} ${S.railOff?"off":""}"><div class="brand" data-bst style="cursor:pointer">${LOGO}<small>Ops ▾</small></div>${S.bs?`<div class="bsm"><button class="nav ${S.brand==="nites"?"on":""}" data-bsw="nites">Nites.at</button><button class="nav ${S.brand==="lelana"?"on":""}" data-bsw="lelana">Lelãna</button></div>`:""}${GROUPS.map(g=>{const ps=g[1];return `<div class="grp">${g[0]}</div>`+ps.filter(toolOn).map(p=>{const ok=allowed(p);return ok?`<button class="nav ${S.page===p?"on":""}" data-p="${p}">${svg(p)}${NAMES[p]}</button>`:`<button class="nav dis" disabled>${svg(p)}${NAMES[p]}<span class="lk">🔒</span></button>`}).join("")}).join("")}<div style="flex:1"></div><div class="mono" style="font-size:9.5px;color:var(--mut);letter-spacing:.7px;padding:10px">${BRN().toUpperCase()} · BY KOMPLEX</div></aside>`}
-function qpanel(){const r=R(),items=qVis();return `<aside class="qp ${S.showQ?"show":""}"><h2 style="margin-top:0">Needs you · ${items.length}</h2>${items.length?items.map(q=>`<div class="qi"><div class="h">${q.h?'<span style="color:var(--gold)">◆</span>':""}${BRN()} · ${q.ag}</div><p>${q.t}</p><div class="a"><button class="btn s ${q.h?"au":""}" data-qa="${q.id}">Approve</button><button class="btn g s" data-qd="${q.id}">Decline</button></div></div>`).join(""):'<div class="card" style="color:var(--dim)">Nothing is waiting for you. The agents are working.</div>'}${Q.filter(q=>q.done&&r.queue.includes(q.k)).slice(-2).map(q=>`<div class="qi dn2"><div class="h">${BRN()} · ${q.ag}</div><p style="margin:0">${q.done==="ok"?"Approved":"Declined"}</p></div>`).join("")}<h2>Agent activity</h2><div class="card feed">${feedHTML()}</div></aside>`}
+function qpanel(){const r=R(),items=qVis();return `<aside class="qp ${S.showQ?"show":""}"><h2 style="margin-top:0">Needs you · ${items.length}</h2>${items.length?items.map(q=>`<div class="qi"><div class="h">${q.h?'<span style="color:var(--gold)">◆</span>':""}${BRN()} · ${q.ag}</div><p>${q.t}</p><div class="a"><button class="btn s ${q.h?"au":""}" data-qa="${q.id}">Approve</button><button class="btn g s" data-qd="${q.id}">Decline</button></div></div>`).join(""):'<div class="card" style="color:var(--dim)">Nothing is waiting for you.'+(window.LIVE?"":" The agents are working.")+'</div>'}${Q.filter(q=>q.done&&r.queue.includes(q.k)).slice(-2).map(q=>`<div class="qi dn2"><div class="h">${BRN()} · ${q.ag}</div><p style="margin:0">${q.done==="ok"?"Approved":"Declined"}</p></div>`).join("")}<h2>${window.LIVE?"Activity":"Agent activity"}</h2><div class="card feed">${feedHTML()}</div></aside>`}
 function render(){const r=R();document.documentElement.dataset.t=S.theme;
  if(!allowed(S.page)||!toolOn(S.page))S.page=r.pages[0];
  const main=rail()+`<div class="work">${nitesPage()}</div>`;
@@ -1289,7 +1289,7 @@ function netInit(){const c=$("#net");if(!c)return;const dpr=Math.min(2,devicePix
   hum.forEach(h=>{x.save();x.translate(h.x,h.y);x.rotate(Math.PI/4);x.fillStyle=card;x.strokeStyle=gold;x.lineWidth=1.3;x.beginPath();x.rect(-4.5,-4.5,9,9);x.fill();x.stroke();x.restore();x.fillStyle=gold;x.fillText("HUMAN",h.x,h.y+(h.y>cy?17:-10))});
   x.fillStyle=teal;x.font='9px "DM Mono",monospace';x.fillText("CORE OS",cx,cy+3);NET.raf=requestAnimationFrame(frame)}
  NET.raf=requestAnimationFrame(frame)}
-setInterval(()=>{const p=POOL[Math.floor(Math.random()*POOL.length)];pushFeed(p[1],p[2],p[3]);document.querySelectorAll(".feed").forEach(e=>e.innerHTML=feedHTML());if(NET&&NET.pulse){const di=AGD.findIndex(d=>d.n===p[0]);if(di>=0)NET.pulse[di]=1}},3400);
+setInterval(()=>{if(window.LIVE)return;const p=POOL[Math.floor(Math.random()*POOL.length)];pushFeed(p[1],p[2],p[3]);document.querySelectorAll(".feed").forEach(e=>e.innerHTML=feedHTML());if(NET&&NET.pulse){const di=AGD.findIndex(d=>d.n===p[0]);if(di>=0)NET.pulse[di]=1}},3400);
 const SH=$("#sh");
 SH.addEventListener("click",e=>{const t=e.target.closest("[data-p],[data-menu],[data-f],[data-open],[data-prop],[data-rev],[data-ap],[data-no],[data-qa],[data-qd],[data-tk],[data-ag],[data-act],[data-th],[data-tl],[data-qb],[data-cb],[data-cu],[data-rc],[data-mb],[data-mbx],[data-mbr],[data-mbc],[data-cn],[data-cv],[data-pub],[data-gen],[data-chn],[data-mbl],[data-kg],[data-kv],[data-dc],[data-dcp],[data-dpr],[data-st],[data-hk],[data-go],[data-fb],[data-ua],[data-ed],[data-ea],[data-ro],[data-dsend],[data-mbd],[data-uca],[data-ucd],[data-ux]");if(!t||t.disabled)return;const d=t.dataset;if(d.hk!==undefined){hkAct(d);return}if(d.go!==undefined){const g=d.go.split(":");S.page=g[0];if(g[1])S.st=g[1];if(d.gp&&d.gp!=="all")S.sp=d.gp;S.menu=false;scrollTo(0,0);return render()}if(d.mbd!==undefined){S.mbd=!S.mbd;return render()}
  if(d.fb!==undefined){const[pid,path]=d.fb.split("|"),ks=path.split(".");let o=PD[pid];for(let i=0;i<ks.length-1;i++)o=o[ks[i]];const k=ks[ks.length-1],df=/(^|\.)pub$|fin\.incl$/.test(path),cur=o[k]===undefined?df:o[k];o[k]=!cur;afterSet(pid,path);return}
@@ -1502,7 +1502,7 @@ var SB_URL="https://txdjnvipuhhkbuofbntl.supabase.co",SB_KEY="sb_publishable_CIv
 var sb=window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true}});
 window.LIVE=false;
 var esc=function(v){return String(v==null?"":v).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})};
-var RAW={bks:[],items:[],hk:[]},LOADING=false;
+var RAW={bks:[],items:[],hk:[],act:[]},LOADING=false;
 var ACTIVE=["pending_payment","paid","checked_in","completed"];
 function ymd(n){var d=new Date(Date.now()+7*3600*1000+n*86400000);return d.toISOString().slice(0,10)}
 function dd(s){return Math.round((new Date(s+"T00:00:00")-D0)/864e5)}
@@ -1528,12 +1528,13 @@ function load(silent){
  Promise.all([
   sb.from("nites_bookings").select("*, nites_units(name,building,slug)").gte("check_out",ymd(-45)).order("check_in",{ascending:false}).limit(400),
   sb.from("nites_booking_items").select("*, nites_bookings(code,status,check_in,check_out,guest_name,guest_phone,expires_at,nites_units(name,building))").order("delivery_date",{ascending:true}).limit(800),
-  sb.from("nites_hk_tasks").select("*, nites_units(name,building), nites_bookings(code,guest_name)").order("scheduled_date",{ascending:true}).limit(400)
+  sb.from("nites_hk_tasks").select("*, nites_units(name,building), nites_bookings(code,guest_name)").order("scheduled_date",{ascending:true}).limit(400),
+  sb.from("nites_activity").select("*").order("created_at",{ascending:false}).limit(25)
  ]).then(function(r){
   LOADING=false;
-  var bad=r.find(function(x){return x.error});
+  var bad=r.slice(0,3).find(function(x){return x.error});
   if(bad){if(/JWT|permission|denied|401|403/i.test(bad.error.message||"")){showLogin("This account has no access.");return}toast("Could not load data");return}
-  RAW.bks=r[0].data||[];RAW.items=r[1].data||[];RAW.hk=r[2].data||[];
+  RAW.bks=r[0].data||[];RAW.items=r[1].data||[];RAW.hk=r[2].data||[];RAW.act=(r[3]&&r[3].data)||[];
   apply(silent)
  }).catch(function(){LOADING=false;toast("Connection problem")})
 }
@@ -1547,6 +1548,8 @@ function apply(silent){
   BK.push({id:b.code,u:ui,s:dd(b.check_in),n:n,g:b.guest_name,wa:b.guest_phone,pax:b.guests,st:b.status==="pending_payment"?"pending":"paid",x:(byB[b.id]||[]).filter(function(i){return i.vendor_status!=="cancelled"}).map(function(i){return i.name+(i.qty>1?" ×"+i.qty:"")}),tot:b.total,_uuid:b.id,_st:b.status,_exp:b.expires_at,_unit:b.nites_units&&b.nites_units.slug,_ci:b.check_in,_co:b.check_out,_uid:b.unit_id});
  });
  BLOCK.length=0;Q.length=0;FEED.length=0;
+ var jk=function(d){return new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Jakarta",day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit",hour12:false}).formatToParts(d).reduce(function(o,x){o[x.type]=x.value;return o},{})},tn=jk(new Date());
+ RAW.act.forEach(function(a){var q=jk(new Date(a.created_at));FEED.push({t:(q.day===tn.day&&q.month===tn.month)?q.hour+":"+q.minute:q.day+"/"+q.month,w:a.source,m:esc(a.message),h:a.highlight?1:0})});
  /* extras */
  window.LIVE_X=RAW.items.filter(function(i){var b=i.nites_bookings;return b&&["paid","checked_in","completed","pending_payment"].indexOf(b.status)>-1&&i.vendor_status!=="cancelled"}).map(function(i){var b=i.nites_bookings,vs=VSL[i.vendor_status]||VSL["new"];
   return {t:i.name+(i.option_label?" · "+i.option_label:"")+(i.qty>1?" ×"+i.qty:""),who:b.guest_name+" · "+(b.nites_units?b.nites_units.name:""),when:(i.delivery_date?fmt(new Date(i.delivery_date+"T00:00:00")):"")+(i.delivery_slot?" "+i.delivery_slot:""),amt:i.line_total,lbl:vs[0],cls:vs[1],id:i.id,vs:i.vendor_status,unpaid:b.status==="pending_payment"}});
