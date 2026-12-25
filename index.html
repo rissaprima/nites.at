@@ -745,7 +745,7 @@ window.NITES_I18N = {
     "cat.silver": "Silver",
     "perks.g.time": "Check-in & out",
     "per.pax": "per person", "per.set": "per set", "per.day": "per day",
-"xg.t": "Extra guest", "xg.need": "Choose Extra pax or Extra bed for your third guest.",
+"xg.t": "Extra guest", "xg.need": "Choose Extra pax or Extra bed for your third guest.", "xg.paxOnly": "Choose Extra pax for your third guest.", "xg.manual4": "For 4 guests, contact management via WhatsApp to confirm the special arrangement.",
 "per.night": "per night", "per.stay": "per stay", "per.pack": "per 3 kg", "per.trip": "per trip", "per.portion": "per portion",
     "book.qty": "Qty",
     "perks.g.room": "In-room",
@@ -960,7 +960,7 @@ window.NITES_I18N = {
     "cat.craft": "Workshop kerajinan",
     "perks.g.time": "Waktu menginap",
     "per.pax": "per orang", "per.set": "per set", "per.day": "per hari",
-"xg.t": "Tamu tambahan", "xg.need": "Pilih Extra pax atau Extra bed untuk tamu ketiga.",
+"xg.t": "Tamu tambahan", "xg.need": "Pilih Extra pax atau Extra bed untuk tamu ketiga.", "xg.paxOnly": "Pilih Extra pax untuk tamu ketiga.", "xg.manual4": "Untuk 4 tamu, hubungi management melalui WhatsApp untuk konfirmasi pengaturan khusus.",
 "per.night": "per malam", "per.stay": "per menginap", "per.pack": "per 3 kg", "per.trip": "per perjalanan", "per.portion": "per porsi",
     "book.qty": "Jumlah",
     "perks.g.room": "Di kamar",
@@ -1684,7 +1684,7 @@ window.NITES_SCENE_PARTNER = function () { return "soon_home"; };
     function gmax() { return u.maxGuests + gcap(u.slug); }
     function xcap() { return gcap(u.slug); }
     function xpaxP() { return XCFG && XCFG.extra_pax_price > 0 ? XCFG.extra_pax_price : null; }
-    function xbedP() { return XCFG && XCFG.extra_bed_price > 0 ? XCFG.extra_bed_price : null; }
+    function xbedP() { return XCFG && XCFG.extra_bed_units && XCFG.extra_bed_units[u.slug] === true && XCFG.extra_bed_price > 0 ? XCFG.extra_bed_price : null; }
     function xneed() { return state.mode === "night" && xcap() > 0 && (+state.guests || 1) > 2; }
     function xchosen() { return !!(state.extras["extra-bed"] || state.extras["extra-pax"]); }
     function xfix() {
@@ -1703,7 +1703,7 @@ window.NITES_SCENE_PARTNER = function () { return "soon_home"; };
       if (g > 2 && xpaxP() != null) rows += xrow(pax, "x", !!state.extras["extra-pax"]);
       if (xbedP() != null) rows += xrow(bed, "x", !!state.extras["extra-bed"]);
       if (!rows) return "";
-      return '<div class="roomtime"><h4>' + t("xg.t") + "</h4>" + (xneed() && !xchosen() ? '<p class="note err">' + t("xg.need") + "</p>" : "") + rows + "</div>";
+      return '<div class="roomtime"><h4>' + t("xg.t") + "</h4>" + (xneed() && !xchosen() ? '<p class="note err">' + t(xbedP() != null ? "xg.need" : "xg.paxOnly") + "</p>" : "") + rows + "</div>";
     }
     function transitTotal(d) { if (u.transitIDR) return u.transitIDR; var r = ST.transitRoundIDR || 5000; return Math.round(dayRate(d) * (ST.transitPct || 50) / 100 / r) * r; }
     function pad2(n) { return (n < 10 ? "0" : "") + n; }
@@ -1963,7 +1963,7 @@ window.NITES_SCENE_PARTNER = function () { return "soon_home"; };
         '<div class="unit-grid"><div class="unit-info">' +
         '<div class="gallery">' + (function () { var ph = u.photos || []; window.__phAll = ph; var g = phHTML("soon_home", "main", lineChip(u), ph[0] || u.photo); ph.slice(1, 3).forEach(function (p) { g += phHTML("soon_home", "", "", p); }); return g; })() + "</div>" +
         "<h1>" + esc(L(u.name)) + '</h1><div class="meta muted">' + bedLabel(u) + " · " + u.maxGuests + " " + t("card.guests") + "</div>" +
-        "<h3>" + t("unit.story") + '</h3><p class="muted">' + esc(L(u.story)) + "</p>" +
+        (xbedP() != null ? '<p class="note muted"><a href="https://wa.me/6281211018010" target="_blank" rel="noopener">' + t("xg.manual4") + "</a></p>" : "") + "<h3>" + t("unit.story") + '</h3><p class="muted">' + esc(L(u.story)) + "</p>" +
         "<h3>" + t("unit.amenities") + '</h3><ul class="amen">' + amen + "</ul>" +
         "<h3>" + t("unit.where") + "</h3>" + mapBlock() + "</div>" +
         '<aside class="book"><div class="price-line">' + '<span class="fr">' + t("card.from") + "</span> <b>" + money(u.priceIDR) + "</b> " + t("card.night") + (canTransit ? ' <span class="tp">· ' + t("mode.transit.s") + " " + money(transitTotal("2026-01-05")) + "</span>" : "") + "</div>" + form + "</aside></div>";
@@ -2057,7 +2057,7 @@ window.NITES_SCENE_PARTNER = function () { return "soon_home"; };
         var n = tr ? 1 : nightsBetween(state.from, state.to);
         if (n < 1 || (tr && (!state.tdate || tierOf(state.tdate) !== "wd")) || !name || !/^\S+@\S+\.\S+$/.test(email) || !phone) { state.err = t("unit.invalid"); render(); return; }
         xfix();
-        if (xneed() && !xchosen()) { state.step = 2; state.err = t("xg.need"); render(); return; }
+        if (xneed() && !xchosen()) { state.step = 2; state.err = t(xbedP() != null ? "xg.need" : "xg.paxOnly"); render(); return; }
         if (revalidate()) { state.err = t("pre.adjusted"); render(); return; }
         if (tr) { var wt = "Hi Nites.at, I would like a transit stay at " + L(u.name) + " on " + state.tdate + ", " + state.tstart + "-" + endTime(state.tstart) + ", " + state.guests + " guest(s). Name: " + name + "."; window.open("https://wa.me/6281211018010?text=" + encodeURIComponent(wt), "_blank"); state.err = t("transit.wa"); render(); return; }
         var btn = $("#f-go"); btn.disabled = true; btn.textContent = t("unit.sending");
