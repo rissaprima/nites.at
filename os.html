@@ -1542,12 +1542,27 @@ function chime(kind){
 }
 function announce(kind,text){
  chime(kind);bnr.textContent=text;bnr.style.display="block";clearTimeout(bnr.t);bnr.t=setTimeout(function(){bnr.style.display="none"},12000);
- document.title=(kind==="paid"?"Lunas · ":"Booking baru · ")+BASE_TITLE;clearTimeout(TT);TT=setTimeout(function(){document.title=BASE_TITLE},30000)
+ document.title=(kind==="paid"?"Lunas · ":kind==="checkout"?"Checkout · ":"Booking baru · ")+BASE_TITLE;clearTimeout(TT);TT=setTimeout(function(){document.title=BASE_TITLE},30000)
 }
 sbtn.addEventListener("click",function(){
  if(!SND.on){try{SND.ctx=SND.ctx||new (window.AudioContext||window.webkitAudioContext)();SND.on=true;sbtn.textContent="Suara: aktif";sbtn.style.color="#7CE0A3";chime("new")}catch(e){toast("Browser ini tidak mendukung suara")}}
  else{SND.on=false;sbtn.textContent="Aktifkan suara";sbtn.style.color="#8BA4C8"}
 });
+var CO_SEEN=new Set();
+function checkoutDue(){
+ var nowWIB=new Date(Date.now()+7*3600000), hr=nowWIB.getUTCHours(), day=ymd(0);
+ if(hr<11)return [];
+ return RAW.bks.filter(function(b){return b.check_out===day&&["paid","checked_in"].indexOf(b.status)>-1&&!b.checked_out_at;}).map(function(b){
+  var late=RAW.items.some(function(i){return i.booking_id===b.id&&i.item_id==="late-checkout"&&i.vendor_status!=="cancelled"});
+  return {id:b.id,code:b.code,unit:(b.nites_units&&b.nites_units.name)||"Unit",guest:b.guest_name||"",phone:b.guest_phone||"",lang:b.lang,late:late};
+ });
+}
+function checkoutAlert(){
+ var due=checkoutDue().filter(function(b){return !CO_SEEN.has(ymd(0)+":"+b.id)});
+ if(!due.length)return;
+ due.forEach(function(b){CO_SEEN.add(ymd(0)+":"+b.id)});
+ announce("checkout","Checkout hari ini: "+due.map(function(b){return b.unit+" · "+b.code+(b.late?" · cek waktu late checkout":" · 12:00 WIB")}).join(" | "));
+}
 function watch(){
  var cur={};RAW.bks.forEach(function(b){cur[b.code]=b;});
  if(SEEN){
@@ -1557,8 +1572,9 @@ function watch(){
    else if(b.status==="pending_payment"&&was===undefined)fresh.push(b)});
   var nm=function(b){return b.code+" · "+(b.nites_units?b.nites_units.name:"")+" · "+(b.guest_name||"")};
   if(paid.length)announce("paid","Pembayaran masuk (lunas): "+paid.map(nm).join("  |  "));
-  else if(fresh.length)announce("new","Booking baru, menunggu bayar: "+fresh.map(nm).join("  |  "))
- }
+  else if(fresh.length)announce("new","Booking baru, menunggu bayar: "+fresh.map(nm).join("  |  "));
+  else checkoutAlert();
+ }else checkoutAlert();
  SEEN={};Object.keys(cur).forEach(function(k){SEEN[k]=cur[k].status})
 }
 document.addEventListener("click",function(e){if(e.target.closest("[data-so]"))so.click();if(e.target.closest("[data-snd]")){sbtn.click();render()}});
@@ -1642,6 +1658,10 @@ PG.today=function(){
  var arr=BK.filter(function(b){return b.s===0}),dep=BK.filter(function(b){return b.s<0&&b.s+b.n===0}),m=R().money,att="";
  if(m)BK.filter(function(b){return b.st==="pending"}).forEach(function(b){var min=b._exp?Math.max(0,Math.round((new Date(b._exp)-Date.now())/60000)):null;
   att+='<div class="row"><div class="rc">!</div><div class="grow"><b>'+esc(b.g)+' unpaid</b><small>'+(min!=null?"Hold expires in "+min+" min · ":"")+esc(UNITS[b.u][0])+' · '+rp(b.tot)+'</small></div><a class="btn g s act" target="_blank" rel="noopener" href="'+waLink(b.wa,"Hi "+b.g+", your Nites.at booking "+b.id+" is held. Total "+rp(b.tot)+". Please complete the payment to confirm.")+'">Remind</a></div>'});
+ checkoutDue().forEach(function(b){var msg=b.lang==="en"?"Hi "+b.guest+", a friendly reminder that checkout at Nites.at is today at 12:00 WIB. Thank you for staying with us!":"Halo Kak "+b.guest+", sekadar mengingatkan bahwa waktu checkout Nites.at hari ini pukul 12.00 WIB. Terima kasih sudah menginap bersama kami!";
+  var validPhone=String(b.phone).replace(/\D/g,"").length>=10;
+  att+='<div class="row"><div class="rc">⌛</div><div class="grow"><b>Checkout reminder · '+esc(b.unit)+'</b><small>'+esc(b.code)+' · '+esc(b.guest)+' · '+(b.late?'Late checkout · verify time':'12:00 WIB')+'</small></div>'+(!b.late&&validPhone?'<a class="btn g s act" target="_blank" rel="noopener" href="'+waLink(b.phone,msg)+'">WhatsApp</a>':'<small>'+(b.late?'Check time':'No WA number')+'</small>')+'</div>';
+ });
  if(dep.length)att+='<div class="row"><div class="rc">⌛</div><div class="grow"><b>'+dep.length+' room'+(dep.length>1?"s":"")+' to clean</b><small>'+dep.map(function(b){return esc(UNITS[b.u][0])}).join(" · ")+'</small></div><button class="btn g s act" data-p="hk">View</button></div>';
  RAW.cmp.filter(function(c){return c.status!=="resolved"}).forEach(function(c){att+='<div class="row"><div class="rc">!</div><div class="grow"><b>Complaint · '+esc(CMPC[c.category]||c.category)+'</b><small>'+esc((c.nites_units&&c.nites_units.name)||"")+' · '+esc(c.detail)+'</small></div><button class="btn g s act" data-xa="cmpres" data-xid="'+esc(c.id)+'">Resolved</button></div>'});
  if(!att)att=emptyRow("Nothing needs attention right now.");
