@@ -234,6 +234,7 @@ canvas{display:block;width:100%}
 .hkg{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin-top:10px}.hkp{position:relative;border-radius:12px;overflow:hidden;background:var(--card2,#222);aspect-ratio:4/3}.hkp img{width:100%;height:100%;object-fit:cover;display:block}.hkp .ts{position:absolute;left:0;right:0;bottom:0;padding:4px 7px;font:600 10px/1.2 ui-monospace,monospace;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.75))}.hkp.empty{display:flex;align-items:center;justify-content:center;border:1.5px dashed var(--mut);color:var(--dim);font-size:12px;text-align:center;padding:8px}.hkc{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--line,rgba(255,255,255,.08))}.hkc:first-child{border-top:0}.hkc .tg2{flex:none}.hksteps{display:flex;gap:6px;margin:10px 0}.hksteps span{flex:1;height:5px;border-radius:3px;background:var(--line,rgba(255,255,255,.12))}.hksteps span.on{background:#10B981}label.hkb{cursor:pointer}</style>
 <div class="sh" id="sh"></div>
 <div class="toast" id="toast" style="display:none"></div>
+<script>window.OSLANG=(function(){try{return localStorage.getItem("os_lang")==="en"?"en":"id"}catch(e){return"id"}})();</script>
 <script>
 const $=s=>document.querySelector(s);
 const rp=n=>"Rp "+Math.round(n).toLocaleString("id-ID");
@@ -271,7 +272,7 @@ function pushFeed(w,t,h){FEED.unshift({t:hm(),w,m:t,h});FEED=FEED.slice(0,7)}
 POOL.slice(0,5).forEach(p=>pushFeed(p[1],p[2],p[3]));
 function toast(m){const e=$("#toast");e.textContent=m;e.style.display="block";clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display="none",2200)}
 const D0=new Date();D0.setHours(0,0,0,0);const addD=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
-const fmt=(d,o)=>d.toLocaleDateString("en-GB",o||{day:"numeric",month:"short"});
+const fmt=(d,o)=>d.toLocaleDateString(window.OSLANG==="en"?"en-GB":"id-ID",o||{day:"numeric",month:"short"});
 const UNITS=[];
 const BK=[
  {id:"NA-2611-014",u:0,s:0,n:2,g:"Dewi Anggraini",wa:"+62 812 7788 4410",pax:2,st:"paid",x:["Breakfast in bed ×2","Early check-in · 12:00"],tot:780000},
@@ -1115,7 +1116,7 @@ function finBar(pid,mi){const ids=pidList();return `<div class="strip">${ids.len
 function docModal(){const d=S.doc?KXM.DOCS[S.doc]:null;if(!d)return "";const rep=S.doc.startsWith("rep_"),can=R().queue.includes("fin");
  return `<div class="docmodal on"><div class="dm-box"><div class="dm-head"><div><div class="dm-title">${d.title}</div><div class="dm-meta">${d.prop} · ${d.city} · ${d.stamp} · Ref ${d.ref}</div></div><div class="dm-act"><button data-dcp>Copy text</button><button data-dpr>Print / Save PDF</button>${rep&&can?`<button data-dsend>Send to owner</button>`:""}<button class="pri" data-dc>Close</button></div></div><div class="dm-body"><div class="dm-paper"><div class="pr-head"><div class="pr-brand">nites.at</div><div class="pr-ref">${d.ref}</div></div><h2>${d.title}</h2><div class="pr-meta">${d.prop} · ${d.city} · generated ${d.stamp}</div><div class="doc">${d.sections.join("")}</div><div class="pr-foot">Prepared with Komplex for nites.at</div></div></div></div></div>`}
 const PG={
-settings(){const on=typeof SND!=="undefined"&&SND&&SND.on;return `<h1>Settings</h1><div class="card"><div class="row"><div class="grow"><b>Theme</b><small>${S.theme==="dark"?"Dark":"Light"}</small></div><button class="btn g s" data-th="${S.theme==="dark"?"light":"dark"}">${S.theme==="dark"?"Switch to light":"Switch to dark"}</button></div><div class="row"><div class="grow"><b>Booking sound</b><small>${on?"On: plays a chime for new bookings and payments":"Off"}</small></div><button class="btn g s" data-snd>${on?"Turn off":"Turn on"}</button></div><div class="row"><div class="grow"><b>Account</b><small>Sign out of Komplex OS on this device</small></div><button class="btn g s" data-so>Sign out</button></div></div>`},
+settings(){const on=typeof SND!=="undefined"&&SND&&SND.on;return `<h1>Settings</h1><div class="card"><div class="row"><div class="grow"><b>Theme</b><small>${S.theme==="dark"?"Dark":"Light"}</small></div><button class="btn g s" data-th="${S.theme==="dark"?"light":"dark"}">${S.theme==="dark"?"Switch to light":"Switch to dark"}</button></div><div class="row"><div class="grow"><b>Language</b><small>${window.OSLANG==="en"?"English":"Bahasa Indonesia"}</small></div><button class="btn g s" data-lang>${window.OSLANG==="en"?"Bahasa Indonesia":"English"}</button></div><div class="row"><div class="grow"><b>Booking sound</b><small>${on?"On: plays a chime for new bookings and payments":"Off"}</small></div><button class="btn g s" data-snd>${on?"Turn off":"Turn on"}</button></div><div class="row"><div class="grow"><b>Account</b><small>Sign out of Komplex OS on this device</small></div><button class="btn g s" data-so>Sign out</button></div></div>`},
 today(){const arr=BK.filter(b=>b.s===0),dep=BK.filter(b=>b.s<0&&b.s+b.n===1);
  return `<h1>Today</h1>${tilesToday()}
  <div class="two"><div><h2>Arrivals</h2><div class="card">${arr.map(b=>guestRow(b,b.x.some(x=>x.startsWith("Early"))?"12:00 (early)":"14:00")).join("")}</div></div><div><h2>Departures</h2><div class="card">${dep.map(b=>guestRow(b,b.x.some(x=>x.startsWith("Late"))?"14:00 (late)":"12:00")).join("")}</div></div></div>
@@ -1266,6 +1267,7 @@ function topbar(){const r=R(),n=qVis().length,pn=r.queue.length>0;const ic=(d)=>
  const moon='<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>',sun='<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',bell='<path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10 20a2 2 0 0 0 4 0"/>',menu='<path d="M4 7h16M4 12h16M4 17h16"/>';
  return `<div class="tb"><button class="ib" data-menu aria-label="Menu">${ic(menu)}</button><span class="kx hm"><b>Komplex</b> OS</span><span class="kx hm" style="margin:0">/</span><span class="pill p-t hm">${BRN()}</span><span class="sp"></span>
  <select class="sel" id="role" aria-label="View as" style="width:auto">${Object.keys(ROLES).map(k=>`<option value="${k}" ${S.role===k?"selected":""}>${ROLES[k].n}</option>`).join("")}</select>
+ <button class="ib" data-lang aria-label="Language" style="width:auto;padding:0 9px;font:600 11px 'DM Mono',monospace">${(window.OSLANG||"id").toUpperCase()}</button>
  <button class="ib ${typeof SND!=="undefined"&&SND&&SND.on?"on":""}" data-snd aria-label="Booking sound">${ic(typeof SND!=="undefined"&&SND&&SND.on?'<path d="M11 5 6 9H3v6h3l5 4zM15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/>':'<path d="M11 5 6 9H3v6h3l5 4zM22 9l-6 6M16 9l6 6"/>')}</button>
  <button class="ib" data-th="${S.theme==="dark"?"light":"dark"}" aria-label="Switch theme">${ic(S.theme==="dark"?sun:moon)}</button>
  ${pn?`<button class="ib" data-qb aria-label="Needs you">${ic(bell)}${n?`<span class="n">${n}</span>`:""}</button>`:""}<span class="live hm"><i></i>LIVE</span></div>`}
@@ -1501,7 +1503,7 @@ function hkAct(d){const T=hkData(),t=T.find(x=>x.id===d.id);
 SH.addEventListener("change",e=>{const f=e.target.closest("[data-hkf]");if(!f||!f.files[0])return;const t=hkData().find(x=>x.id===f.dataset.id);if(!t)return;const rd=new FileReader();rd.onload=()=>{const ph={src:rd.result,ts:new Date()};if(f.dataset.hkf==="arr")t.arr=ph;else t.after[f.dataset.c]=ph;toast("Photo saved · "+hkT2(ph.ts));render()};rd.readAsDataURL(f.files[0])});
 setInterval(()=>{if(S.page==='rev'||S.page==='exp'){S.rc=((S.rc||0)+1)%3;render()}},7000);
 
-function tickClk(){const e=document.getElementById('clk');if(e){const d=new Date();e.textContent=d.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',year:'numeric'})+' · '+d.toLocaleTimeString('en-GB')}}
+function tickClk(){const e=document.getElementById('clk');if(e){const d=new Date();e.textContent=d.toLocaleDateString(window.OSLANG==='en'?'en-GB':'id-ID',{weekday:'short',day:'numeric',month:'short',year:'numeric'})+' · '+d.toLocaleTimeString('en-GB')}}
 setInterval(tickClk,1000);
 SH.addEventListener('input',e=>{const t=e.target;if(t.dataset.kx!==undefined){const m=t.id.match(/^m_(\w+?)_/);if(m){KXM.setActive(S.mbp);try{KXM.API[m[1]]('m_'+m[1])}catch(er){}}}});
 </script>
@@ -1860,4 +1862,135 @@ SH.addEventListener("change",function(e){
 });
 })();
 
+</script>
+<script>
+/* ---------- bahasa / language (ID default, EN toggle) ---------- */
+(function(){
+"use strict";
+var P=[
+/* chrome */
+["Today","Hari ini"],["Calendar","Kalender"],["Bookings","Booking"],["Housekeeping","Kebersihan"],["Extras","Layanan tambahan"],["Pricing","Harga"],["Settings","Pengaturan"],["Operations","Operasional"],
+["Sign out","Keluar"],["Sign in","Masuk"],["Menu","Menu"],["View as","Lihat sebagai"],["Owner","Pemilik"],["Manager","Manajer"],["Finance","Keuangan"],["Staff","Staf"],["Property owner","Pemilik properti"],
+["Language","Bahasa"],["Theme","Tema"],["Dark","Gelap"],["Light","Terang"],["Switch to light","Ganti ke terang"],["Switch to dark","Ganti ke gelap"],["Switch theme","Ganti tema"],
+["Booking sound","Suara booking"],["On: plays a chime for new bookings and payments","Aktif: berbunyi untuk booking baru dan pembayaran"],["Off","Mati"],["Turn off","Matikan"],["Turn on","Nyalakan"],
+["Account","Akun"],["Sign out of Komplex OS on this device","Keluar dari Komplex OS di perangkat ini"],["Previous","Sebelumnya"],["Next","Berikutnya"],
+["Enable sound","Aktifkan suara"],["Sound: on","Suara: aktif"],["This browser does not support sound","Browser ini tidak mendukung suara"],
+["Could not load data","Gagal memuat data"],["Connection problem","Masalah koneksi"],["This account has no access.","Akun ini tidak punya akses."],
+/* login */
+["Reset password","Atur ulang kata sandi"],["Enter your email and we will send a reset link.","Masukkan email, nanti kami kirim tautan untuk atur ulang."],["Send reset link","Kirim tautan"],["Back to sign in","Kembali ke halaman masuk"],
+["New password","Kata sandi baru"],["Choose a password with at least 10 characters.","Pilih kata sandi minimal 10 karakter."],["Save password","Simpan kata sandi"],["Forgot password?","Lupa kata sandi?"],
+["Password","Kata sandi"],["Repeat new password","Ulangi kata sandi baru"],["Wrong email or password.","Email atau kata sandi salah."],["Too many attempts. Try again in a few minutes.","Terlalu banyak percobaan. Coba lagi beberapa menit lagi."],
+["If that email is registered, a reset link is on its way.","Kalau emailnya terdaftar, tautan atur ulang sedang dikirim."],["Use at least 10 characters.","Minimal 10 karakter."],["The two passwords do not match.","Kedua kata sandi tidak sama."],["Could not save. Open the reset link again.","Gagal menyimpan. Buka tautan atur ulang sekali lagi."],
+/* today */
+["Check-ins","Check-in"],["Check-outs","Check-out"],["In house","Sedang menginap"],["Unpaid","Belum bayar"],["To clean","Perlu dibersihkan"],["Arrivals","Kedatangan"],["Departures","Kepulangan"],
+["Needs attention","Perlu perhatian"],["Nothing needs attention right now.","Belum ada yang perlu perhatian."],["No arrivals today","Tidak ada tamu datang hari ini"],["No departures today","Tidak ada tamu pulang hari ini"],["Remind","Ingatkan"],["View","Lihat"],
+/* bookings */
+["All","Semua"],["Paid","Lunas"],["Pending","Menunggu"],["Awaiting payment","Menunggu bayar"],["No bookings yet","Belum ada booking"],["Mark paid","Tandai lunas"],["Check in","Check-in"],["Complete","Selesaikan"],["Cancel","Batalkan"],
+["Guests","Tamu"],["Cancel this booking? The dates will open up again.","Batalkan booking ini? Tanggalnya akan dibuka lagi."],["Booking updated","Booking diperbarui"],["Could not update the booking","Gagal memperbarui booking"],
+/* calendar */
+["Week","Minggu"],["Month","Bulan"],["Blocked","Diblok"],["Weekend","Akhir pekan"],["Open booking","Buka booking"],["Price not available","Harga belum tersedia"],["Set price","Atur harga"],["Sync to Google Calendar","Sinkron ke Google Calendar"],
+["Block room","Blok kamar"],["For guests who paid by transfer to the company account, or to close dates. The dates become unbookable on the site right away.","Untuk tamu yang bayar transfer ke rekening PT, atau menutup tanggal. Tanggalnya langsung tidak bisa dibooking di situs."],
+["Guest paid by transfer (paid)","Tamu bayar transfer (lunas)"],["Block only, no guest","Blok saja, tanpa tamu"],["Guest name","Nama tamu"],["Reason (e.g. repairs)","Alasan (mis. perbaikan)"],
+["Guest WhatsApp no. (optional)","No. WhatsApp tamu (boleh kosong)"],["Total transferred, Rp (optional)","Total yang ditransfer, Rp (boleh kosong)"],["Unit data not ready, try again","Data unit belum siap, coba lagi"],
+["Enter the guest name","Isi nama tamu"],["Enter the reason for the block","Isi alasan blok"],["Check-out must be after check-in","Check-out harus setelah check-in"],["Dates clash with another booking","Tanggal bentrok dengan booking lain"],
+["Could not save, try again","Gagal menyimpan, coba lagi"],["Manual booking saved, dates blocked","Booking manual tersimpan, tanggal diblok"],["Dates blocked","Tanggal diblok"],["Saving...","Menyimpan..."],
+/* housekeeping */
+["Tasks today","Tugas hari ini"],["Done","Selesai"],["Finished","Selesai"],["Turnover","Pergantian tamu"],["Transit clean","Bersih transit"],["Deep clean","Bersih mendalam"],["Overdue","Terlambat"],["To do","Belum dikerjakan"],["In progress","Sedang dikerjakan"],
+["← Back","← Kembali"],["Photos","Foto"],["Checklist","Daftar periksa"],["1 · Arrival photo","1 · Foto kedatangan"],["2 · Checklist & photos","2 · Daftar periksa & foto"],["3 · Finish","3 · Selesai"],
+["Submit cleaning report","Kirim laporan kebersihan"],["Take arrival photo","Ambil foto kedatangan"],["Retake","Ulangi"],["Photo","Foto"],["Arrived","Tiba"],["Duration","Durasi"],["Arrival","Kedatangan"],
+["Flag for re-check","Tandai untuk dicek ulang"],["Clear re-check flag","Hapus tanda cek ulang"],["Copy report link","Salin tautan laporan"],["Send to owner","Kirim ke pemilik"],
+["Bed & linen changed","Sprei & linen diganti"],["Bathroom cleaned","Kamar mandi dibersihkan"],["Floor & surfaces","Lantai & permukaan"],["Trash removed","Sampah dibuang"],["Amenities restocked","Amenities diisi ulang"],["AC / lights checked","AC / lampu dicek"],
+["no photo yet","belum ada foto"],["Flagged for re-check","Ditandai untuk dicek ulang"],["Flag cleared","Tanda dihapus"],["Report link copied","Tautan laporan disalin"],["Report sent to owner","Laporan dikirim ke pemilik"],
+["Report saved","Laporan tersimpan"],["Photo saved","Foto tersimpan"],["Could not save to the server","Gagal menyimpan ke server"],
+/* extras */
+["No extras ordered yet","Belum ada pesanan layanan tambahan"],["Awaiting vendor","Menunggu vendor"],["Confirmed","Dikonfirmasi"],["Delivered","Terkirim"],["Cancelled","Dibatalkan"],
+/* harga */
+["Sign in first to manage pricing.","Masuk dulu untuk mengatur harga."],["Loading...","Memuat..."],["Could not load pricing data","Gagal memuat data harga"],["General rules","Aturan umum"],
+["Numbers are percentages. All rules are applied in sequence, then limited by each unit's lowest and highest price.","Angka dalam persen. Semua aturan dikalikan berurutan, lalu dibatasi harga terendah dan tertinggi tiap unit."],
+["Friday and Saturday increase","Jumat dan Sabtu naik"],["Peak and holiday increase","Peak dan libur naik"],["Can be overridden per period below","Bisa diganti per periode di bawah"],["Early bird","Early bird"],
+["Check-in at least this many days ahead","Check-in minimal sekian hari lagi"],["days, discount","hari, diskon"],["Check-in at most this many days ahead","Check-in paling lambat sekian hari lagi"],["Long-stay discount","Diskon menginap panjang"],
+["Leave empty to disable","Kosongkan untuk menonaktifkan"],["nights or more, discount","malam atau lebih, diskon"],["Monthly stay","Menginap bulanan"],["From this many nights, deposit paid separately (Rp)","Mulai dari sekian malam, deposit dibayar terpisah (Rp)"],
+["nights, deposit","malam, deposit"],["Price rounding","Pembulatan harga"],["Off by default","Mati secara bawaan"],["No rounding","Tanpa pembulatan"],["To Rp1,000","Ke Rp1.000"],["To Rp5,000","Ke Rp5.000"],["To Rp10,000","Ke Rp10.000"],
+["Base price per unit","Harga dasar per unit"],["Base is the regular nightly price. Lowest and highest are safety limits. The monthly price applies to stays of 28 to 30 nights, does not follow discount and weekend rules, and only peak still raises it. Leave empty to disable monthly for that unit.","Dasar adalah harga malam biasa. Terendah dan tertinggi adalah pagar pengaman. Harga bulanan berlaku untuk menginap 28 sampai 30 malam, tidak ikut aturan diskon dan weekend, hanya peak yang tetap naik. Kosongkan untuk menonaktifkan bulanan di unit itu."],
+["Not open yet","Belum dibuka"],["Active","Aktif"],["Monthly (30 nights)","Bulanan (30 malam)"],["Base","Dasar"],["Lowest","Terendah"],["Highest","Tertinggi"],["Peak and holidays","Peak dan libur"],
+["Empty percentage means use the general number.","Persen kosong berarti pakai angka umum."],["None yet","Belum ada"],["Name (e.g. Eid)","Nama (mis. Lebaran)"],["Low season","Low season"],
+["Price drops from base; on the site it shows with a struck-through price and a Save label.","Harga turun dari dasar, di situs tampil dengan harga coret dan label Hemat."],["% down","% turun"],
+["Manual price per date","Harga manual per tanggal"],["Final price for one date and one unit. Overrides all other rules.","Harga final untuk satu tanggal dan satu unit. Mengalahkan semua aturan lain."],
+["Prices for the next 14 days","Harga 14 hari ke depan"],["One-night price before long-stay, early bird and last-minute discounts.","Harga satu malam sebelum diskon menginap, early bird, dan last-minute."],
+["Delete","Hapus"],["Add","Tambah"],["empty = off","kosong = nonaktif"],["Name","Nama"],["HK team","Tim HK"],["Last-minute","Last-minute"],["Delete this rule?","Hapus aturan ini?"],["Could not save","Gagal menyimpan"],["Saved","Tersimpan"],["Base price cannot be empty","Harga dasar tidak boleh kosong"],["Enter a date and a price","Isi tanggal dan harga"],
+["Enter a date and a discount percentage (1 to 90)","Isi tanggal dan persen turun (1 sampai 90)"],["Enter start and end dates","Isi tanggal mulai dan akhir"],
+["Photo times come from the server clock, so they cannot be edited on the phone. In the live version the HK staff opens a task link and enters a PIN, no app needed.",""]
+];
+var E2I={},I2E={},has=function(o,k){return Object.prototype.hasOwnProperty.call(o,k)};
+P.forEach(function(p){E2I[p[0]]=p[1];if(!has(I2E,p[1])&&p[1]!=="")I2E[p[1]]=p[0]});
+var PI=[ /* ke Indonesia */
+ [/\b(\d+) nights?\b/g,"$1 malam"],[/\b(\d+) guests?\b/g,"$1 tamu"],[/\b(\d+) rooms? to clean\b/g,"$1 kamar perlu dibersihkan"],
+ [/Hold expires in (\d+) min/g,"Ditahan, habis dalam $1 mnt"],[/\b(\d+) min left\b/g,"sisa $1 mnt"],[/ unpaid$/," belum bayar"],
+ [/\(early\)/g,"(lebih awal)"],[/^Long-stay discount (\d)/,"Diskon menginap panjang $1"],[/\(late\)/g,"(terlambat)"],[/^Checkout (\d)/,"Check-out $1"],[/^Photo (\d)/,"Foto $1"],
+ [/^Payment received \(paid\): /,"Pembayaran masuk (lunas): "],[/^New booking, awaiting payment: /,"Booking baru, menunggu bayar: "],[/^Price tonight /,"Harga malam ini "],
+ [/^Needs the arrival photo and all (\d+) checklist items\.$/,"Butuh foto kedatangan dan semua $1 item daftar periksa."],
+ [/^Hi (.+), your Nites\.at booking/,"Hi $1, your Nites.at booking"]
+];
+var MEN={JANUARI:"JANUARY",FEBRUARI:"FEBRUARY",MARET:"MARCH",APRIL:"APRIL",MEI:"MAY",JUNI:"JUNE",JULI:"JULY",AGUSTUS:"AUGUST",SEPTEMBER:"SEPTEMBER",OKTOBER:"OCTOBER",NOVEMBER:"NOVEMBER",DESEMBER:"DECEMBER"};
+var PE=[ /* ke Inggris */
+ [/\b(\d+) malam\b/g,function(m,n){return n+(+n===1?" night":" nights")}],[/\b(\d+) tamu\b/g,function(m,n){return n+(+n===1?" guest":" guests")}],
+ [/\b(\d+) kamar perlu dibersihkan\b/g,function(m,n){return n+(+n===1?" room":" rooms")+" to clean"}],[/Ditahan, habis dalam (\d+) mnt/g,"Hold expires in $1 min"],[/\bsisa (\d+) mnt\b/g,"$1 min left"],
+ [/ belum bayar$/," unpaid"],[/\(lebih awal\)/g,"(early)"],[/^Diskon menginap panjang /,"Long-stay discount "],[/\(terlambat\)/g,"(late)"],[/^Check-out (\d)/,"Checkout $1"],[/^Foto (\d)/,"Photo $1"],
+ [/^Pembayaran masuk \(lunas\): /,"Payment received (paid): "],[/^Booking baru, menunggu bayar: /,"New booking, awaiting payment: "],[/^Harga malam ini /,"Price tonight "],
+ [/^Butuh foto kedatangan dan semua (\d+) item daftar periksa\.$/,"Needs the arrival photo and all $1 checklist items."],[/ sampai /g," to "],[/\bturun (\d+)%/g,"down $1%"],[/\bhemat\b/g,"save"],[/^BLOK: /,"BLOCK: "],
+ [/\b(JANUARI|FEBRUARI|MARET|MEI|JUNI|JULI|AGUSTUS|DESEMBER|OKTOBER)\b/g,function(m){return MEN[m]}]
+];
+function L(){return window.OSLANG==="en"?"en":"id"}
+function tr0(s){var en=L()==="en",map=en?I2E:E2I,o=s;
+ if(window.LIVE&&s.indexOf("Photo times come from the server clock")===0)return "";
+ if(has(map,s))return map[s];
+ (en?PE:PI).forEach(function(p){o=o.replace(p[0],p[1])});return o}
+function tr(s){var o=tr0(s);if(o!==s)return o;
+ if(s.indexOf(" · ")>0){var en=L()==="en",map=en?I2E:E2I;return s.split(" · ").map(function(x){return has(map,x)?map[x]:tr0(x)}).join(" · ")}
+ return s}
+window.OSTR=tr;
+function doText(n){var v=n.nodeValue;if(!v||!/[A-Za-zÀ-ÿ]/.test(v))return;var m=v.match(/^(\s*)([\s\S]*?)(\s*)$/),t=tr(m[2]);if(t!==m[2])n.nodeValue=m[1]+t+m[3]}
+var AT=["placeholder","title","aria-label"];
+function doAttr(e){AT.forEach(function(a){var v=e.getAttribute&&e.getAttribute(a);if(v){var t=(a==="placeholder"&&v==="Harga"&&L()==="en")?"Price":tr(v);if(t!==v)e.setAttribute(a,t)}})}
+function walk(root){
+ if(!root)return;
+ if(root.nodeType===3){var pe=root.parentNode;if(pe&&!/^(SCRIPT|STYLE|TEXTAREA)$/.test(pe.nodeName))doText(root);return}
+ if(root.nodeType!==1||/^(SCRIPT|STYLE)$/.test(root.nodeName))return;
+ doAttr(root);
+ var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT|NodeFilter.SHOW_ELEMENT,null),n;
+ while(n=w.nextNode()){if(n.nodeType===3){if(!/^(SCRIPT|STYLE|TEXTAREA)$/.test(n.parentNode.nodeName))doText(n)}else doAttr(n)}
+}
+var busy=false,mo=new MutationObserver(function(ms){
+ if(busy)return;busy=true;mo.disconnect();
+ try{ms.forEach(function(m){
+  if(m.type==="childList")m.addedNodes.forEach(walk);
+  else if(m.type==="characterData"){var pe=m.target.parentNode;if(pe&&!/^(SCRIPT|STYLE|TEXTAREA)$/.test(pe.nodeName))doText(m.target)}
+  else if(m.type==="attributes")doAttr(m.target)})}catch(e){console.error(e)}
+ busy=false;start()});
+function start(){mo.observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:AT})}
+function setLang(l){window.OSLANG=l;try{localStorage.setItem("os_lang",l)}catch(e){}document.documentElement.lang=l;
+ mo.disconnect();walk(document.body);start();
+ try{if(window.LIVE||true)render()}catch(e){}}
+document.documentElement.lang=L();
+document.addEventListener("click",function(e){if(e.target.closest&&e.target.closest("[data-lang]")){e.preventDefault();setLang(L()==="en"?"id":"en")}},true);
+walk(document.body);start();
+
+/* ---------- mode asli: sembunyikan halaman contoh ---------- */
+var gated=false;
+function gateLive(){
+ if(!window.LIVE||gated)return;gated=true;
+ var base=["today","cal","book","hk","extra","price"];
+ ROLES.owner.pages=base.slice();ROLES.manager.pages=base.slice();ROLES.staff.pages=["today","cal","hk"];
+ ROLES.finance.pages=["today","book","price"];ROLES.property.pages=["today","book"];
+ Object.keys(ROLES).forEach(function(k){ROLES[k].queue=[]});
+ GROUPS.splice(0,GROUPS.length,["Operations",base.slice()]);
+ if(!allowed(S.page))S.page="today"}
+var _render=render;render=function(){gateLive();return _render.apply(this,arguments)};
+if(window.LIVE)render();
+var _tt=tilesToday;tilesToday=function(){
+ if(!window.LIVE)return _tt();
+ var arr=BK.filter(function(b){return b.s===0}),dep=BK.filter(function(b){return b.s<0&&b.s+b.n===0}),ih=BK.filter(function(b){return b.s<=0&&b.s+b.n>0}),unp=BK.filter(function(b){return b.st==="pending"}).length,m=R().money;
+ var t=function(l,v){return '<div class="tile sm"><span>'+l+'</span><b>'+v+'</b></div>'};
+ return '<div class="tiles" style="--c:4;--cm:2">'+t("Check-ins",arr.length)+t("Check-outs",dep.length)+t("In house",ih.length)+(m?t("Unpaid",unp):t("To clean",dep.length))+'</div>'};
+})();
 </script>
