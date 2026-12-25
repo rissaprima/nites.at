@@ -1590,10 +1590,10 @@ window.NITES_SCENE_PARTNER = function () { return "soon_home"; };
     var ci = $("#ci"), co = $("#co"), gs = $("#gs");
     var min = today();
     ci.min = min; co.min = addDays(min, 1);
-    if (q.from) ci.value = q.from;
-    if (q.to) co.value = q.to;
+    if (q.from && q.from >= min) { ci.value = q.from; if (q.to && q.to > q.from) co.value = q.to; }
     if (q.guests) gs.value = q.guests;
     ci.addEventListener("change", function () {
+      if (ci.value && ci.value < min) ci.value = min;
       co.min = addDays(ci.value || min, 1);
       if (!co.value || co.value <= ci.value) co.value = addDays(ci.value, 1);
     });
@@ -1670,6 +1670,7 @@ window.NITES_SCENE_PARTNER = function () { return "soon_home"; };
     function endTime(s) { return pad2(parseInt(s, 10) + (ST.transitHours || 6)) + ":00"; }
     function startOpts() { var a = parseInt(ST.transitStartFrom || "06", 10), b = parseInt(ST.transitStartTo || "18", 10), o = []; for (var h = a; h <= b; h++) o.push(pad2(h) + ":00"); return o; }
     var state = { mode: (qs().mode === "transit" && canTransit) ? "transit" : "night", tdate: q.from || "", tstart: "10:00", from: q.from || "", to: q.to || "", guests: q.guests || "2", free: null, done: false, step: 1, extras: {}, qty: {}, opt: {}, trip: {}, tripSent: false, name: "", email: "", phone: "", pre: (window.NITES_PRE_KEEP && window.NITES_PRE_KEEP.pre) || {}, preAll: false, adjNote: false, adj: { early: false, late: false, ready: false }, donePre: [], bookingId: "", demo: false, held: false };
+    (function () { var t0 = today(); if (state.from && state.from < t0) { state.from = ""; state.to = ""; } if (state.tdate && state.tdate < t0) state.tdate = ""; if (state.to && state.from && state.to <= state.from) state.to = ""; })();
     document.title = L(u.name) + " · nites.at";
     function qmax(p) { return p.per === "pax" ? u.maxGuests : p.per === "day" ? Math.max(1, nightsBetween(state.from, state.to)) : p.per === "pack" ? 5 : p.per === "trip" ? 2 : 1; }
     function qty(p) {
@@ -1929,6 +1930,7 @@ window.NITES_SCENE_PARTNER = function () { return "soon_home"; };
     }
 
     function checkAvail() {
+      if (state.from && state.from < today()) { state.from = ""; state.to = ""; }
       if (nightsBetween(state.from, state.to) > 0) {
         getAvailability(state.from, state.to).then(function (a) {
           state.free = a ? a[u.slug].free : null; state.demoNote = !!(a && a[u.slug].demo); loadAdj(render);
@@ -1949,12 +1951,13 @@ window.NITES_SCENE_PARTNER = function () { return "soon_home"; };
       var f = $("#bf"); if (!f) return;
       var ci = $("#f-ci"), co = $("#f-co"), g = $("#f-g"), td = $("#f-td"), ts = $("#f-ts");
       document.querySelectorAll("#bf .modebar button").forEach(function (b) { b.addEventListener("click", function () { state.mode = b.getAttribute("data-mode"); state.err = ""; state.step = 1; if (state.mode === "night" && state.from && state.to && !state.adj.ready) checkAvail(); else render(); }); });
-      if (td) td.addEventListener("change", function () { state.tdate = td.value; render(); });
+      if (td) td.addEventListener("change", function () { state.tdate = td.value < today() ? "" : td.value; render(); });
       if (ts) ts.addEventListener("change", function () { state.tstart = ts.value; render(); });
       if (ci) ci.addEventListener("change", function () {
+        if (ci.value && ci.value < today()) { state.from = ""; state.to = ""; state.err = ""; checkAvail(); return; }
         state.from = ci.value; if (!state.to || state.to <= state.from) state.to = addDays(state.from, 1); state.err = ""; checkAvail();
       });
-      if (co) co.addEventListener("change", function () { state.to = co.value; state.err = ""; checkAvail(); });
+      if (co) co.addEventListener("change", function () { state.to = (co.value && state.from && co.value <= state.from) || co.value < today() ? "" : co.value; state.err = ""; checkAvail(); });
       if (g) g.addEventListener("change", function () { state.guests = g.value; });
       document.querySelectorAll("#bf input[data-x]").forEach(function (c) { c.addEventListener("change", function () { state.extras[c.getAttribute("data-x")] = c.checked; render(); }); });
       document.querySelectorAll("#bf .opts button").forEach(function (b) {
@@ -2004,6 +2007,7 @@ window.NITES_SCENE_PARTNER = function () { return "soon_home"; };
         keep();
         var name = state.name.trim(), email = state.email.trim(), phone = state.phone.trim();
         var tr = state.mode === "transit";
+        if (!tr && state.from && state.from < today()) { state.from = ""; state.to = ""; render(); return; }
         var n = tr ? 1 : nightsBetween(state.from, state.to);
         if (n < 1 || (tr && (!state.tdate || tierOf(state.tdate) !== "wd")) || !name || !/^\S+@\S+\.\S+$/.test(email) || !phone) { state.err = t("unit.invalid"); render(); return; }
         if (revalidate()) { state.err = t("pre.adjusted"); render(); return; }
