@@ -1667,7 +1667,7 @@ function priceLoad(){
  if(PRICE.busy)return;PRICE.busy=true;
  Promise.all([
   sb.from("nites_pricing_settings").select("*").eq("id",1).maybeSingle(),
-  sb.from("nites_units").select("id,slug,name,building,status,price_per_night,price_floor,price_cap").neq("status","hidden").order("sort_order"),
+  sb.from("nites_units").select("id,slug,name,building,status,price_per_night,price_floor,price_cap,price_monthly").neq("status","hidden").order("sort_order"),
   sb.from("nites_peak_dates").select("*").order("start_date"),
   sb.from("nites_low_season").select("*").order("start_date"),
   sb.from("nites_price_overrides").select("*").gte("day",ymd(0)).order("day")
@@ -1685,7 +1685,7 @@ PG.price=function(){
  if(!window.LIVE)return '<h1>Harga</h1><div class="card"><small>Masuk dulu untuk mengatur harga.</small></div>';
  if(!PRICE.loaded){priceLoad();return '<h1>Harga</h1><div class="card"><small>Memuat...</small></div>'}
  var s=PRICE.s,inp=function(k,v,w){return '<input class="sel" type="number" min="0" data-hg="'+k+'" value="'+(v==null?"":v)+'" style="width:'+(w||84)+'px;text-align:right">'};
- var tiers=(s.los_tiers||[]).slice(0,3);while(tiers.length<3)tiers.push({min:"",pct:""});
+ var tiers=(s.los_tiers||[]).slice(0,4);while(tiers.length<4)tiers.push({min:"",pct:""});
  var h='<h1>Harga</h1>'+(PRICE.err?'<div class="card" style="border-color:#E8B84B"><small>'+PRICE.err+'</small></div>':"")+
  '<div class="card"><b>Aturan umum</b><small style="display:block;margin:4px 0 10px">Angka dalam persen. Semua aturan dikalikan berurutan, lalu dibatasi harga terendah dan tertinggi tiap unit.</small>'+
  '<div class="row"><div class="grow"><b>Jumat dan Sabtu naik</b></div>'+inp("weekend_pct",s.weekend_pct)+'<span>%</span></div>'+
@@ -1693,8 +1693,9 @@ PG.price=function(){
  '<div class="row"><div class="grow"><b>Early bird</b><small>Check-in minimal sekian hari lagi</small></div>'+inp("early_bird_days",s.early_bird_days,60)+'<span>hari, diskon</span>'+inp("early_bird_pct",s.early_bird_pct,60)+'<span>%</span></div>'+
  '<div class="row"><div class="grow"><b>Last-minute</b><small>Check-in paling lambat sekian hari lagi</small></div>'+inp("last_minute_days",s.last_minute_days,60)+'<span>hari, diskon</span>'+inp("last_minute_pct",s.last_minute_pct,60)+'<span>%</span></div>'+
  tiers.map(function(t,i){return '<div class="row"><div class="grow"><b>Diskon menginap panjang '+(i+1)+'</b><small>Kosongkan untuk menonaktifkan</small></div>'+'<input class="sel" type="number" min="1" data-hg-los="'+i+'" data-f="min" value="'+t.min+'" style="width:60px;text-align:right"><span>malam atau lebih, diskon</span><input class="sel" type="number" min="0" data-hg-los="'+i+'" data-f="pct" value="'+t.pct+'" style="width:60px;text-align:right"><span>%</span></div>'}).join("")+
+ '<div class="row"><div class="grow"><b>Menginap bulanan</b><small>Mulai dari sekian malam, deposit dibayar terpisah (Rp)</small></div>'+inp("monthly_min_nights",s.monthly_min_nights==null?28:s.monthly_min_nights,60)+'<span>malam, deposit</span>'+inp("monthly_deposit",s.monthly_deposit==null?1000000:s.monthly_deposit,100)+'</div>'+
  '<div class="row"><div class="grow"><b>Pembulatan harga</b><small>Mati secara bawaan</small></div><select class="sel" data-hg="round_to">'+[[0,"Tanpa pembulatan"],[1000,"Ke Rp1.000"],[5000,"Ke Rp5.000"],[10000,"Ke Rp10.000"]].map(function(o){return '<option value="'+o[0]+'"'+(+s.round_to===o[0]?" selected":"")+'>'+o[1]+'</option>'}).join("")+'</select></div></div>';
- h+='<div class="card"><b>Harga dasar per unit</b><small style="display:block;margin:4px 0 10px">Dasar adalah harga malam biasa. Terendah dan tertinggi adalah pagar pengaman.</small>'+PRICE.units.map(function(u){return '<div class="row"><div class="grow"><b>'+esc(u.name)+'</b><small>'+esc(u.building||"")+(u.status!=="active"?" · belum dibuka":"")+'</small></div><label><small>Dasar</small><br>'+'<input class="sel" type="number" min="0" data-hg-u="'+u.id+'" data-f="price_per_night" value="'+u.price_per_night+'" style="width:96px;text-align:right"></label> <label><small>Terendah</small><br><input class="sel" type="number" min="0" data-hg-u="'+u.id+'" data-f="price_floor" value="'+(u.price_floor||"")+'" style="width:96px;text-align:right"></label> <label><small>Tertinggi</small><br><input class="sel" type="number" min="0" data-hg-u="'+u.id+'" data-f="price_cap" value="'+(u.price_cap||"")+'" style="width:96px;text-align:right"></label></div>'}).join("")+'</div>';
+ h+='<div class="card"><b>Harga dasar per unit</b><small style="display:block;margin:4px 0 10px">Dasar adalah harga malam biasa. Terendah dan tertinggi adalah pagar pengaman. Harga bulanan berlaku untuk menginap 28 sampai 30 malam, tidak ikut aturan diskon dan weekend, hanya peak yang tetap naik. Kosongkan untuk menonaktifkan bulanan di unit itu.</small>'+PRICE.units.map(function(u){return '<div class="row"><div class="grow"><b>'+esc(u.name)+'</b><small>'+esc(u.building||"")+(u.status!=="active"?" · belum dibuka":"")+'</small></div><label><small>Dasar</small><br>'+'<input class="sel" type="number" min="0" data-hg-u="'+u.id+'" data-f="price_per_night" value="'+u.price_per_night+'" style="width:96px;text-align:right"></label> <label><small>Terendah</small><br><input class="sel" type="number" min="0" data-hg-u="'+u.id+'" data-f="price_floor" value="'+(u.price_floor||"")+'" style="width:96px;text-align:right"></label> <label><small>Tertinggi</small><br><input class="sel" type="number" min="0" data-hg-u="'+u.id+'" data-f="price_cap" value="'+(u.price_cap||"")+'" style="width:96px;text-align:right"></label> <label><small>Bulanan (30 malam)</small><br><input class="sel" type="number" min="0" data-hg-u="'+u.id+'" data-f="price_monthly" value="'+(u.price_monthly||"")+'" placeholder="kosong = nonaktif" style="width:120px;text-align:right"></label></div>'}).join("")+'</div>';
  h+='<div class="card"><b>Peak dan libur</b><small style="display:block;margin:4px 0 10px">Persen kosong berarti pakai angka umum.</small>'+
   (PRICE.peaks.map(function(p){return '<div class="row"><div class="grow"><b>'+esc(p.label||"Peak")+'</b><small>'+p.start_date+' sampai '+p.end_date+(p.pct!=null?" · +"+p.pct+"%":"")+'</small></div><button class="btn" data-hg-del="nites_peak_dates:'+p.id+'">Hapus</button></div>'}).join("")||'<div class="row"><small>Belum ada</small></div>')+
   '<div class="row" style="flex-wrap:wrap;gap:6px"><input class="sel" type="date" id="hg-pk-s"><input class="sel" type="date" id="hg-pk-e"><input class="sel" id="hg-pk-l" placeholder="Nama (mis. Lebaran)" style="width:150px"><input class="sel" type="number" id="hg-pk-p" placeholder="%" style="width:64px"><button class="btn" data-hg-add="peak">Tambah</button></div></div>';
@@ -1751,14 +1752,42 @@ var CAL={loaded:false,busy:false,units:{},days:{}};
 document.head.appendChild(st)})();
 function calLoad(){
  if(CAL.loaded||CAL.busy)return;CAL.busy=true;
- Promise.all([sb.from("nites_units").select("slug,name,status"),
+ Promise.all([sb.from("nites_units").select("id,slug,name,status"),
   fetch(SB_URL+"/functions/v1/nites-quote",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({from:ymd(0),to:ymd(75)})}).then(function(r){return r.ok?r.json():null}).catch(function(){return null})
  ]).then(function(r){
-  (r[0].data||[]).forEach(function(u){CAL.units[u.name]={slug:u.slug,st:u.status}});
+  (r[0].data||[]).forEach(function(u){CAL.units[u.name]={id:u.id,slug:u.slug,st:u.status}});
   ((r[1]||{}).units||[]).forEach(function(u){CAL.days[u.slug]=u.days});
   CAL.loaded=true;CAL.busy=false;if(S.page==="cal")render()
  }).catch(function(){CAL.loaded=true;CAL.busy=false});
 }
+
+function blkForm(qd,dk){
+ var bk=S.blk;if(!bk||bk.cell!==S.calCell)bk=S.blk={cell:S.calCell,ci:dk(qd),co:dk(addD(qd,1)),name:"",phone:"",total:"",type:"guest"};
+ var v=function(x){return esc(x==null?"":String(x))},g=bk.type==="guest";
+ return '<div style="border-top:1px solid var(--bd);margin-top:12px;padding-top:12px"><b>Blok kamar</b><small style="display:block;color:var(--dim);margin:2px 0 8px">Untuk tamu yang bayar transfer ke rekening PT, atau menutup tanggal. Tanggalnya langsung tidak bisa dibooking di situs.</small><div style="display:grid;gap:8px">'+
+  '<select class="sel" data-bk="type"><option value="guest"'+(g?" selected":"")+'>Tamu bayar transfer (lunas)</option><option value="block"'+(g?"":" selected")+'>Blok saja, tanpa tamu</option></select>'+
+  '<input class="sel" data-bk="name" placeholder="'+(g?"Nama tamu":"Alasan (mis. perbaikan)")+'" value="'+v(bk.name)+'">'+
+  (g?'<input class="sel" data-bk="phone" inputmode="tel" placeholder="No. WhatsApp tamu (boleh kosong)" value="'+v(bk.phone)+'"><input class="sel" data-bk="total" type="number" min="0" inputmode="numeric" placeholder="Total yang ditransfer, Rp (boleh kosong)" value="'+v(bk.total)+'">':"")+
+  '<div style="display:flex;gap:8px;flex-wrap:wrap"><label><small>Check-in</small><br><input class="sel" type="date" data-bk="ci" value="'+v(bk.ci)+'"></label><label><small>Check-out</small><br><input class="sel" type="date" data-bk="co" value="'+v(bk.co)+'"></label></div>'+
+  '<button class="btn" data-bkgo="1">Blok kamar</button></div></div>'
+}
+document.addEventListener("input",function(e){var k=e.target.getAttribute&&e.target.getAttribute("data-bk");if(k&&S.blk)S.blk[k]=e.target.value},true);
+document.addEventListener("change",function(e){var k=e.target.getAttribute&&e.target.getAttribute("data-bk");if(!k||!S.blk)return;S.blk[k]=e.target.value;if(k==="type")render()},true);
+document.addEventListener("click",function(e){
+ var t=e.target.closest&&e.target.closest("[data-bkgo]");if(!t||!S.blk)return;
+ var bk=S.blk,q=(S.calCell||"").split(",").map(Number),qu=UNITS[q[0]],cu=qu&&CAL.units[qu[0]],g=bk.type==="guest",nm=(bk.name||"").trim();
+ if(!cu||!cu.id){toast("Data unit belum siap, coba lagi");return}
+ if(nm.length<2){toast(g?"Isi nama tamu":"Isi alasan blok");return}
+ if(!bk.ci||!bk.co||bk.co<=bk.ci){toast("Check-out harus setelah check-in");return}
+ var tot=g?Math.max(0,parseInt(bk.total,10)||0):0;
+ if(t.disabled)return;t.disabled=true;t.textContent="Menyimpan...";
+ var code="MNL"+Math.random().toString(36).slice(2,8).toUpperCase();
+ sb.from("nites_bookings").insert({code:code,unit_id:cu.id,check_in:bk.ci,check_out:bk.co,guests:1,guest_name:g?nm:"BLOK: "+nm,guest_email:"manual@invalid.local",guest_phone:(bk.phone||"").trim()||"-",lang:"id",status:"paid",room_total:tot,addons_total:0,total:tot,notes:g?"Manual: transfer ke rekening PT":"Blok manual"}).select("id").single().then(function(r){
+  if(r.error||!r.data){t.disabled=false;t.textContent="Blok kamar";toast(r.error&&r.error.code==="23P01"?"Tanggal bentrok dengan booking lain":"Gagal menyimpan, coba lagi");return}
+  var done=function(){toast(g?"Booking manual tersimpan, tanggal diblok":"Tanggal diblok");S.calCell="";S.blk=null;load()};
+  if(g)sb.from("nites_hk_tasks").insert({unit_id:cu.id,booking_id:r.data.id,task_type:"turnover",scheduled_date:bk.co}).then(done);else done()
+ })
+},true);
 var _calOld=PG.cal;
 PG.cal=function(){
  if(!window.LIVE)return _calOld();
@@ -1778,13 +1807,13 @@ PG.cal=function(){
   for(var i=0;i<N;i++){var x=off+i,w=days[i].getDay(),bl=BLOCK.some(function(b){return b.u===ui&&x>=b.s&&x<b.s+b.n}),isSel=S.calCell===ui+","+x;
    var b=BK.find(function(b){return b.u===ui&&x>=b.s&&x<b.s+b.n}),bar="";
    if(b&&(x===b.s||i===0)){var vis=Math.min(b.s+b.n,off+N)-x;bar='<div class="kcb '+(b._st==="checked_in"?"in":b.st==="pending"?"pend":"")+'" style="width:calc('+(vis*100)+'% - 6px)" data-cb="'+b.id+'">'+esc((b.g||"").split(" ")[0])+"</div>"}
-   h+='<div class="kcc '+(off0?"off":(w===0||w===6?"we":""))+(isSel?" sel":"")+'"'+(off0||b?"":' data-cc="'+ui+","+x+'"')+">"+bar+(bl&&!b?'<div style="position:absolute;inset:9px 2px;border-radius:8px;border:1px solid var(--ln);background:repeating-linear-gradient(45deg,var(--card2),var(--card2) 5px,transparent 5px,transparent 10px)"></div>':"")+"</div>"}
+   h+='<div class="kcc '+(off0?"off":(w===0||w===6?"we":""))+(isSel?" sel":"")+'"'+(b?"":' data-cc="'+ui+","+x+'"')+">"+bar+(bl&&!b?'<div style="position:absolute;inset:9px 2px;border-radius:8px;border:1px solid var(--ln);background:repeating-linear-gradient(45deg,var(--card2),var(--card2) 5px,transparent 5px,transparent 10px)"></div>':"")+"</div>"}
  });
  var lab=fmt(days[0],{day:"numeric",month:"short"})+" – "+fmt(days[N-1],{day:"numeric",month:"short",year:"numeric"});
  var det="",b=BK.find(function(x){return x.id===S.calSel});
  if(b)det='<div class="card" style="margin-top:12px"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><b>'+esc(b.g)+"</b>"+stP(b.st)+'</div><small style="color:var(--dim)">'+esc(UNITS[b.u][0])+" · "+fmt(addD(D0,b.s))+" – "+fmt(addD(D0,b.s+b.n))+" · "+b.n+" malam · "+b.pax+' tamu</small><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="btn s" data-act="wa">WhatsApp</button><button class="btn g s" data-p="book" data-open="'+b.id+'">Buka booking</button></div></div>';
  else if(S.calCell){var q=S.calCell.split(",").map(Number),qu=UNITS[q[0]],qd=addD(D0,q[1]),cs=CAL.units[qu&&qu[0]],pr=cs&&CAL.days[cs.slug]&&CAL.days[cs.slug][dk(qd)];
-  if(qu)det='<div class="card" style="margin-top:12px"><b>'+esc(qu[0])+" · "+fmt(qd,{day:"numeric",month:"short",year:"numeric"})+'</b><small style="display:block;color:var(--dim);margin-top:2px">'+(pr?"Harga malam ini "+rp(pr.p)+(pr.s?" · hemat "+pr.s+"%":""):"Harga belum tersedia")+'</small><div style="margin-top:10px"><button class="btn g s" data-p="price">Atur harga</button></div></div>'}
+  if(qu)det='<div class="card" style="margin-top:12px"><b>'+esc(qu[0])+" · "+fmt(qd,{day:"numeric",month:"short",year:"numeric"})+'</b><small style="display:block;color:var(--dim);margin-top:2px">'+(pr?"Harga malam ini "+rp(pr.p)+(pr.s?" · hemat "+pr.s+"%":""):"Harga belum tersedia")+'</small><div style="margin-top:10px"><button class="btn g s" data-p="price">Atur harga</button></div>'+blkForm(qd,dk)+'</div>'}
  return '<h1>Calendar</h1><div class="calbar"><div class="calnav"><button class="ib" data-cn="-1" aria-label="Previous">‹</button><button class="ib" data-cn="0">Today</button><button class="ib" data-cn="1" aria-label="Next">›</button></div><span class="mono rng">'+lab+'</span><div class="seg"><button class="'+(mo?"":"on")+'" data-cv="week">Week</button><button class="'+(mo?"on":"")+'" data-cv="month">Month</button></div></div><div class="card kcw"><div class="kcg '+(mo?"m":"w")+'" style="grid-template-columns:'+cols+'">'+h+'</div></div>'+
   '<div class="kcleg"><span><i style="background:var(--teal)"></i>Lunas</span><span><i style="background:var(--gold)"></i>Menunggu bayar</span><span><i style="background:var(--ok)"></i>Check-in</span></div>'+det+
   (R().money?'<div style="margin-top:12px;display:flex;gap:9px;flex-wrap:wrap"><button class="btn" data-act="gcal">Sync to Google Calendar</button></div>':"")

@@ -843,7 +843,7 @@ window.NITES_I18N = {
     "transit.start": "Start time",
     "transit.until": "Until",
     "transit.clean": "Weekdays only (Sun-Thu, not on peak dates). Direct booking only.", "transit.wk": "Transit is only available on weekdays (Sun-Thu) and not on peak dates. Please pick another date.",
-    "unit.weekend": "Fri and Sat nights are priced higher.",
+    "unit.weekend": "Fri and Sat nights are priced higher.", "unit.month": "Monthly stay: housekeeping, laundry and amenities are not included, and electricity is billed by usage. A refundable deposit of {dep} is paid separately.", "unit.dep.done": "Your monthly deposit of {n} is paid separately. We will send the details on WhatsApp.",
     "price.save": "Save {n}%",
     "unit.confirm": "Confirm booking",
     "unit.sending": "Sending…",
@@ -1055,7 +1055,7 @@ window.NITES_I18N = {
     "transit.start": "Jam mulai",
     "transit.until": "Sampai",
     "transit.clean": "Hanya weekday (Min-Kam, bukan tanggal peak). Hanya booking langsung.", "transit.wk": "Transit hanya tersedia di weekday (Min-Kam) dan bukan tanggal peak. Pilih tanggal lain ya.",
-    "unit.weekend": "Malam Jumat dan Sabtu tarifnya lebih tinggi.",
+    "unit.weekend": "Malam Jumat dan Sabtu tarifnya lebih tinggi.", "unit.month": "Menginap bulanan: housekeeping rutin, laundry, dan amenities tidak termasuk, listrik sesuai pemakaian. Deposit {dep} dibayar terpisah dan dikembalikan setelah check-out.", "unit.dep.done": "Deposit bulananmu {n} dibayar terpisah. Rinciannya kami kirim lewat WhatsApp.",
     "price.save": "Hemat {n}%",
     "unit.confirm": "Konfirmasi pesanan",
     "unit.sending": "Mengirim…",
@@ -1664,6 +1664,7 @@ window.NITES_SCENE_PARTNER = function () { return "soon_home"; };
     function quoteFor(from, to) { var k = from + "|" + to; if (DP.q[k]) return DP.q[k]; if (!DP.busy[k] && from && to && to > from) { DP.busy[k] = 1; dpPost({ unit: u.slug, check_in: from, check_out: to }, function (j) { if (j && j.total) { DP.q[k] = j; render(); } }); } return null; }
     function nightTotal(from, to) { var q = quoteFor(from, to); if (q) return q.total; var s = 0, d = from; while (d < to) { s += dayRate(d); d = addDays(d, 1); } return s; }
     function stayPrice(from, to) { var q = quoteFor(from, to), tot = money(nightTotal(from, to)); if (q && q.save_pct > 0) return '<s class="was">' + money(q.base_total) + "</s> " + tot + ' <span class="hemat">' + TAGSVG + " " + t("price.save").replace("{n}", q.save_pct) + "</span>"; return tot; }
+    function monthNote(from, to) { var q = DP.q[from + "|" + to]; return (q && q.monthly) ? '<p class="note muted">' + t("unit.month").replace("{dep}", money(q.deposit || 0)) + "</p>" : ""; }
     dpDays();
     function transitTotal(d) { if (u.transitIDR) return u.transitIDR; var r = ST.transitRoundIDR || 5000; return Math.round(dayRate(d) * (ST.transitPct || 50) / 100 / r) * r; }
     function pad2(n) { return (n < 10 ? "0" : "") + n; }
@@ -1855,7 +1856,7 @@ window.NITES_SCENE_PARTNER = function () { return "soon_home"; };
       }
       var rows = '<div>' + stayPrice(state.from, state.to) + " · " + n + " " + t("unit.nights") + '</div>';
       DATA.perks.forEach(function (p) { if (state.extras[p.id]) rows += "<div>" + esc(L(p.name)) + (qty(p) > 1 ? " × " + qty(p) : "") + " · " + money(lineTotal(p)) + "</div>"; });
-      return '<div class="totals"><b>' + t("book.sum") + "</b>" + rows + '<div class="t"><span>' + t("unit.total") + "</span><span>" + money(nightTotal(state.from, state.to) + extrasTotal() + preTotal()) + "</span></div>" + preBlock() + "</div>";
+      return '<div class="totals"><b>' + t("book.sum") + "</b>" + rows + '<div class="t"><span>' + t("unit.total") + "</span><span>" + money(nightTotal(state.from, state.to) + extrasTotal() + preTotal()) + "</span></div>" + monthNote(state.from, state.to) + preBlock() + "</div>";
     }
 
     function render() {
@@ -1865,7 +1866,7 @@ window.NITES_SCENE_PARTNER = function () { return "soon_home"; };
       var form;
       if (state.done) {
         var acts = DATA.activities.filter(function (x) { return !x.units || x.units.indexOf(u.slug) > -1; });
-        form = '<div class="ok-panel"><h3>' + (state.demo ? t("unit.demo.t") : t("unit.ok.t")) + '</h3><p>' + (state.demo ? t("unit.demo") : (state.held ? t("unit.held.d") : t("unit.ok.d"))) + '</p>' +
+        form = '<div class="ok-panel"><h3>' + (state.demo ? t("unit.demo.t") : t("unit.ok.t")) + '</h3><p>' + (state.demo ? t("unit.demo") : (state.held ? t("unit.held.d") + (state.heldDeposit ? " " + t("unit.dep.done").replace("{n}", money(state.heldDeposit)) : "") : t("unit.ok.d"))) + '</p>' +
           (state.bookingId ? '<p class="note muted">ID · <b>' + esc(state.bookingId) + "</b></p>" : "") +
           (state.held && state.bookingId ? '<div class="bank-box"><b>' + t("unit.bank.t") + '</b><div class="bank-n">' + t("unit.bank.n") + '</div><div class="bank-no"><span id="bank-no">0377469333</span> <button type="button" class="bank-copy" id="bank-copy">' + t("unit.bank.c") + '</button></div><div class="bank-a">' + t("unit.bank.a") + ': <b>' + money(state.heldTotal || 0) + '</b></div><p class="note muted">' + t("unit.bank.note") + '</p></div>' : "") +
           (state.held && state.bookingId ? '<a class="btn" target="_blank" rel="noopener" href="https://wa.me/6281211018010?text=' + encodeURIComponent(t("unit.held.msg").replace("{code}", state.bookingId).replace("{unit}", L(u.name)).replace("{from}", state.heldFrom).replace("{to}", state.heldTo).replace("{total}", money(state.heldTotal || 0))) + '">' + t("unit.held.wa") + "</a>" : "") +
@@ -1894,7 +1895,7 @@ window.NITES_SCENE_PARTNER = function () { return "soon_home"; };
             '<div class="field"><label>' + t("search.guests") + '</label><select id="f-g">' +
             Array.apply(null, { length: u.maxGuests }).map(function (_, i) { return '<option value="' + (i + 1) + '"' + (String(i + 1) === String(state.guests) ? " selected" : "") + ">" + (i + 1) + "</option>"; }).join("") + "</select></div>" +
             (n > 0
-              ? '<div class="totals"><div>' + n + " " + t("unit.nights") + '</div><div class="t"><span>' + t("unit.total") + "</span><span>" + stayPrice(state.from, state.to) + '</span></div><p class="note muted">' + t("unit.weekend") + "</p></div>"
+              ? '<div class="totals"><div>' + n + " " + t("unit.nights") + '</div><div class="t"><span>' + t("unit.total") + "</span><span>" + stayPrice(state.from, state.to) + '</span></div>' + (monthNote(state.from, state.to) || '<p class="note muted">' + t("unit.weekend") + "</p>") + "</div>"
               : '<p class="note muted">' + t("unit.pick") + "</p>") +
             timeBlock(n) + msg + '<button class="btn" type="button" id="f-next"' + (state.free === 0 || n < 1 ? " disabled" : "") + ">" + t("book.next") + "</button>";
         } else if (state.step === 2) {
@@ -2024,7 +2025,7 @@ window.NITES_SCENE_PARTNER = function () { return "soon_home"; };
         var items = DATA.perks.filter(function (p) { return !p.pre && state.extras[p.id]; }).map(function (p) { return { item_id: p.id, option: p.options ? p.options[optIdx(p)].label.en : undefined, qty: qty(p) }; });
         pre.forEach(function (x) { items.push({ item_id: x.id, option: x.option, qty: x.qty, days: x.days, upgrade: x.upgrade, delivery_date: x.date, delivery_slot: x.time, note: noteOf(x) }); });
         var payload = { unit: u.slug, check_in: state.from, check_out: state.to, guests: +state.guests, guest_name: name, guest_email: email, guest_phone: phone, lang: lang, items: items };
-        function finish(j) { if (j.payment_url) { window.location.href = j.payment_url; return; } state.done = true; state.demo = false; state.held = true; state.donePre = pre; state.bookingId = j.code; state.heldTotal = j.total; state.heldFrom = state.from; state.heldTo = state.to; state.err = ""; state.pre = {}; window.NITES_PRE_KEEP = null; render(); }
+        function finish(j) { if (j.payment_url) { window.location.href = j.payment_url; return; } state.done = true; state.demo = false; state.held = true; state.donePre = pre; state.bookingId = j.code; state.heldTotal = j.total; state.heldDeposit = j.deposit || 0; state.heldFrom = state.from; state.heldTo = state.to; state.err = ""; state.pre = {}; window.NITES_PRE_KEEP = null; render(); }
         fetch(CFG.fn + "/nites-create-booking", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) })
           .then(function (r) { return r.json().catch(function () { return { ok: false }; }); })
           .then(function (j) { if (!j || j.ok !== true || !j.code) throw j; finish(j); })
