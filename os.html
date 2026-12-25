@@ -252,8 +252,8 @@ const ROLES={
  property:{n:"Property owner",pages:["rep"],agents:false,queue:[],money:true}};
 const S={sp:"NA-01",st:"basics",fp:"all",fm:1,rp:"NA-01",man:[],rpts:[],theme:"dark",mode:"overview",cl:"retail",biz:"nites",partner:"kerta",page:"today",role:"owner",showQ:true,filt:"all",open:"NA-2611-014",prop:"all",rev:"revenue",rcpt:0,units:"all",roleOpen:0};
 let Q=[
- {id:1,b:"nites",k:"ops",ag:"Pricing",h:1,t:"Raise Fri–Sat rates +8% for Cityscape over the next 3 weekends. 14 searches, no free dates."},
- {id:2,b:"nites",k:"ops",ag:"Messaging",h:1,t:"Send payment reminder to Siska Putri (Parkside). Hold expires in 11 minutes."},
+ {id:1,b:"nites",k:"ops",ag:"Pricing",h:1,t:"Raise Fri–Sat rates +8% for Amarta Yudistira over the next 3 weekends. 14 searches, no free dates."},
+ {id:2,b:"nites",k:"ops",ag:"Messaging",h:1,t:"Send payment reminder to Siska Putri (Greenpark). Hold expires in 11 minutes."},
  {id:3,b:"nites",k:"fin",ag:"Costs",h:0,t:"Receipt from Toko Teknik Jaya, Rp 750,000. Suggested category: Maintenance."},
  {id:4,b:"nites",k:"fin",ag:"Payouts",h:1,t:"October statement for Taman Melati is ready. Approve the owner transfer."},
 {id:5,b:"nites",k:"ops",ag:"Reviews",h:0,t:"Send review request to Laura Becker and 2 other guests who checked out today."}];
@@ -266,7 +266,7 @@ const AGD=[
  {k:"maintenance",n:"Maintenance",c:"#F59E0B",a:[["Tickets",0,"Issue intake and vendor dispatch"],["Upkeep",0,"Preventive schedule"],["Supplies",0,"Amenities stock"]]},
  {k:"finance",n:"Finance",c:"#62C98A",a:[["Payouts",1,"Monthly owner statements"],["Costs",1,"Reads receipts into opex"],["Reports",0,"Owner and portfolio reports"]]}];
 const AUTO={Pricing:"Ask approval",Messaging:"Ask approval",Reviews:"Auto",Costs:"Ask approval",Payouts:"Ask approval"};
-const POOL=[["Revenue","Pricing","Weekend demand rising · uplift suggested for Cityscape",1],["Experience","Messaging","Check-in instructions sent to Michael Tan",0],["Finance","Costs","Receipt read · category suggested",0],["Experience","Reviews","Review request queued for 3 checkouts",0],["Finance","Payouts","Statement draft refreshed for Taman Melati",0],["Revenue","Pricing","Holiday window flagged · +35% rule ready",1],["Experience","Messaging","Late check-in handled · guest notified",0],["Finance","Costs","Duplicate receipt blocked",0]];
+const POOL=[["Revenue","Pricing","Weekend demand rising · uplift suggested for Amarta Yudistira",1],["Experience","Messaging","Check-in instructions sent to Michael Tan",0],["Finance","Costs","Receipt read · category suggested",0],["Experience","Reviews","Review request queued for 3 checkouts",0],["Finance","Payouts","Statement draft refreshed for Taman Melati",0],["Revenue","Pricing","Holiday window flagged · +35% rule ready",1],["Experience","Messaging","Late check-in handled · guest notified",0],["Finance","Costs","Duplicate receipt blocked",0]];
 function pushFeed(w,t,h){FEED.unshift({t:hm(),w,m:t,h});FEED=FEED.slice(0,7)}
 POOL.slice(0,5).forEach(p=>pushFeed(p[1],p[2],p[3]));
 function toast(m){const e=$("#toast");e.textContent=m;e.style.display="block";clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display="none",2200)}
@@ -1033,14 +1033,14 @@ const mkP=o=>Object.assign({type:"Villa",address:"",ci:"14:00",co:"12:00",pub:tr
  fin:{hk:45000,am:15000,gw:2,tax:10,incl:true,fee:15,owner:"",contact:"",costs:[]},
  tg:{opexLim:40,gop:60,occ:60,rev:0}},o);
 const PD={
- "NA-01":mkP({name:"Taman Melati",city:"Sinduadi, Sleman",occA:58,fin:{hk:45000,am:15000,gw:2,tax:10,incl:true,fee:15,owner:"Pak Hadi",contact:"+62 812 0000 0001",costs:[]},price:{fri:20,hol:35,d3:10,minN:1,floor:225000,ceil:475000,tr:true,trFlat:140000,trN:2,trHrs:6},units:[{n:"Downtown",rate:275000,pub:true}]}),
- "NA-02":mkP({name:"Barsa City",city:"Yogyakarta",occA:52,price:{fri:20,hol:35,d3:10,minN:1,floor:250000,ceil:500000,tr:true,trFlat:150000,trN:2,trHrs:6},units:[{n:"Midtown",rate:350000,pub:true}]}),
- "NA-03":mkP({name:"Amarta Yudistira",city:"Yogyakarta",occA:60,price:{fri:20,hol:35,d3:10,minN:1,floor:300000,ceil:600000,tr:true,trFlat:175000,trN:2,trHrs:6},units:[{n:"Cityscape",rate:325000,pub:true}]}),
- "NA-04":mkP({name:"Greenpark",city:"Yogyakarta",occA:48,price:{fri:20,hol:35,d3:10,minN:1,floor:250000,ceil:500000,tr:true,trFlat:150000,trN:2,trHrs:6},units:[{n:"Parkside",rate:300000,pub:true}]}),
- "NA-05":mkP({name:"Mataram City",city:"Mataram City, Sleman",occA:0,pub:false,price:{fri:20,hol:35,d3:10,minN:1,floor:300000,ceil:600000,tr:false,trFlat:175000,trN:0,trHrs:6},units:[{n:"Urban View",rate:425000,pub:false}]}),"NA-06":mkP({name:"Altuz",city:"Yogyakarta",occA:50,price:{fri:20,hol:35,d3:10,minN:1,floor:250000,ceil:600000,tr:true,trFlat:165000,trN:2,trHrs:6},units:[{n:"Highrise",rate:300000,pub:true}]})};
+ "NA-01":mkP({name:"Taman Melati",city:"Sinduadi, Sleman",occA:58,fin:{hk:45000,am:15000,gw:2,tax:10,incl:true,fee:15,owner:"Pak Hadi",contact:"+62 812 0000 0001",costs:[]},price:{fri:20,hol:35,d3:10,minN:1,floor:225000,ceil:475000,tr:true,trFlat:140000,trN:2,trHrs:6},units:[{n:"Taman Melati",rate:275000,pub:true}]}),
+ "NA-02":mkP({name:"Barsa City",city:"Yogyakarta",occA:52,price:{fri:20,hol:35,d3:10,minN:1,floor:250000,ceil:500000,tr:true,trFlat:150000,trN:2,trHrs:6},units:[{n:"Barsa City",rate:350000,pub:true}]}),
+ "NA-03":mkP({name:"Amarta Yudistira",city:"Yogyakarta",occA:60,price:{fri:20,hol:35,d3:10,minN:1,floor:300000,ceil:600000,tr:true,trFlat:175000,trN:2,trHrs:6},units:[{n:"Amarta Yudistira",rate:325000,pub:true}]}),
+ "NA-04":mkP({name:"Greenpark",city:"Yogyakarta",occA:48,price:{fri:20,hol:35,d3:10,minN:1,floor:250000,ceil:500000,tr:true,trFlat:150000,trN:2,trHrs:6},units:[{n:"Greenpark",rate:300000,pub:true}]}),
+ "NA-05":mkP({name:"Mataram City",city:"Mataram City, Sleman",occA:0,pub:false,price:{fri:20,hol:35,d3:10,minN:1,floor:300000,ceil:600000,tr:false,trFlat:175000,trN:0,trHrs:6},units:[{n:"Mataram City",rate:425000,pub:false}]}),"NA-06":mkP({name:"Altuz",city:"Yogyakarta",occA:50,price:{fri:20,hol:35,d3:10,minN:1,floor:250000,ceil:600000,tr:true,trFlat:165000,trN:2,trHrs:6},units:[{n:"Altuz",rate:300000,pub:true}]})};
 const mkC=n=>{const a=[];for(let i=1;i<=Math.max(1,Math.ceil(n/3));i++)a.push({n:"Staff "+i+" salary",c:"Staff",amt:2400000,al:"eq",u:0});a.push({n:"Electricity",c:"Utilities",amt:300000*n,al:"nt",u:0},{n:"Water",c:"Utilities",amt:90000*n,al:"nt",u:0},{n:"Internet",c:"Utilities",amt:400000,al:"eq",u:0});return a};
 PID.forEach(id=>{PD[id].fin.costs=mkC(PD[id].units.length)});
-S.man.push({p:"NA-01",m:1,v:"Toko Teknik Jaya",c:"Maintenance",a:750000,d:"AC service · Cityscape"});
+S.man.push({p:"NA-01",m:1,v:"Toko Teknik Jaya",c:"Maintenance",a:750000,d:"AC service · Amarta Yudistira"});
 if(!KXM.PROPERTIES["NA-04"])KXM.addProp({pid:"NA-04",name:"Greenpark",ptype:"Studio",city:"Yogyakarta",rooms:1,occ:.48,revenue:4320000,adr:300000,opex_pct:.25,opex_limit:.3,gop_pct:.75,gop_target:.7,health:"Sehat"});
 if(!KXM.PROPERTIES["NA-05"])KXM.addProp({pid:"NA-05",name:"Mataram City (upcoming)",ptype:"Studio",city:"Mataram City, Sleman",rooms:2,occ:.05,revenue:350000,adr:350000,opex_pct:.2,opex_limit:.3,gop_pct:.8,gop_target:.7,health:"Sehat"});
 if(!KXM.PROPERTIES["NA-06"])KXM.addProp({pid:"NA-06",name:"Altuz",ptype:"Studio",city:"Yogyakarta",rooms:1,occ:.5,revenue:4000000,adr:325000,opex_pct:.2,opex_limit:.3,gop_pct:.8,gop_target:.7,health:"Sehat"});
@@ -1119,8 +1119,8 @@ settings(){const on=typeof SND!=="undefined"&&SND&&SND.on;return `<h1>Settings</
 today(){const arr=BK.filter(b=>b.s===0),dep=BK.filter(b=>b.s<0&&b.s+b.n===1);
  return `<h1>Today</h1>${tilesToday()}
  <div class="two"><div><h2>Arrivals</h2><div class="card">${arr.map(b=>guestRow(b,b.x.some(x=>x.startsWith("Early"))?"12:00 (early)":"14:00")).join("")}</div></div><div><h2>Departures</h2><div class="card">${dep.map(b=>guestRow(b,b.x.some(x=>x.startsWith("Late"))?"14:00 (late)":"12:00")).join("")}</div></div></div>
- <h2>Needs attention</h2><div class="card">${R().money?`<div class="row"><div class="rc">!</div><div class="grow"><b>${S.brand==="lelana"?"Budi Hartono unpaid":"Siska Putri unpaid"}</b><small>${S.brand==="lelana"?"11 min left · PK Camping 07":"Hold expires in 11 min · Parkside"}</small></div><button class="btn g s act" data-act="remind">Remind</button></div>`:""}
- <div class="row"><div class="rc">⌛</div><div class="grow"><b>${S.brand==="lelana"?"2 units to reset":"2 rooms to clean"}</b><small>${S.brand==="lelana"?"PK Camp 01 · Glamp 02":"Cityscape · Midtown"}</small></div><button class="btn g s act" data-p="tasks">View</button></div></div>`},
+ <h2>Needs attention</h2><div class="card">${R().money?`<div class="row"><div class="rc">!</div><div class="grow"><b>${S.brand==="lelana"?"Budi Hartono unpaid":"Siska Putri unpaid"}</b><small>${S.brand==="lelana"?"11 min left · PK Camping 07":"Hold expires in 11 min · Greenpark"}</small></div><button class="btn g s act" data-act="remind">Remind</button></div>`:""}
+ <div class="row"><div class="rc">⌛</div><div class="grow"><b>${S.brand==="lelana"?"2 units to reset":"2 rooms to clean"}</b><small>${S.brand==="lelana"?"PK Camp 01 · Glamp 02":"Amarta Yudistira · Barsa City"}</small></div><button class="btn g s act" data-p="tasks">View</button></div></div>`},
 cal(){const mo=S.calV==="month",N=mo?30:7,off=S.calOff||0,days=[...Array(N)].map((_,i)=>addD(D0,off+i)),sel=S.calSel;
  const rows=UNITS.map((u,ui)=>{let c="";for(let i=0;i<N;i++){const x=off+i,b=BK.find(b=>b.u===ui&&x>=b.s&&x<b.s+b.n),bl=BLOCK.find(b=>b.u===ui&&x>=b.s&&x<b.s+b.n),we=[0,6].includes(days[i].getDay());
   if(b){const first=x===Math.max(b.s,off),rem=Math.min(b.s+b.n,off+N)-x,nm=b.g.split(" ")[0];c+=`<td><div class="cell bkd ${sel===b.id?"cellsel":""}" data-cb="${b.id}">${first?(rem>=2?nm:nm.slice(0,3)+"."):""}</div></td>`}else if(bl)c+=`<td><div class="cell bl" data-cu="${ui},${x}"></div></td>`;else c+=`<td><div class="cell ${we?"we":""}" data-cu="${ui},${x}"></div></td>`}
@@ -1134,10 +1134,10 @@ book(){const list=BK.filter(b=>S.filt==="all"||b.st===S.filt);
  return `<h1>Bookings</h1><div class="seg" style="display:inline-flex;margin-bottom:12px">${[["all","All"],["paid","Paid"],["pending","Pending"]].map(c=>`<button class="${S.filt===c[0]?"on":""}" data-f="${c[0]}">${c[1]}</button>`).join("")}</div>
  <div class="card">${list.map(b=>{const ci=addD(D0,b.s),co=addD(D0,b.s+b.n);return `<div class="row" data-open="${b.id}" style="cursor:pointer"><div class="av">${ini(b.g)}</div><div class="grow"><b>${b.g}</b><small>${UNITS[b.u][0]} · ${fmt(ci)} – ${fmt(co)} · ${b.n} night${b.n>1?"s":""}</small></div><div class="hide-m num"><b class="mono">${rp(b.tot)}</b></div>${stP(b.st)}</div>`+(S.open===b.id?`<div class="det"><div><small>ID</small>${b.id}</div><div><small>WhatsApp</small>${b.wa}</div><div><small>Guests</small>${b.pax}</div><div><small>Total</small>${rp(b.tot)}</div><div style="grid-column:1/-1"><small>Extras</small>${b.x.length?b.x.join(" · "):"—"}</div><div style="grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap"><button class="btn s" data-act="wa">WhatsApp</button><button class="btn g s" data-act="chg">Change dates</button><button class="btn g s" data-act="refund">Refund</button></div></div>`:"")}).join("")}</div>`},
 hk(){return hkPage()},
-tasks(){const T=S.brand==="lelana"?[["Camping 01","Reset tent · checkout 11:00","Ready to clean"],["Glamping 02","Linen change · checkout 11:00","Ready to clean"],["Caravan 01","Arrival 14:00 · amenities set","In progress"],["Camping 04","Arrival 14:00 · firewood stocked","In progress"],["Fire pit area","Deep clean","Scheduled"]]:[["Cityscape","Turnover · checkout 12:00","Ready to clean"],["Midtown","Turnover · checkout 12:00","Ready to clean"],["Downtown","Arrival 14:00 · amenities set","In progress"],["Midtown","Arrival 14:00 · amenities set","In progress"],["Parkside","Deep clean","Scheduled"]];
+tasks(){const T=S.brand==="lelana"?[["Camping 01","Reset tent · checkout 11:00","Ready to clean"],["Glamping 02","Linen change · checkout 11:00","Ready to clean"],["Caravan 01","Arrival 14:00 · amenities set","In progress"],["Camping 04","Arrival 14:00 · firewood stocked","In progress"],["Fire pit area","Deep clean","Scheduled"]]:[["Amarta Yudistira","Turnover · checkout 12:00","Ready to clean"],["Barsa City","Turnover · checkout 12:00","Ready to clean"],["Taman Melati","Arrival 14:00 · amenities set","In progress"],["Barsa City","Arrival 14:00 · amenities set","In progress"],["Greenpark","Deep clean","Scheduled"]];
  S.tk=S.tk||{};return `<h1>Tasks</h1><div class="card">${T.map((t,i)=>`<div class="row"><button class="tg2 ${S.tk[i]?"on":""}" data-tk="${i}" aria-label="done"></button><div class="grow"><b>${t[0]}</b><small>${t[1]}</small></div><span class="pill ${S.tk[i]?"p-ok":t[2]==="Ready to clean"?"p-w":"p-g"}">${S.tk[i]?"Done":t[2]}</span></div>`).join("")}</div>
  <div style="margin-top:12px"><button class="btn" data-act="snap">Snap a receipt</button></div>`},
-extra(){const O=S.brand==="lelana"?[["Dewi A. · Glamping 01","Campfire kit",150000,"WhatsApp sent","ok","Camp team"],["Hendra W. · Camping 03","Private campfire dinner ×2",450000,"WhatsApp sent","ok","Dapur Desa"],["Keluarga Prasetyo · Caravan 02","Celebration decor",300000,"Awaiting vendor","w","Dekor Jogja"],["Laura Becker · Glamping 03","Snorkeling ×2",150000,"Confirmed","ok","Nelayan Gunungkidul"],["Michael Tan · Camping 02","Movie night",250000,"In progress","t","Camp team"]]:[["Dewi Anggraini · Downtown","Breakfast in bed ×2",80000,"WhatsApp sent","ok","Dapur Mbok Sri"],["Hendra Wijaya · Cityscape","Spa in room ×2",250000,"WhatsApp sent","ok","Griya Pijat Lestari"],["Keluarga Prasetyo · Cityscape","Celebration decoration",200000,"Awaiting vendor","w","Bunga & Balon Jogja"],["Laura Becker · Midtown","Motorbike rental ×2",150000,"Confirmed","ok","Rental Mas Joko"],["Michael Tan · Midtown","Express laundry",50000,"In progress","t","Laundry Kilat"]];
+extra(){const O=S.brand==="lelana"?[["Dewi A. · Glamping 01","Campfire kit",150000,"WhatsApp sent","ok","Camp team"],["Hendra W. · Camping 03","Private campfire dinner ×2",450000,"WhatsApp sent","ok","Dapur Desa"],["Keluarga Prasetyo · Caravan 02","Celebration decor",300000,"Awaiting vendor","w","Dekor Jogja"],["Laura Becker · Glamping 03","Snorkeling ×2",150000,"Confirmed","ok","Nelayan Gunungkidul"],["Michael Tan · Camping 02","Movie night",250000,"In progress","t","Camp team"]]:[["Dewi Anggraini · Taman Melati","Breakfast in bed ×2",80000,"WhatsApp sent","ok","Dapur Mbok Sri"],["Hendra Wijaya · Amarta Yudistira","Spa in room ×2",250000,"WhatsApp sent","ok","Griya Pijat Lestari"],["Keluarga Prasetyo · Amarta Yudistira","Celebration decoration",200000,"Awaiting vendor","w","Bunga & Balon Jogja"],["Laura Becker · Barsa City","Motorbike rental ×2",150000,"Confirmed","ok","Rental Mas Joko"],["Michael Tan · Barsa City","Express laundry",50000,"In progress","t","Laundry Kilat"]];
  return `<h1>Extras</h1><div class="card">${O.map(o=>`<div class="row"><div class="rc">★</div><div class="grow"><b>${o[1]}</b><small>${o[0]} · ${o[5]}</small></div>${R().money?`<div class="hide-m num"><b class="mono">${rp(o[2])}</b></div>`:""}<span class="pill p-${o[4]}">${o[3]}</span></div>`).join("")}</div>`},
 fin(){const pid=FP(),mi=S.fm,f=finSel(pid,mi),L=(a,b,c)=>`<div class="l ${c||"i"}"><span>${a}</span><span>${b}</span></div>`;
  return `<h1>Finance</h1>${finBar(pid,mi,true)}
@@ -1183,7 +1183,7 @@ engine(rv){const pid=S.ep&&(S.ep==="all"||PD[S.ep])?S.ep:"all",f=finSel(pid,1),i
   B=top.map(b=>{const c=(SRCK.find(s=>s[1]===b[0])||[0,0,"#4BA3F5"])[2];return `<div class="bar"><div class="nm">${b[0]}</div><div class="tr"><div class="fi" style="width:${Math.round(b[1]/tot*100)}%;background:${c}"></div></div><div class="v">${M0(b[1])}</div></div>`}).join("");
   const us=UNITS.filter(u=>ids.includes(u[3])),avg=us.length?us.reduce((a,u)=>a+u[2],0)/us.length:0;
   G=[[BK.filter(b=>b.s===0&&ids.includes(UNITS[b.u][3])).length,"Today"],[M0(avg).replace("Rp ","Rp"),"Avg rate"],[top[0]?top[0][0].replace(" site",""):"—","Top"],[us.length,"Units"]];
-  RC=[["Pricing","High",q.t.replace("Raise Fri–Sat rates +8% for Cityscape over the next 3 weekends.","Raise Fri–Sat rates 8% for Cityscape."),"+4–7% revenue","price"],["Distribution","Medium","WhatsApp converts fastest. Add a WhatsApp button to every unit page.","+3–5% revenue"],["Inventory","Low",(S.brand==="lelana"?"Camping 05 and 06 at Pakem are idle 3 nights next week. Offer the Digital Detox deal.":"Midtown and Urban View are idle 3 nights next week. Offer a 2-night bundle."),"+2–4% occupancy"]];
+  RC=[["Pricing","High",q.t.replace("Raise Fri–Sat rates +8% for Amarta Yudistira over the next 3 weekends.","Raise Fri–Sat rates 8% for Amarta Yudistira."),"+4–7% revenue","price"],["Distribution","Medium","WhatsApp converts fastest. Add a WhatsApp button to every unit page.","+3–5% revenue"],["Inventory","Low",(S.brand==="lelana"?"Camping 05 and 06 at Pakem are idle 3 nights next week. Offer the Digital Detox deal.":"Barsa City and Mataram City are idle 3 nights next week. Offer a 2-night bundle."),"+2–4% occupancy"]];
  }else{const ex=f.ext.slice().sort((a,b)=>b.o-a.o),mx=ex[0]?ex[0].o||1:1,C=["#F59E0B","#4BA3F5","#00C8E0","#A78BFA","#10B981"],oc=ex.reduce((a,e)=>a+e.o,0),er=ex.reduce((a,e)=>a+e.rev,0);
   B=ex.slice(0,5).map((e,i)=>`<div class="bar"><div class="nm">${e.n.split(" ")[0]}</div><div class="tr"><div class="fi" style="width:${Math.round(e.o/mx*100)}%;background:${C[i%5]}"></div></div><div class="v">${e.o} orders</div></div>`).join("");
   G=[[oc,"Orders"],[oc?M0(er/oc).replace("Rp ","Rp"):"—","Avg order"],[ex[0]?ex[0].n.split(" ")[0]:"—","Top"],[BK.filter(b=>b.s<=0&&b.s+b.n>0&&ids.includes(UNITS[b.u][3])).length,"In-house"]];
@@ -1580,6 +1580,11 @@ sb.auth.onAuthStateChange(function(ev){if(ev==="PASSWORD_RECOVERY"){setMode("new
 if(/type=recovery/.test(location.hash)){setMode("newpw");showLogin()}else sb.auth.getSession().then(function(r){if(r.data&&r.data.session)gate();else showLogin()});
 
 /* ---------- load ---------- */
+var BMAP={"Downtown":"Taman Melati","Midtown":"Barsa City","Cityscape":"Amarta Yudistira","Parkside":"Greenpark","Highrise":"Altuz","Urban View":"Mataram City"};
+function normU(x){if(!x||typeof x!=="object")return x;if(Array.isArray(x)){x.forEach(normU);return x}
+ if(x.slug&&x.name&&BMAP[x.name])x.name=BMAP[x.name];
+ if(x.nites_units&&x.nites_units.name&&BMAP[x.nites_units.name])x.nites_units.name=BMAP[x.nites_units.name];
+ if(x.nites_bookings)normU(x.nites_bookings);return x}
 function load(silent){
  if(LOADING)return;LOADING=true;
  Promise.all([
@@ -1591,7 +1596,7 @@ function load(silent){
   LOADING=false;
   var bad=r.slice(0,3).find(function(x){return x.error});
   if(bad){if(/JWT|permission|denied|401|403/i.test(bad.error.message||"")){showLogin("This account has no access.");return}toast("Could not load data");return}
-  RAW.bks=r[0].data||[];RAW.items=r[1].data||[];RAW.hk=r[2].data||[];RAW.act=(r[3]&&r[3].data)||[];
+  RAW.bks=normU(r[0].data||[]);RAW.items=normU(r[1].data||[]);RAW.hk=normU(r[2].data||[]);RAW.act=(r[3]&&r[3].data)||[];
   try{watch()}catch(e){console.error(e)}
   apply(silent)
  }).catch(function(){LOADING=false;toast("Connection problem")})
@@ -1674,7 +1679,7 @@ function priceLoad(){
  ]).then(function(r){
   PRICE.err=(r[0].error||r[1].error||r[2].error||r[3].error||r[4].error)?"Gagal memuat data harga":"";
   PRICE.s=r[0].data||{weekend_pct:25,peak_pct:60,los_tiers:[],early_bird_days:30,early_bird_pct:5,last_minute_days:2,last_minute_pct:10,round_to:0};
-  PRICE.units=r[1].data||[];PRICE.peaks=r[2].data||[];PRICE.lows=r[3].data||[];PRICE.ovs=r[4].data||[];
+  PRICE.units=normU(r[1].data||[]);PRICE.peaks=r[2].data||[];PRICE.lows=r[3].data||[];PRICE.ovs=r[4].data||[];
   if(!PRICE.ouSel&&PRICE.units[0])PRICE.ouSel=PRICE.units[0].id;
   PRICE.loaded=true;PRICE.busy=false;
   return fetch(SB_URL+"/functions/v1/nites-quote",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({from:ymd(0),to:ymd(14)})}).then(function(x){return x.ok?x.json():null}).catch(function(){return null});
@@ -1695,7 +1700,7 @@ PG.price=function(){
  tiers.map(function(t,i){return '<div class="row"><div class="grow"><b>Diskon menginap panjang '+(i+1)+'</b><small>Kosongkan untuk menonaktifkan</small></div>'+'<input class="sel" type="number" min="1" data-hg-los="'+i+'" data-f="min" value="'+t.min+'" style="width:60px;text-align:right"><span>malam atau lebih, diskon</span><input class="sel" type="number" min="0" data-hg-los="'+i+'" data-f="pct" value="'+t.pct+'" style="width:60px;text-align:right"><span>%</span></div>'}).join("")+
  '<div class="row"><div class="grow"><b>Menginap bulanan</b><small>Mulai dari sekian malam, deposit dibayar terpisah (Rp)</small></div>'+inp("monthly_min_nights",s.monthly_min_nights==null?28:s.monthly_min_nights,60)+'<span>malam, deposit</span>'+inp("monthly_deposit",s.monthly_deposit==null?1000000:s.monthly_deposit,100)+'</div>'+
  '<div class="row"><div class="grow"><b>Pembulatan harga</b><small>Mati secara bawaan</small></div><select class="sel" data-hg="round_to">'+[[0,"Tanpa pembulatan"],[1000,"Ke Rp1.000"],[5000,"Ke Rp5.000"],[10000,"Ke Rp10.000"]].map(function(o){return '<option value="'+o[0]+'"'+(+s.round_to===o[0]?" selected":"")+'>'+o[1]+'</option>'}).join("")+'</select></div></div>';
- h+='<div class="card"><b>Harga dasar per unit</b><small style="display:block;margin:4px 0 10px">Dasar adalah harga malam biasa. Terendah dan tertinggi adalah pagar pengaman. Harga bulanan berlaku untuk menginap 28 sampai 30 malam, tidak ikut aturan diskon dan weekend, hanya peak yang tetap naik. Kosongkan untuk menonaktifkan bulanan di unit itu.</small>'+PRICE.units.map(function(u){return '<div class="row"><div class="grow"><b>'+esc(u.name)+'</b><small>'+esc(u.building||"")+(u.status!=="active"?" · belum dibuka":"")+'</small></div><label><small>Dasar</small><br>'+'<input class="sel" type="number" min="0" data-hg-u="'+u.id+'" data-f="price_per_night" value="'+u.price_per_night+'" style="width:96px;text-align:right"></label> <label><small>Terendah</small><br><input class="sel" type="number" min="0" data-hg-u="'+u.id+'" data-f="price_floor" value="'+(u.price_floor||"")+'" style="width:96px;text-align:right"></label> <label><small>Tertinggi</small><br><input class="sel" type="number" min="0" data-hg-u="'+u.id+'" data-f="price_cap" value="'+(u.price_cap||"")+'" style="width:96px;text-align:right"></label> <label><small>Bulanan (30 malam)</small><br><input class="sel" type="number" min="0" data-hg-u="'+u.id+'" data-f="price_monthly" value="'+(u.price_monthly||"")+'" placeholder="kosong = nonaktif" style="width:120px;text-align:right"></label></div>'}).join("")+'</div>';
+ h+='<div class="card"><b>Harga dasar per unit</b><small style="display:block;margin:4px 0 10px">Dasar adalah harga malam biasa. Terendah dan tertinggi adalah pagar pengaman. Harga bulanan berlaku untuk menginap 28 sampai 30 malam, tidak ikut aturan diskon dan weekend, hanya peak yang tetap naik. Kosongkan untuk menonaktifkan bulanan di unit itu.</small>'+PRICE.units.map(function(u){return '<div class="row"><div class="grow"><b>'+esc(u.name)+'</b><small>'+(u.status!=="active"?"Belum dibuka":"Aktif")+'</small></div><label><small>Dasar</small><br>'+'<input class="sel" type="number" min="0" data-hg-u="'+u.id+'" data-f="price_per_night" value="'+u.price_per_night+'" style="width:96px;text-align:right"></label> <label><small>Terendah</small><br><input class="sel" type="number" min="0" data-hg-u="'+u.id+'" data-f="price_floor" value="'+(u.price_floor||"")+'" style="width:96px;text-align:right"></label> <label><small>Tertinggi</small><br><input class="sel" type="number" min="0" data-hg-u="'+u.id+'" data-f="price_cap" value="'+(u.price_cap||"")+'" style="width:96px;text-align:right"></label> <label><small>Bulanan (30 malam)</small><br><input class="sel" type="number" min="0" data-hg-u="'+u.id+'" data-f="price_monthly" value="'+(u.price_monthly||"")+'" placeholder="kosong = nonaktif" style="width:120px;text-align:right"></label></div>'}).join("")+'</div>';
  h+='<div class="card"><b>Peak dan libur</b><small style="display:block;margin:4px 0 10px">Persen kosong berarti pakai angka umum.</small>'+
   (PRICE.peaks.map(function(p){return '<div class="row"><div class="grow"><b>'+esc(p.label||"Peak")+'</b><small>'+p.start_date+' sampai '+p.end_date+(p.pct!=null?" · +"+p.pct+"%":"")+'</small></div><button class="btn" data-hg-del="nites_peak_dates:'+p.id+'">Hapus</button></div>'}).join("")||'<div class="row"><small>Belum ada</small></div>')+
   '<div class="row" style="flex-wrap:wrap;gap:6px"><input class="sel" type="date" id="hg-pk-s"><input class="sel" type="date" id="hg-pk-e"><input class="sel" id="hg-pk-l" placeholder="Nama (mis. Lebaran)" style="width:150px"><input class="sel" type="number" id="hg-pk-p" placeholder="%" style="width:64px"><button class="btn" data-hg-add="peak">Tambah</button></div></div>';
@@ -1740,7 +1745,7 @@ var CAL={loaded:false,busy:false,units:{},days:{}};
 ".kcw{overflow:auto}.kcg{display:grid;min-width:max-content}.kcg.m{min-width:1480px}.kcg.w{min-width:640px}"+
 ".kcc{border-left:1px solid var(--ln);border-top:1px solid var(--ln);height:52px;position:relative}"+
 ".kcu{position:sticky;left:0;z-index:4;background:var(--card);border-left:0;padding:0 14px;display:flex;align-items:center;font-weight:600;font-size:13px}"+
-".kcu.off{color:var(--mut);font-weight:500}"+
+".kcu.off{color:var(--mut);font-weight:500}.kcu{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}"+
 ".kcm{height:28px;padding:7px 10px;font:600 10.5px 'DM Mono',monospace;letter-spacing:.08em;color:var(--dim);border-top:0;white-space:nowrap}"+
 ".kch{height:46px;border-top:0;text-align:center;padding-top:6px}.kch .dn{font:500 9.5px 'DM Mono',monospace;color:var(--mut);text-transform:uppercase}.kch .dd{font-size:14px;font-weight:600;margin-top:1px}"+
 ".kcc.we{background:var(--card2)}.kcc.td .dd{background:var(--teal);color:#04101c;border-radius:50%;width:24px;height:24px;display:inline-grid;place-items:center}"+
@@ -1755,7 +1760,7 @@ function calLoad(){
  Promise.all([sb.from("nites_units").select("id,slug,name,status"),
   fetch(SB_URL+"/functions/v1/nites-quote",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({from:ymd(0),to:ymd(75)})}).then(function(r){return r.ok?r.json():null}).catch(function(){return null})
  ]).then(function(r){
-  (r[0].data||[]).forEach(function(u){CAL.units[u.name]={id:u.id,slug:u.slug,st:u.status}});
+  normU(r[0].data||[]).forEach(function(u){CAL.units[u.name]={id:u.id,slug:u.slug,st:u.status}});
   ((r[1]||{}).units||[]).forEach(function(u){CAL.days[u.slug]=u.days});
   CAL.loaded=true;CAL.busy=false;if(S.page==="cal")render()
  }).catch(function(){CAL.loaded=true;CAL.busy=false});
@@ -1821,7 +1826,7 @@ PG.cal=function(){
 document.addEventListener("click",function(e){
  var t=e.target;if(!t||!t.closest)return;
  if(t.closest("[data-cb]")){S.calCell="";return}
- var c=t.closest("[data-cc]");if(c){S.calSel="";S.calCell=S.calCell===c.getAttribute("data-cc")?"":c.getAttribute("data-cc");render();return}
+ var c=t.closest("[data-cc]");if(c){S.calSel="";S.calCell=S.calCell===c.getAttribute("data-cc")?"":c.getAttribute("data-cc");render();setTimeout(function(){var f=document.querySelector("[data-bkgo]");if(f&&f.scrollIntoView)f.scrollIntoView({block:"center",behavior:"smooth"})},60);return}
 },true);
 
 /* ---------- actions ---------- */

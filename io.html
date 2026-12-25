@@ -230,7 +230,7 @@ canvas{display:block;width:100%}
 .bsm{background:var(--card);border:1px solid var(--bd);border-radius:12px;margin:-4px 0 10px;padding:4px}.bsm .nav{width:100%}
 
 /* ===== io additions (OS tokens only) ===== */
-h1{font-size:1.05rem;letter-spacing:0}.sub{font-size:12.5px;margin:0 0 14px}
+.sub{font-size:12.5px;margin:0 0 14px}
 button,select,input,textarea{font:inherit;color:inherit}
 input:not([type=checkbox]):not([type=range]),select.f,textarea{background:var(--card2);border:1px solid var(--bd);border-radius:var(--r);padding:10px 12px;color:var(--tx);font:500 13px Inter,sans-serif;width:100%;min-width:0;outline:0}
 input:focus,select.f:focus{border-color:var(--acc)}
@@ -293,7 +293,7 @@ td.r,th.r{text-align:right}td,th{padding:8px 6px}
 <div class="sh" id="sh"></div>
 <div id="layer"></div>
 <script>
-var UNITS_BY_BRAND={nites:["Midtown","Parkside","Highrise","Downtown","Cityscape","Urban View"],lelana:["Pakem","Pok Tunggal"]};
+var UNITS_BY_BRAND={nites:["Barsa City","Greenpark","Altuz","Taman Melati","Amarta Yudistira","Mataram City"],lelana:["Pakem","Pok Tunggal"]};
 var BR_NAME={nites:"Nites.at",lelana:"Lel\u00e3na"};
 var UB={};Object.keys(UNITS_BY_BRAND).forEach(function(b){UNITS_BY_BRAND[b].forEach(function(u){UB[u]=b})});
 var CATS={id:["Linen & Bedding","Perabot & Elektronik","Amenities","Kebersihan","Laundry","Utilitas","Cetak & Promosi","Lainnya"],en:["Linen & Bedding","Furniture & Electronics","Amenities","Cleaning","Laundry","Utilities","Print & Promo","Other"]};
@@ -331,7 +331,7 @@ set_admins:"Admin",inv_email:"Email admin baru",inv_send:"Kirim undangan",inv_ok
  s3:"3. Bagi ke unit / kamar",s3s:"Pilih unit, lalu atur jumlah tiap barang. Sisa yang belum dibagi tetap di Gudang.",all_units:"Semua unit Nites.at",split:"Pembagian",pct_sum:"Jumlah persen",
  s3n:"Barang yang ditandai masuk stok otomatis masuk ke halaman Stok (lokasi: Gudang) dan bisa dipindah ke unit.",save:"Simpan nota",save_h:"Boleh juga disimpan tanpa unit dan dibagi nanti.",
  saved:"Nota tersimpan dan stok ikut diperbarui",min1:"Isi minimal satu barang",
- item:"Barang",total:"Total",in_stock:"masuk stok",alloc_to:"Dibagi ke unit",not_alloc:"Belum dibagi",sugg:"Saran: Downtown (nama pelanggan di nota \"Apartment melati\")",quick_h:"Ketuk satu untuk membagi 100% ke unit itu.",
+ item:"Barang",total:"Total",in_stock:"masuk stok",alloc_to:"Dibagi ke unit",not_alloc:"Belum dibagi",sugg:"Saran: Taman Melati (nama pelanggan di nota \"Apartment melati\")",quick_h:"Ketuk satu untuk membagi 100% ke unit itu.",
  diffmsg:function(a,b,d){return"Total hitungan "+a+" vs total di rekap "+b+". Selisih "+d+". Cek ulang jumlah barang atau harganya."},
  mv_to:"Pindah ke unit",mv_q:"Jumlah",mv_do:"Pindahkan",mv_over:"Jumlah melebihi stok Gudang",moved:function(q,n,u){return q+" "+n+" dipindah ke "+u},
  nav_home:"Beranda",nav_hist:"Riwayat",nav_add:"Tambah",nav_stok:"Stok",nav_addfull:"Tambah nota",g_work:"Kerja",g_brand:"Brand",by:"oleh Komplex",
@@ -368,7 +368,7 @@ set_admins:"Admins",inv_email:"New admin email",inv_send:"Send invite",inv_ok:"I
  s3:"3. Assign to units / rooms",s3s:"Pick units, then set the quantity of each item. Anything left over stays in the Warehouse.",all_units:"All Nites.at units",split:"Split",pct_sum:"Percent total",
  s3n:"Items marked for stock go to the Stock page automatically (location: Warehouse) and can be moved to units.",save:"Save receipt",save_h:"You can also save without units and assign later.",
  saved:"Receipt saved and stock updated",min1:"Add at least one item",
- item:"Item",total:"Total",in_stock:"goes to stock",alloc_to:"Assigned to",not_alloc:"Not assigned",sugg:"Suggestion: Downtown (customer name on the receipt reads \"Apartment melati\")",quick_h:"Tap one to assign 100% to that unit.",
+ item:"Item",total:"Total",in_stock:"goes to stock",alloc_to:"Assigned to",not_alloc:"Not assigned",sugg:"Suggestion: Taman Melati (customer name on the receipt reads \"Apartment melati\")",quick_h:"Tap one to assign 100% to that unit.",
  diffmsg:function(a,b,d){return"Calculated total "+a+" vs total in the recap "+b+". Difference "+d+". Please re-check quantities or prices."},
  mv_to:"Move to unit",mv_q:"Quantity",mv_do:"Move",mv_over:"More than the Warehouse has",moved:function(q,n,u){return q+" "+n+" moved to "+u},
  nav_home:"Home",nav_hist:"History",nav_add:"Add",nav_stok:"Stock",nav_addfull:"Add receipt",g_work:"Work",g_brand:"Brand",by:"by Komplex",
@@ -389,15 +389,15 @@ var EXP=[
 {id:7,date:"2026-12-20",vendor:"Laundry Biru (guest & linen)",pay:"Tunai",stated:261000,items:[I("Cuci handuk",22,2000,4,"biaya"),I("Cuci bedcover",9,20000,4,"biaya"),I("Cuci sarung bantal",16,1000,4,"biaya"),I("Cuci sprei",7,3000,4,"biaya")],alloc:[]},
 {id:8,date:"2026-12-19",vendor:"Lotte Mart",pay:"Transfer",stated:1367600,items:[I("Lune kettle",3,99000,1,"aset"),I("Tempat sampah",6,34500,1,"aset"),I("Gelas mug",12,13600,1,"aset"),I("Hanger (pak)",4,19500,1,"aset"),I("Lampu 12 watt (pak)",2,85800,1,"aset"),I("Lampu 7 watt (pak)",1,65500,1,"aset"),I("Swan pengharum toilet",3,22600,2,"habis"),I("Plastik sampah roll 60x48",1,75000,3,"habis"),I("Tisu wajah",3,47800,2,"habis"),I("Tisu toilet gulung",1,99100,2,"habis")],alloc:[],warn:"Lampu 7 watt di rekap tertulis x65.600 tapi hasilnya 65.500. Total rekap cocok dengan 65.500."},
 {id:9,date:"2026-12-21",vendor:"SuperIndo",pay:"Tunai",stated:null,items:[I("Air mineral botol kecil",10,2690,2,"habis"),I("Sabun mandi",3,34395,2,"habis")],alloc:[]},
-{id:10,date:"2026-12-22",vendor:"Wifi & listrik Taman Melati",pay:"Transfer",stated:null,items:[I("Wifi lantai 9 Taman Melati",1,1400000,5,"biaya"),I("Token listrik",1,200000,5,"biaya")],alloc:[{u:"Downtown",pct:100}]},
+{id:10,date:"2026-12-22",vendor:"Wifi & listrik Taman Melati",pay:"Transfer",stated:null,items:[I("Wifi lantai 9 Taman Melati",1,1400000,5,"biaya"),I("Token listrik",1,200000,5,"biaya")],alloc:[{u:"Taman Melati",pct:100}]},
 {id:11,date:"2026-12-22",vendor:"Owin Kaliurang",pay:"Non-tunai",stated:132000,items:[I("Body foam (liter)",2,30000,2,"habis"),I("Shampoo (liter)",2,32000,2,"habis"),I("Botol 1L",4,2000,2,"habis")],alloc:[]},
 {id:12,date:"2026-12-22",vendor:"Azko Pakuwon Mall",pay:"Mandiri Livin QR",stated:623800,items:[I("Squeegee",1,32900,3,"aset"),I("Twist flat mop refill",1,59900,3,"habis"),I("2 in 1 floor scrubber",1,149900,3,"aset"),I("Broom with dustpan",1,119900,3,"aset"),I("Microfiber cloth (5)",1,59900,3,"habis"),I("Spatula tong",1,24900,3,"aset"),I("Folded brush",1,24900,3,"aset"),I("Fold flat mop",1,159900,3,"aset"),I("Bathroom cleaner Mr Muscle",1,28900,3,"habis"),I("Pledge liquid pump",1,33900,3,"habis"),I("Clear glass Mr Muscle",1,16900,3,"habis"),I("Shopping bag Azko",1,19900,3,"biaya"),I("Potongan harga",1,-108000,3,"biaya")],alloc:[],warn:"Item dibaca dari foto nota. Cek lagi sebelum disimpan permanen."},
 {id:13,date:"2026-12-23",vendor:"Ngeprint",pay:"QRIS",stated:41000,items:[I("Cetak sticker A3+",2,13000,6,"biaya"),I("Cetak Ac/Ivory 230",2,5000,6,"biaya"),I("Jasa potong",1,5000,6,"biaya")],alloc:[]},
-{id:14,date:"2026-12-23",vendor:"LaundryON Lempongsari",pay:"Tunai",stated:57000,items:[I("Bed cover M",1,20000,4,"biaya"),I("Cuci handuk",2,4000,4,"biaya"),I("Cuci seprai 1 set",1,15000,4,"biaya"),I("Cuci seprai gabung",2,7000,4,"biaya")],alloc:[],hint:"Downtown"}
+{id:14,date:"2026-12-23",vendor:"LaundryON Lempongsari",pay:"Tunai",stated:57000,items:[I("Bed cover M",1,20000,4,"biaya"),I("Cuci handuk",2,4000,4,"biaya"),I("Cuci seprai 1 set",1,15000,4,"biaya"),I("Cuci seprai gabung",2,7000,4,"biaya")],alloc:[],hint:"Taman Melati"}
 ];
 var nextId=15;
 var S={cf:"all",tm:"cum",sl:0,railOff:false,role:"owner",lang:"id",theme:"dark",brand:"nites",tab:"home",step:1,f:null,modal:null,toast:null,menu:false,bs:false,stockMove:{}};
-var UST={Midtown:"on",Parkside:"on",Highrise:"on"},ARCH={},INC=[],TASKS=[],USAGE=[],INVITED=[],tkId=1,incId=1;
+var UST={"Barsa City":"on","Greenpark":"on","Altuz":"on"},ARCH={},INC=[],TASKS=[],USAGE=[],INVITED=[],tkId=1,incId=1;
 S.out=false;S.cm={y:2026,m:11};S.sub="";S.vf=null;S.doc=null;S.stab="gen";S.tkf="open";S.hv="out";S.sf="all";S.nu={name:"",brand:"nites"};S.inv="";S.inf=null;S.tfm=null;S.um=null;
 TASKS.push({id:tkId++,title:"Konfirmasi total nota DIY 19 Des ke toko (selisih Rp53.500)",unit:"",due:"2026-12-26",type:"lain",status:"todo",subs:[{t:"Hubungi toko DIY",done:false},{t:"Cek ulang struk fisik",done:false}],src:"man"});
 EXP.forEach(function(e){if(e.id===8)e.warnK="warn_lotte";if(e.id===12)e.warnK="warn_azko"});
@@ -407,7 +407,7 @@ function dl(d){var a=d.split("-");return +a[2]+" "+MON[S.lang][+a[1]-1]}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function diff(e){return e.stated==null?0:tot(e)-e.stated}
 EXP.forEach(function(e){e.brand="nites";e.items.forEach(function(it){it.alloc=[]})});
-EXP.filter(function(e){return e.id===10})[0].items.forEach(function(it){it.alloc=[{u:"Downtown",q:it.q}]});
+EXP.filter(function(e){return e.id===10})[0].items.forEach(function(it){it.alloc=[{u:"Taman Melati",q:it.q}]});
 function astat(e){var tq=0,aq=0;e.items.forEach(function(it){tq+=Math.abs(it.q);(it.alloc||[]).forEach(function(a){aq+=a.q})});return aq<=0?"none":(aq>=tq-0.001?"full":"part")}
 function allocated(e){return astat(e)!=="none"}
 function isFull(e){return astat(e)==="full"}
@@ -749,7 +749,7 @@ function taskModal(){
   return'<div class="modal" data-close="1"><div class="sheet"><div class="between"><h1 style="margin:0;font-size:1.15rem">'+t("hub_task")+'</h1><button class="x" data-close="1">&times;</button></div><label>'+t("task_title")+'</label><input data-tf="title" value="'+esc(f.title)+'" placeholder="'+t("task_ph")+'"><label>'+t("task_type")+'</label><select class="f" data-tf="type">'+Object.keys(t("tt")).map(function(k){return'<option value="'+k+'"'+(f.type===k?" selected":"")+'>'+t("tt")[k]+'</option>'}).join("")+'</select><label>'+t("task_unit")+'</label><select class="f" data-tf="unit"><option value="">'+t("unit_none")+'</option>'+unitOpts(f.unit)+'</select><label>'+t("task_due")+'</label><input type="date" data-tf="due" value="'+f.due+'"><div style="margin-top:14px"><button class="btn" data-tksave="1">'+t("save_task")+'</button></div></div></div>'}
 /* ===== io v10: pages ===== */
 var TODAY="2026-12-24";
-var BK=[{u:"Parkside",i:"2026-12-23",o:"2026-12-24",st:"expired"},{u:"Midtown",i:"2027-01-02",o:"2027-01-03",st:"cancelled"},{u:"Midtown",i:"2027-01-04",o:"2027-01-05",st:"cancelled"},{u:"Midtown",i:"2027-06-01",o:"2027-06-02",st:"cancelled"}];
+var BK=[{u:"Greenpark",i:"2026-12-23",o:"2026-12-24",st:"expired"},{u:"Barsa City",i:"2027-01-02",o:"2027-01-03",st:"cancelled"},{u:"Barsa City",i:"2027-01-04",o:"2027-01-05",st:"cancelled"},{u:"Barsa City",i:"2027-06-01",o:"2027-06-02",st:"cancelled"}];
 var BKACT={pending_payment:1,paid:1,checked_in:1,completed:1};
 var VENDORS=[];
 var LANES=[["todo","lane_todo"],["progress","lane_prog"],["done","lane_done"]];
