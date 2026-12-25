@@ -292,6 +292,7 @@ td.r,th.r{text-align:right}td,th{padding:8px 6px}
 <body>
 <div class="sh" id="sh"></div>
 <div id="layer"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script>
 var UNITS_BY_BRAND={nites:["Barsa City","Greenpark","Altuz","Taman Melati","Amarta","Mataram City"],lelana:["Pakem","Pok Tunggal"]};
 var BR_NAME={nites:"Nites.at",lelana:"Lel\u00e3na"};
@@ -319,7 +320,7 @@ set_admins:"Admin",inv_email:"Email admin baru",inv_send:"Kirim undangan",inv_ok
  mo:"Desember 2026",income:"Pemasukan",income_s:"otomatis dari booking dibayar",spend:"Pengeluaran",nrc:function(n){return n+" nota"},net:"Selisih",net_s:"belum ada booking terbayar",chk:"Perlu dicek",chk_s:function(a,b){return a+" belum dibagi, "+b+" selisih"},
  bycat:"Pengeluaran per kategori",byunit:"Per unit",unassigned:"Tanpa unit",attn:"Yang perlu perhatian",
  o_alloc:function(n,v){return n+" nota senilai "+v+" belum punya unit"},o_diff:function(n){return n+" nota: total hitungan tidak sama dengan total di rekap"},
- owner_note:"Di versi asli, angka ini otomatis dan bisa difilter per bulan. Pemasukan menarik langsung dari booking yang sudah dibayar lewat DOKU.",
+ owner_note:"Pemasukan booking terbaca otomatis dari Komplex OS: hanya booking lunas yang nominalnya sudah terisi.",
  hist:"Riwayat nota",hist_s:function(n,v){return n+" nota \u00b7 total "+v},empty:"Belum ada nota untuk brand ini.",
  stock:"Stok barang",stock_s:"Semua barang dari nota yang ditandai aset atau habis pakai.",assets:"Aset & perabot",cons:"Habis pakai",low:function(m){return"menipis (min "+m+")"},
  stock_note:"Ketuk barang untuk memindahkannya dari Gudang ke unit.",wh:"Gudang",
@@ -356,7 +357,7 @@ set_admins:"Admins",inv_email:"New admin email",inv_send:"Send invite",inv_ok:"I
  mo:"December 2026",income:"Income",income_s:"automatic from paid bookings",spend:"Expenses",nrc:function(n){return n+" receipts"},net:"Net",net_s:"no paid bookings yet",chk:"Needs checking",chk_s:function(a,b){return a+" unassigned, "+b+" mismatch"},
  bycat:"Expenses by category",byunit:"By unit",unassigned:"No unit",attn:"Needs attention",
  o_alloc:function(n,v){return n+" receipts worth "+v+" have no unit yet"},o_diff:function(n){return n+" receipt(s): calculated total differs from the total in the recap"},
- owner_note:"In the live version these numbers are automatic and can be filtered by month. Income pulls straight from bookings paid through DOKU.",
+ owner_note:"Booking income is read automatically from Komplex OS: only paid bookings with an amount filled in.",
  hist:"Receipt history",hist_s:function(n,v){return n+" receipts \u00b7 total "+v},empty:"No receipts for this brand yet.",
  stock:"Stock",stock_s:"Everything from receipts marked as asset or consumable.",assets:"Assets & furniture",cons:"Consumables",low:function(m){return"low (min "+m+")"},
  stock_note:"Tap an item to move it from the Warehouse to a unit.",wh:"Warehouse",
@@ -398,7 +399,7 @@ var EXP=[
 var nextId=15;
 var S={cf:"all",tm:"cum",sl:0,railOff:false,role:"owner",lang:"id",theme:"dark",brand:"nites",tab:"home",step:1,f:null,modal:null,toast:null,menu:false,bs:false,stockMove:{}};
 var UST={"Barsa City":"on","Greenpark":"on","Altuz":"on"},ARCH={},INC=[],TASKS=[],USAGE=[],INVITED=[],tkId=1,incId=1;
-S.out=false;S.cm={y:2026,m:11};S.sub="";S.vf=null;S.doc=null;S.stab="gen";S.tkf="open";S.hv="out";S.sf="all";S.nu={name:"",brand:"nites"};S.inv="";S.inf=null;S.tfm=null;S.um=null;
+S.out=true;S.cm={y:2026,m:11};S.sub="";S.vf=null;S.doc=null;S.stab="gen";S.tkf="open";S.hv="out";S.sf="all";S.nu={name:"",brand:"nites"};S.inv="";S.inf=null;S.tfm=null;S.um=null;
 TASKS.push({id:tkId++,title:"Konfirmasi total nota DIY 19 Des ke toko (selisih Rp53.500)",unit:"",due:"2026-12-26",type:"lain",status:"todo",subs:[{t:"Hubungi toko DIY",done:false},{t:"Cek ulang struk fisik",done:false}],src:"man"});
 EXP.forEach(function(e){if(e.id===8)e.warnK="warn_lotte";if(e.id===12)e.warnK="warn_azko"});
 function tot(e){return e.items.reduce(function(a,i){return a+i.q*i.p},0)}
@@ -686,7 +687,7 @@ function doExport(fmt,kind){
   if(fmt==="pdf"){S.doc={t:"rpt",kind:kind};render();return}
   var b=xlsx(d.sheets),a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="Komplex-IO-"+kind+"-"+TODAY+".xlsx";document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},1500);toast(t("exp_done"))}
 function plStmt(compact){
-  var R=rowsFor(S.brand),IN=incFor(S.brand),inc=IN.reduce(function(a,i){return a+i.amt},0),os=0,rev=inc+os,cm={},ex=0;
+  var R=rowsFor(S.brand),IN=incFor(S.brand),inc=IN.filter(function(i){return i.src!=="os"}).reduce(function(a,i){return a+i.amt},0),os=IN.filter(function(i){return i.src==="os"}).reduce(function(a,i){return a+i.amt},0),rev=inc+os,cm={},ex=0;
   R.forEach(function(r){cm[r.it.c]=(cm[r.it.c]||0)+r.v;ex+=r.v});
   var net=rev-ex,row=function(l,v,o){o=o||{};if(compact&&o.sm&&!o.b){l+=' <span style="color:var(--mut);font-size:11px">'+o.sm+'</span>';o.sm=""}return'<div class="row nc" style="'+(compact?"padding:7px 0;":"")+(o.top?"border-top:1px solid var(--bd);":"")+'"><div class="grow" style="'+(o.ind?"padding-left:14px;color:var(--dim)":"")+'">'+(o.b?'<b>'+l+'</b>':l)+(o.sm?'<small>'+o.sm+'</small>':'')+'</div><span class="mono '+(o.cls||"")+'">'+(o.b?'<b>'+v+'</b>':v)+'</span></div>'};
   var h='<div class="card" style="padding:4px 16px"><div class="lbl2" style="padding-top:12px">'+t("lr_rev")+'</div>'+(compact?"":row(t("lr_os"),rp(os),{ind:1})+row(t("lr_oth"),rp(inc),{ind:1}))+row(t("lr_trev"),rp(rev),{b:1,top:!!!compact});
@@ -870,9 +871,25 @@ function setPage(){
   }
   return h}
 /* DEMO AUTH: replaced by Supabase Auth + io_members check at wiring time */
-var DEMO_USERS={"owner@demo.id":"owner","admin@demo.id":"admin"},DEMO_PW="demo-io-2026";
-var LT={id:{in:"Masuk",fg:"Lupa password?",bk:"Kembali ke masuk",rs:"Reset password",rs_s:"Masukkan email, kami kirim link reset.",rs_b:"Kirim link reset",np:"Password baru",np_s:"Minimal 10 karakter.",np_b:"Simpan password",np1:"Password baru",np2:"Ulangi password baru",bad:"Email atau password salah.",sent:"Kalau email terdaftar, link reset sudah dikirim.",short:"Minimal 10 karakter.",mm:"Kedua password tidak sama.",demo:"Mode preview: owner@demo.id atau admin@demo.id, password demo-io-2026. Link reset di preview: ",demo2:"buka halaman password baru"},
- en:{in:"Sign in",fg:"Forgot password?",bk:"Back to sign in",rs:"Reset password",rs_s:"Enter your email and we will send a reset link.",rs_b:"Send reset link",np:"New password",np_s:"At least 10 characters.",np_b:"Save password",np1:"New password",np2:"Repeat new password",bad:"Wrong email or password.",sent:"If that email is registered, a reset link is on its way.",short:"Use at least 10 characters.",mm:"The two passwords do not match.",demo:"Preview mode: owner@demo.id or admin@demo.id, password demo-io-2026. Reset link in preview: ",demo2:"open new-password page"}};
+var SB_URL="https://txdjnvipuhhkbuofbntl.supabase.co",SB_KEY="sb_publishable_CIv0Zuwg9J_XvhOmfzJVXA__YZDl2Wa",SB=null,BKID={};
+try{if(window.supabase)SB=window.supabase.createClient(SB_URL,SB_KEY)}catch(e){}
+var UMAP={"Downtown":"Taman Melati","Midtown":"Barsa City","Cityscape":"Amarta","Parkside":"Greenpark","Highrise":"Altuz","Urban View":"Mataram City"};
+function loadBk(){
+  if(!SB)return Promise.resolve();
+  return SB.from("nites_bookings").select("code,check_in,guest_name,status,total,nites_units(name,building)").in("status",["paid","checked_in","completed"]).gt("total",0).order("check_in",{ascending:false}).limit(1000).then(function(r){
+    if(r.error||!r.data)return;
+    INC=INC.filter(function(i){return i.src!=="os"});
+    r.data.forEach(function(b){var un=b.nites_units||{},nm=(UMAP[un.name]||un.name||"").replace("Amarta Yudistira","Amarta");
+      BKID[b.code]=BKID[b.code]||incId++;
+      INC.push({id:BKID[b.code],date:b.check_in,desc:"Booking "+b.code+" \u00b7 "+(b.guest_name||""),amt:b.total,unit:nm,brand:"nites",src:"os"})})
+  }).catch(function(){})}
+function afterAuth(){
+  return SB.rpc("nites_is_admin").then(function(r){
+    if(r&&r.data===true){S.role="owner";S.out=false;S.lm="login";S.tab="home";return loadBk().then(function(){render()})}
+    return SB.auth.signOut().then(function(){S.out=true;S.lm="login";render();lgMsg((LT[S.lang]||LT.id).noacc)})
+  }).catch(function(){S.out=true;render();lgMsg((LT[S.lang]||LT.id).bad)})}
+var LT={id:{in:"Masuk",fg:"Lupa password?",bk:"Kembali ke masuk",rs:"Reset password",rs_s:"Masukkan email, kami kirim link reset.",rs_b:"Kirim link reset",np:"Password baru",np_s:"Minimal 10 karakter.",np_b:"Simpan password",np1:"Password baru",np2:"Ulangi password baru",bad:"Email atau password salah.",sent:"Kalau email terdaftar, link reset sudah dikirim.",short:"Minimal 10 karakter.",mm:"Kedua password tidak sama.",noacc:"Akun ini tidak punya akses.",many:"Terlalu banyak percobaan. Coba lagi beberapa menit lagi.",fail:"Gagal menyimpan. Buka link reset sekali lagi."},
+ en:{in:"Sign in",fg:"Forgot password?",bk:"Back to sign in",rs:"Reset password",rs_s:"Enter your email and we will send a reset link.",rs_b:"Send reset link",np:"New password",np_s:"At least 10 characters.",np_b:"Save password",np1:"New password",np2:"Repeat new password",bad:"Wrong email or password.",sent:"If that email is registered, a reset link is on its way.",short:"Use at least 10 characters.",mm:"The two passwords do not match.",noacc:"This account has no access.",many:"Too many attempts. Try again in a few minutes.",fail:"Could not save. Open the reset link again."}};
 function loginScr(){
   var m=S.lm||"login",L=LT[S.lang]||LT.id,T=m==="login"?[L.in,"Komplex I/O",L.in]:m==="forgot"?[L.rs,L.rs_s,L.rs_b]:[L.np,L.np_s,L.np_b];
   return'<div style="flex:1;display:grid;place-items:center;padding:20px"><form id="lgf" class="card" style="width:100%;max-width:360px;padding:22px"><div style="margin-bottom:18px">'+LOGO[S.brand]+'</div><h1 style="margin:0;font-size:1.3rem">'+T[0]+'</h1><p class="sub">'+T[1]+'</p>'
@@ -882,12 +899,19 @@ function loginScr(){
   +'<div style="margin-top:18px"><button class="btn" type="submit">'+T[2]+'</button></div>'
   +(m==="newpw"?'':'<div style="text-align:center;margin-top:14px"><button type="button" class="mini" data-lmode="'+(m==="login"?"forgot":"login")+'" style="background:none;border:0;text-decoration:underline">'+(m==="login"?L.fg:L.bk)+'</button></div>')
   +'<div id="lgmsg" role="alert" style="min-height:18px;margin-top:12px;font-size:.85rem;color:var(--bad)"></div>'
-  +'<div style="margin-top:8px;font-size:.72rem;color:var(--mut)">'+L.demo+'<button type="button" class="mini" data-lmode="newpw" style="background:none;border:0;text-decoration:underline;padding:0">'+L.demo2+'</button></div></form></div>'}
+  +'</form></div>'}
 function lgMsg(x,ok){var e=document.getElementById("lgmsg");if(e){e.textContent=x;e.style.color=ok?"var(--ok)":"var(--bad)"}}
-document.addEventListener("submit",function(e){if(e.target.id!=="lgf")return;e.preventDefault();var L=LT[S.lang]||LT.id,m=S.lm||"login",v=function(i){var x=document.getElementById(i);return x?x.value:""};
-  if(m==="login"){var r=DEMO_USERS[v("lgem").trim().toLowerCase()];if(r&&v("lgpw")===DEMO_PW){S.role=r;S.out=false;S.lm="login";S.tab="home";render()}else lgMsg(L.bad)}
-  else if(m==="forgot"){lgMsg(L.sent,true)}
-  else{if(v("lgpw").length<10)return lgMsg(L.short);if(v("lgpw")!==v("lgp2"))return lgMsg(L.mm);S.lm="login";S.out=false;S.tab="home";render()}});
+document.addEventListener("submit",function(e){if(e.target.id!=="lgf")return;e.preventDefault();var L=LT[S.lang]||LT.id,m=S.lm||"login",v=function(i){var x=document.getElementById(i);return x?x.value:""},bt=e.target.querySelector("button[type=submit]");
+  if(!SB){lgMsg(L.bad);return}
+  if(m==="login"){if(bt)bt.disabled=true;SB.auth.signInWithPassword({email:v("lgem").trim(),password:v("lgpw")}).then(function(r){if(bt)bt.disabled=false;if(r.error){lgMsg(r.error.status===429?L.many:L.bad);return}afterAuth()})}
+  else if(m==="forgot"){if(bt)bt.disabled=true;SB.auth.resetPasswordForEmail(v("lgem").trim(),{redirectTo:location.origin+location.pathname}).then(function(){if(bt)bt.disabled=false;lgMsg(L.sent,true)})}
+  else{var p1=v("lgpw");if(p1.length<10)return lgMsg(L.short);if(p1!==v("lgp2"))return lgMsg(L.mm);if(bt)bt.disabled=true;
+    SB.auth.updateUser({password:p1}).then(function(r){if(bt)bt.disabled=false;if(r.error){lgMsg(L.fail);return}history.replaceState(null,"",location.pathname);afterAuth()})}});
+if(SB){
+  SB.auth.onAuthStateChange(function(ev){if(ev==="PASSWORD_RECOVERY"){S.lm="newpw";S.out=true;render()}});
+  if(/type=recovery/.test(location.hash)){S.lm="newpw";S.out=true}
+  else SB.auth.getSession().then(function(r){if(r.data&&r.data.session)afterAuth()});
+  setInterval(function(){if(!S.out&&!S.modal&&!S.f&&["home","rep","hist"].indexOf(S.tab)>-1)loadBk().then(function(){if(!S.out&&!S.modal&&!S.f)render()})},90000)}
 function railHTML(){
   var nk=S.tab==="nota"||S.tab==="inc"?"hist":S.tab,unal=scoped().filter(function(e){return !isFull(e)}).length;
   var nv=function(k,ic,lbl,n){return'<button class="nav '+(nk===k?"on":"")+'" data-tab="'+k+'">'+lbl+(n?'<span class="n">'+n+'</span>':'')+'</button>'};
@@ -1009,7 +1033,7 @@ document.addEventListener("click",function(ev){
   if(c=g("data-tkdone")){var tk=TASKS.filter(function(x){return x.id===+c.dataset.tkdone})[0];tk.status=tk.status==="done"?"todo":"done";render();return}
   if(c=g("data-hv")){S.hv=c.dataset.hv;render();return}
   if(c=g("data-sf")){S.sf=c.dataset.sf;render();return}
-  if(c=g("data-logout")){S.out=true;S.lm="login";S.menu=false;S.modal=null;render();return}
+  if(c=g("data-logout")){if(SB)SB.auth.signOut();INC=INC.filter(function(i){return i.src!=="os"});S.out=true;S.lm="login";S.menu=false;S.modal=null;render();return}
   if(c=g("data-lmode")){S.lm=c.dataset.lmode;render();return}
   if(c=g("data-udel")){var un=c.dataset.udel;if(unitHasRecords(un)){ARCH[un]=true;toast(t("unit_archived"))}else{var ub=UB[un];UNITS_BY_BRAND[ub]=UNITS_BY_BRAND[ub].filter(function(x){return x!==un});delete UB[un];delete UST[un];toast(t("unit_deleted"))}return}
   if(c=g("data-urest")){ARCH[c.dataset.urest]=false;render();return}
