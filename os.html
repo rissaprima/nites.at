@@ -1515,7 +1515,7 @@ var SB_URL="https://txdjnvipuhhkbuofbntl.supabase.co",SB_KEY="sb_publishable_CIv
 var sb=window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true}});
 window.LIVE=false;
 var esc=function(v){return String(v==null?"":v).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})};
-var RAW={bks:[],items:[],hk:[],act:[]},LOADING=false;
+var RAW={bks:[],items:[],hk:[],act:[],cmp:[]},LOADING=false;
 var ACTIVE=["pending_payment","paid","checked_in","completed"];
 function ymd(n){var d=new Date(Date.now()+7*3600*1000+n*86400000);return d.toISOString().slice(0,10)}
 function dd(s){return Math.round((new Date(s+"T00:00:00")-D0)/864e5)}
@@ -1525,7 +1525,7 @@ var VSL={"new":["Awaiting vendor","w"],confirmed:["Confirmed","ok"],prepared:["I
 /* ---------- login overlay ---------- */
 var ov=document.createElement("div");ov.id="lvlogin";
 ov.setAttribute("style","position:fixed;inset:0;z-index:99999;background:#080E1A;color:#F0F6FF;display:flex;align-items:center;justify-content:center;font-family:Inter,system-ui,sans-serif;padding:20px");
-ov.innerHTML='<form id="lvf" style="width:100%;max-width:340px"><div style="font-size:12px;letter-spacing:.14em;color:#8BA4C8">KOMPLEX OS · NITES.AT</div><h1 id="lvt" style="font-size:26px;margin:8px 0 6px;font-weight:600">Sign in</h1><p id="lvs" style="margin:0 0 16px;font-size:14px;color:#8BA4C8;min-height:20px"></p><input id="lvem" type="email" autocomplete="username" placeholder="Email" required style="width:100%;box-sizing:border-box;padding:13px 14px;margin-bottom:10px;border-radius:10px;border:1px solid #1A2840;background:#0D1625;color:#F0F6FF;font-size:16px"><input id="lvpw" type="password" autocomplete="current-password" placeholder="Password" required style="width:100%;box-sizing:border-box;padding:13px 14px;margin-bottom:10px;border-radius:10px;border:1px solid #1A2840;background:#0D1625;color:#F0F6FF;font-size:16px"><input id="lvp2" type="password" autocomplete="new-password" placeholder="Repeat new password" style="width:100%;box-sizing:border-box;padding:13px 14px;margin-bottom:10px;border-radius:10px;border:1px solid #1A2840;background:#0D1625;color:#F0F6FF;font-size:16px;display:none"><button id="lvgo" type="submit" style="width:100%;padding:13px;border:0;border-radius:10px;background:#19B8D0;color:#04222a;font-weight:700;font-size:16px;cursor:pointer;margin-top:2px">Sign in</button><button id="lvfg" type="button" style="display:block;margin:14px auto 0;background:none;border:0;color:#8BA4C8;font-size:14px;cursor:pointer;text-decoration:underline">Forgot password?</button><div id="lverr" role="alert" style="color:#EF4444;font-size:14px;margin-top:12px;min-height:18px"></div></form>';
+ov.innerHTML='<form id="lvf" style="width:100%;max-width:360px;box-sizing:border-box;background:#0D1625;border:1px solid #1A2840;border-radius:14px;padding:22px"><div style="display:flex;align-items:center;gap:12px;margin-bottom:18px"><img src="/img/os-icon.png" width="48" height="48" alt="" style="border-radius:12px"><span style="font-size:12px;letter-spacing:.14em;color:#8BA4C8">KOMPLEX OS</span></div><h1 id="lvt" style="font-size:1.3rem;margin:0 0 6px;font-weight:600">Sign in</h1><p id="lvs" style="margin:0 0 16px;font-size:14px;color:#8BA4C8;min-height:20px"></p><input id="lvem" type="email" autocomplete="username" placeholder="Email" required style="width:100%;box-sizing:border-box;padding:13px 14px;margin-bottom:10px;border-radius:10px;border:1px solid #1A2840;background:#0D1625;color:#F0F6FF;font-size:16px"><input id="lvpw" type="password" autocomplete="current-password" placeholder="Password" required style="width:100%;box-sizing:border-box;padding:13px 14px;margin-bottom:10px;border-radius:10px;border:1px solid #1A2840;background:#0D1625;color:#F0F6FF;font-size:16px"><input id="lvp2" type="password" autocomplete="new-password" placeholder="Repeat new password" style="width:100%;box-sizing:border-box;padding:13px 14px;margin-bottom:10px;border-radius:10px;border:1px solid #1A2840;background:#0D1625;color:#F0F6FF;font-size:16px;display:none"><button id="lvgo" type="submit" style="width:100%;padding:13px;border:0;border-radius:10px;background:#19B8D0;color:#04222a;font-weight:700;font-size:16px;cursor:pointer;margin-top:2px">Sign in</button><button id="lvfg" type="button" style="display:block;margin:14px auto 0;background:none;border:0;color:#8BA4C8;font-size:14px;cursor:pointer;text-decoration:underline">Forgot password?</button><div id="lverr" role="alert" style="color:#EF4444;font-size:14px;margin-top:12px;min-height:18px"></div></form>';
 document.body.appendChild(ov);
 var so=document.createElement("button");so.textContent="Sign out";so.setAttribute("style","position:fixed;right:12px;bottom:12px;z-index:60;background:transparent;border:1px solid #1A2840;color:#8BA4C8;border-radius:8px;padding:5px 10px;font-size:12px;cursor:pointer;display:none");
 /* ---------- booking sound ---------- */
@@ -1593,12 +1593,13 @@ function load(silent){
   sb.from("nites_bookings").select("*, nites_units(name,building,slug)").gte("check_out",ymd(-45)).order("check_in",{ascending:false}).limit(400),
   sb.from("nites_booking_items").select("*, nites_bookings(code,status,check_in,check_out,guest_name,guest_phone,expires_at,nites_units(name,building))").order("delivery_date",{ascending:true}).limit(800),
   sb.from("nites_hk_tasks").select("*, nites_units(name,building), nites_bookings(code,guest_name)").order("scheduled_date",{ascending:true}).limit(400),
-  sb.from("nites_activity").select("*").order("created_at",{ascending:false}).limit(25)
+  sb.from("nites_activity").select("*").order("created_at",{ascending:false}).limit(25),
+  sb.from("nites_complaints").select("*, nites_units(name,building)").order("created_at",{ascending:false}).limit(200)
  ]).then(function(r){
   LOADING=false;
   var bad=r.slice(0,3).find(function(x){return x.error});
   if(bad){if(/JWT|permission|denied|401|403/i.test(bad.error.message||"")){showLogin("This account has no access.");return}toast("Could not load data");return}
-  RAW.bks=normU(r[0].data||[]);RAW.items=normU(r[1].data||[]);RAW.hk=normU(r[2].data||[]);RAW.act=(r[3]&&r[3].data)||[];
+  RAW.bks=normU(r[0].data||[]);RAW.items=normU(r[1].data||[]);RAW.hk=normU(r[2].data||[]);RAW.act=(r[3]&&r[3].data)||[];RAW.cmp=normU((r[4]&&r[4].data)||[]);
   try{watch()}catch(e){console.error(e)}
   apply(silent)
  }).catch(function(){LOADING=false;toast("Connection problem")})
@@ -1642,6 +1643,7 @@ PG.today=function(){
  if(m)BK.filter(function(b){return b.st==="pending"}).forEach(function(b){var min=b._exp?Math.max(0,Math.round((new Date(b._exp)-Date.now())/60000)):null;
   att+='<div class="row"><div class="rc">!</div><div class="grow"><b>'+esc(b.g)+' unpaid</b><small>'+(min!=null?"Hold expires in "+min+" min · ":"")+esc(UNITS[b.u][0])+' · '+rp(b.tot)+'</small></div><a class="btn g s act" target="_blank" rel="noopener" href="'+waLink(b.wa,"Hi "+b.g+", your Nites.at booking "+b.id+" is held. Total "+rp(b.tot)+". Please complete the payment to confirm.")+'">Remind</a></div>'});
  if(dep.length)att+='<div class="row"><div class="rc">⌛</div><div class="grow"><b>'+dep.length+' room'+(dep.length>1?"s":"")+' to clean</b><small>'+dep.map(function(b){return esc(UNITS[b.u][0])}).join(" · ")+'</small></div><button class="btn g s act" data-p="hk">View</button></div>';
+ RAW.cmp.filter(function(c){return c.status!=="resolved"}).forEach(function(c){att+='<div class="row"><div class="rc">!</div><div class="grow"><b>Complaint · '+esc(CMPC[c.category]||c.category)+'</b><small>'+esc((c.nites_units&&c.nites_units.name)||"")+' · '+esc(c.detail)+'</small></div><button class="btn g s act" data-xa="cmpres" data-xid="'+esc(c.id)+'">Resolved</button></div>'});
  if(!att)att=emptyRow("Nothing needs attention right now.");
  return '<h1>Today</h1>'+tilesToday()+'<div class="two"><div><h2>Arrivals</h2><div class="card">'+(arr.map(function(b){return guestRow(b,b.x.some(function(x){return /^Early/.test(x)})?"12:00 (early)":"14:00")}).join("")||emptyRow("No arrivals today"))+'</div></div><div><h2>Departures</h2><div class="card">'+(dep.map(function(b){return guestRow(b,b.x.some(function(x){return /^Late/.test(x)})?"14:00 (late)":"12:00")}).join("")||emptyRow("No departures today"))+'</div></div></div><h2>Needs attention</h2><div class="card">'+att+'</div>'
 };
@@ -1653,8 +1655,13 @@ PG.book=function(){
   var det="";
   if(S.open===b.id){var btn=function(a,l,c){return '<button class="btn '+(c||"g")+' s" data-lv="'+a+'" data-lid="'+esc(b._uuid)+'">'+l+'</button>'};
    var acts='<a class="btn s" target="_blank" rel="noopener" href="'+waLink(b.wa)+'">WhatsApp</a>';
-   if(R().money){if(b._st==="pending_payment")acts+=btn("paid","Mark paid","");if(b._st==="paid")acts+=btn("checked_in","Check in","");if(b._st==="checked_in")acts+=btn("completed","Complete","");if(b._st==="pending_payment"||b._st==="paid")acts+=btn("cancelled","Cancel")}
-   det='<div class="det"><div><small>ID</small>'+esc(b.id)+'</div><div><small>WhatsApp</small>'+esc(b.wa)+'</div><div><small>Guests</small>'+b.pax+'</div><div><small>Total</small>'+rp(b.tot)+'</div><div style="grid-column:1/-1"><small>Extras</small>'+(b.x.length?b.x.map(esc).join(" · "):"—")+'</div><div style="grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap">'+acts+'</div></div>'}
+   if(R().money){if(b._st==="pending_payment")acts+=btn("paid","Mark paid","");if(b._st==="pending_payment"||b._st==="paid")acts+=btn("cancelled","Cancel")}
+   var xb=function(a,l,c){return '<button class="btn '+(c||"g")+' s" data-xa="'+a+'" data-xid="'+esc(b._uuid)+'">'+l+'</button>'};
+   if(b._st==="paid")acts+=xb("in","Check in","");
+   if(b._st==="checked_in")acts+=xb("out","Check out","")+xb("undoin","Undo check-in");
+   if(b._st==="completed")acts+=xb("undoout","Undo check-out");
+   if(["paid","checked_in","completed"].indexOf(b._st)>-1)acts+=xb("cmpnew","Complaint");
+   det='<div class="det"><div><small>ID</small>'+esc(b.id)+'</div><div><small>WhatsApp</small>'+esc(b.wa)+'</div><div><small>Guests</small>'+b.pax+'</div><div><small>Total</small>'+rp(b.tot)+'</div><div style="grid-column:1/-1"><small>Extras</small>'+(b.x.length?b.x.map(esc).join(" · "):"—")+'</div><div style="grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap">'+acts+'</div>'+stayPanel(b)+'</div>'}
   return '<div class="row" data-open="'+esc(b.id)+'" style="cursor:pointer"><div class="av">'+esc(ini(b.g))+'</div><div class="grow"><b>'+esc(b.g)+'</b><small>'+esc(UNITS[b.u][0])+' · '+fmt(ci)+' – '+fmt(co)+' · '+b.n+' night'+(b.n>1?"s":"")+'</small></div><div class="hide-m num"><b class="mono">'+rp(b.tot)+'</b></div>'+stP(b.st)+'</div>'+det}).join("");
  return '<h1>Bookings</h1><div class="seg" style="display:inline-flex;margin-bottom:12px">'+chips+'</div><div class="card">'+(rows||emptyRow("No bookings yet"))+'</div>'
 };
@@ -1843,6 +1850,54 @@ document.addEventListener("click",function(e){
  var c=t.closest("[data-cc]");if(c){S.calSel="";S.calCell=S.calCell===c.getAttribute("data-cc")?"":c.getAttribute("data-cc");render();setTimeout(function(){var f=document.querySelector("[data-bkgo]");if(f&&f.scrollIntoView)f.scrollIntoView({block:"center",behavior:"smooth"})},60);return}
 },true);
 
+
+/* ---------- stay (check-in/out) and complaints ---------- */
+var CMPC={cleanliness:"Cleanliness",facility:"Facility",noise:"Noise",access:"Access / key",other:"Other"};
+function jkLocal(iso){if(!iso)return"";var p=new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Jakarta",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hour12:false}).formatToParts(new Date(iso)).reduce(function(o,x){o[x.type]=x.value;return o},{});return p.year+"-"+p.month+"-"+p.day+"T"+(p.hour==="24"?"00":p.hour)+":"+p.minute}
+function jkIso(v){return v?new Date(v+":00+07:00").toISOString():null}
+function todayJK(){return jkLocal(new Date().toISOString()).slice(0,10)}
+function rawBk(uuid){return RAW.bks.find(function(x){return x.id===uuid})}
+S.sx=S.sx||{};S.cx=S.cx||null;
+function stayPanel(b){
+ var r=rawBk(b._uuid)||{},x=S.sx[b._uuid]||{ci:jkLocal(r.checked_in_at),co:jkLocal(r.checked_out_at),note:r.stay_note||""};
+ var h="";
+ if(["paid","checked_in","completed"].indexOf(b._st)>-1){
+  h+='<div class="card" style="grid-column:1/-1;margin-top:8px"><small>Actual check-in / check-out</small><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px"><label><small>Arrival</small><br><input class="sel" type="datetime-local" data-sxf="ci" data-sxid="'+esc(b._uuid)+'" value="'+esc(x.ci)+'"></label><label><small>Departure</small><br><input class="sel" type="datetime-local" data-sxf="co" data-sxid="'+esc(b._uuid)+'" value="'+esc(x.co)+'"></label></div><input class="sel" style="width:100%;box-sizing:border-box;margin-top:8px" data-sxf="note" data-sxid="'+esc(b._uuid)+'" placeholder="Note (e.g. key handed to the front desk)" value="'+esc(x.note)+'"><div style="margin-top:8px"><button class="btn g s" data-xa="savetimes" data-xid="'+esc(b._uuid)+'">Save times</button></div></div>'}
+ var cl=RAW.cmp.filter(function(c){return c.booking_id===b._uuid});
+ if(cl.length)h+='<div class="card" style="grid-column:1/-1;margin-top:8px"><small>Complaints</small>'+cl.map(function(c){return '<div class="row"><div class="grow"><b>'+esc(CMPC[c.category]||c.category)+'</b><small>'+esc(c.detail)+'</small></div>'+(c.status==="resolved"?'<span class="pill">Resolved</span>':'<button class="btn g s" data-xa="cmpres" data-xid="'+esc(c.id)+'">Resolved</button>')+'</div>'}).join("")+'</div>';
+ if(S.cx&&S.cx.bid===b._uuid)h+='<div class="card" style="grid-column:1/-1;margin-top:8px"><small>New complaint</small><select class="sel" style="width:100%;box-sizing:border-box;margin-top:6px" data-cxf="cat">'+Object.keys(CMPC).map(function(k){return '<option value="'+k+'"'+(S.cx.cat===k?" selected":"")+'>'+CMPC[k]+'</option>'}).join("")+'</select><textarea class="sel" rows="3" style="width:100%;box-sizing:border-box;margin-top:8px" data-cxf="detail" placeholder="What happened?">'+esc(S.cx.detail||"")+'</textarea><label style="display:flex;gap:8px;align-items:center;margin-top:8px"><input type="checkbox" data-cxf="hk"'+(S.cx.hk?" checked":"")+'> Create a housekeeping task</label><div style="margin-top:8px;display:flex;gap:8px"><button class="btn s" data-xa="cmpsend" data-xid="'+esc(b._uuid)+'">Send</button><button class="btn g s" data-xa="cmpcancel" data-xid="'+esc(b._uuid)+'">Cancel</button></div></div>';
+ return h
+}
+function xdone(r,msg){if(r&&r.error){toast("Could not save");return}toast(msg||"Saved");load()}
+function hkEnsureToday(b){
+ var t=RAW.hk.find(function(x){return x.booking_id===b.id&&x.task_type==="turnover"&&x.status!=="done"});
+ if(t)return t.scheduled_date===todayJK()?Promise.resolve({error:null}):sb.from("nites_hk_tasks").update({scheduled_date:todayJK()}).eq("id",t.id).select().then(function(r){if(!r.error&&!(r.data||[]).length)return {error:"not updated"};return r});
+ // A turnover already marked done before actual checkout cannot certify this turnover.
+ return sb.from("nites_hk_tasks").insert({unit_id:b.unit_id,booking_id:b.id,task_type:"turnover",scheduled_date:todayJK()})
+}
+document.addEventListener("input",function(e){var t=e.target;if(!t||!t.getAttribute)return;
+ var f=t.getAttribute("data-sxf");if(f){var id=t.getAttribute("data-sxid"),r=rawBk(id)||{};S.sx[id]=S.sx[id]||{ci:jkLocal(r.checked_in_at),co:jkLocal(r.checked_out_at),note:r.stay_note||""};S.sx[id][f]=t.value;return}
+ var g=t.getAttribute("data-cxf");if(g&&S.cx){S.cx[g]=t.type==="checkbox"?t.checked:t.value}
+},true);
+document.addEventListener("change",function(e){var t=e.target;if(t&&t.getAttribute&&t.getAttribute("data-cxf")&&S.cx)S.cx[t.getAttribute("data-cxf")]=t.type==="checkbox"?t.checked:t.value},true);
+document.addEventListener("click",function(e){
+ var t=e.target.closest&&e.target.closest("[data-xa]");if(!t)return;
+ e.stopPropagation();var a=t.getAttribute("data-xa"),id=t.getAttribute("data-xid"),b=rawBk(id),now=new Date().toISOString();
+ if(a==="cmpres"){if(t.disabled)return;t.disabled=true;sb.from("nites_complaints").update({status:"resolved",resolved_at:now}).eq("id",id).neq("status","resolved").select().then(function(r){t.disabled=false;if(r.error||!(r.data||[]).length){toast("Complaint already handled or could not save");load();return}xdone(r,"Complaint resolved")});return}
+ if(!b)return;
+ if(a==="in"){sb.from("nites_bookings").update({status:"checked_in",checked_in_at:now}).eq("id",id).eq("status","paid").select().then(function(r){if(r.error||!(r.data||[]).length){toast("Could not update the booking");return}delete S.sx[id];xdone(null,"Checked in")});return}
+ if(a==="out"){sb.from("nites_bookings").update({status:"completed",checked_out_at:now}).eq("id",id).eq("status","checked_in").select().then(function(r){if(r.error||!(r.data||[]).length){toast("Could not update the booking");return}delete S.sx[id];hkEnsureToday(b).then(function(hr){if(hr&&hr.error){toast("Checked out, but housekeeping could not be scheduled; create the turnover task manually");load();return}xdone(null,"Checked out · housekeeping task ready")}).catch(function(){toast("Checked out, but housekeeping could not be scheduled; create the turnover task manually");load()})});return}
+ if(a==="undoin"){sb.from("nites_bookings").update({status:"paid",checked_in_at:null}).eq("id",id).eq("status","checked_in").select().then(function(r){delete S.sx[id];if(r.error||!(r.data||[]).length)toast("Could not update the booking");else xdone(null,"Check-in undone")});return}
+ if(a==="undoout"){if(RAW.hk.some(function(x){return x.booking_id===id&&x.task_type==="turnover"&&["arrived","done"].indexOf(x.status)>-1})){toast("Turnover already started; contact management before undoing checkout");return}sb.from("nites_bookings").update({status:"checked_in",checked_out_at:null}).eq("id",id).eq("status","completed").select().then(function(r){delete S.sx[id];if(r.error||!(r.data||[]).length)toast("Could not update the booking");else {var task=RAW.hk.find(function(x){return x.booking_id===id&&x.task_type==="turnover"&&x.status==="todo"});if(task&&task.scheduled_date!==b.check_out){sb.from("nites_hk_tasks").update({scheduled_date:b.check_out}).eq("id",task.id).eq("status","todo").select().then(function(h){if(h.error||!(h.data||[]).length){toast("Check-out undone; verify housekeeping schedule manually");load()}else xdone(null,"Check-out undone")})}else xdone(null,"Check-out undone")}});return}
+ if(a==="savetimes"){var x=S.sx[id]||{ci:jkLocal(b.checked_in_at),co:jkLocal(b.checked_out_at),note:b.stay_note||""};if(x.co&&(!x.ci||x.co<x.ci)){toast("Departure must be after arrival");return}
+  sb.from("nites_bookings").update({checked_in_at:jkIso(x.ci),checked_out_at:jkIso(x.co),stay_note:(x.note||"").trim()||null}).eq("id",id).select().then(function(r){if(r.error||!(r.data||[]).length){toast("Could not save");return}delete S.sx[id];xdone(null,"Times saved")});return}
+ if(a==="cmpnew"){S.cx={bid:id,cat:"cleanliness",detail:"",hk:true};render();return}
+ if(a==="cmpcancel"){S.cx=null;render();return}
+ if(a==="cmpsend"){var c=S.cx;if(!c||!(c.detail||"").trim()){toast("Describe the complaint first");return}if(t.disabled)return;t.disabled=true;
+  var mk=function(taskId){return sb.from("nites_complaints").insert({booking_id:id,unit_id:b.unit_id,source:"os",category:c.cat,detail:c.detail.trim(),hk_task_id:taskId||null,created_by:"admin"}).then(function(r){if(r.error){t.disabled=false;toast("Could not save");return}S.cx=null;xdone(null,c.hk?"Complaint saved · housekeeping task created":"Complaint saved")})};
+  if(c.hk)sb.from("nites_hk_tasks").insert({unit_id:b.unit_id,booking_id:id,task_type:c.cat==="cleanliness"?"deep_clean":"inspection",scheduled_date:todayJK()}).select().single().then(function(r){if(r.error){t.disabled=false;toast("Could not create the task");return}mk(r.data&&r.data.id)});else mk(null)}
+},true);
+
 /* ---------- actions ---------- */
 function setStatus(uuid,s){
  var b=RAW.bks.find(function(x){return x.id===uuid});if(!b)return;
@@ -1880,6 +1935,8 @@ SH.addEventListener("change",function(e){
 (function(){
 "use strict";
 var P=[
+["Arrival","Kedatangan"],["Departure","Kepulangan"],
+["Undo check-in","Batalkan check-in"],["Undo check-out","Batalkan check-out"],["Check out","Check-out"],["Complaint","Komplain"],["Complaints","Komplain"],["New complaint","Komplain baru"],["What happened?","Apa yang terjadi?"],["Create a housekeeping task","Buat tugas kebersihan"],["Send","Kirim"],["Resolved","Selesai"],["Actual check-in / check-out","Check-in / check-out sebenarnya"],["Save times","Simpan jam"],["Note (e.g. key handed to the front desk)","Catatan (mis. kunci dititip di resepsionis)"],["Checked in","Sudah check-in"],["Checked out · housekeeping task ready","Sudah check-out · tugas kebersihan siap"],["Check-in undone","Check-in dibatalkan"],["Check-out undone","Check-out dibatalkan"],["Times saved","Jam tersimpan"],["Complaint resolved","Komplain selesai"],["Complaint saved","Komplain tersimpan"],["Complaint saved · housekeeping task created","Komplain tersimpan · tugas kebersihan dibuat"],["Describe the complaint first","Isi dulu komplainnya"],["Could not create the task","Gagal membuat tugas"],["Cleanliness","Kebersihan"],["Facility","Fasilitas"],["Noise","Kebisingan"],["Access / key","Akses / kunci"],["Other","Lainnya"],["Could not save","Gagal menyimpan"],["Could not update the booking","Gagal memperbarui booking"],["Saved","Tersimpan"],
 /* chrome */
 ["Today","Hari ini"],["Calendar","Kalender"],["Bookings","Booking"],["Housekeeping","Kebersihan"],["Extras","Layanan tambahan"],["Pricing","Harga"],["Settings","Pengaturan"],["Operations","Operasional"],
 ["Sign out","Keluar"],["Sign in","Masuk"],["Menu","Menu"],["View as","Lihat sebagai"],["Owner","Pemilik"],["Manager","Manajer"],["Finance","Keuangan"],["Staff","Staf"],["Property owner","Pemilik properti"],
