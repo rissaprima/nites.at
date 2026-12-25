@@ -1242,7 +1242,8 @@ document.addEventListener("click",function(ev){
   if(!mut)return;
   if(!IO_READY||IO_BUSY){ev.stopImmediatePropagation();ev.preventDefault();toast(labelIO("Tunggu koneksi I/O atau muat ulang.","Wait for I/O connection or reload."));return}
   var before=ledgerState();
-  queueMicrotask(function(){writeLedger(before).catch(function(){S.toast=labelIO("Gagal menyimpan. Muat ulang.","Save failed. Reload.");render()})});
+  /* macrotask, not microtask: the microtask would run before the click handler has changed any data, so nothing would be saved */
+  setTimeout(function(){writeLedger(before).catch(function(){S.toast=labelIO("Gagal menyimpan. Muat ulang.","Save failed. Reload.");render()})},0);
 },true);
 
 render();
