@@ -2480,26 +2480,58 @@ window.NITES_SCENE_PARTNER = function () { return "soon_home"; };
   if (document.body) init(); else document.addEventListener("DOMContentLoaded", init);
 })();
 </script>
-<script>/* Banner status booking setelah kembali dari halaman bayar */
+<script>/* Konfirmasi booking, hanya berdasarkan status resmi server selepas DOKU. */
 (function () {
-  var m = /[?&]booking=(NT[A-Z0-9]{8})/i.exec(location.search); if (!m) return;
-  var code = m[1].toUpperCase(), id = (document.documentElement.lang === "id");
-  var T = { paid: id ? "Pembayaran diterima. Booking {c} terkonfirmasi, detail check-in kami kirim lewat email dan WhatsApp." : "Payment received. Booking {c} is confirmed. Check-in details will arrive by email and WhatsApp.",
-    pending_payment: id ? "Booking {c} menunggu pembayaran. Kalau baru saja bayar, muat ulang halaman ini sebentar lagi." : "Booking {c} is waiting for payment. If you have just paid, reload this page in a moment.",
-    expired: id ? "Booking {c} sudah kedaluwarsa. Silakan pesan lagi." : "Booking {c} has expired. Please book again.",
-    other: id ? "Status booking {c}: " : "Booking {c} status: " };
-  fetch("https://txdjnvipuhhkbuofbntl.supabase.co/functions/v1/nites-booking-status?code=" + code).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
-    if (!j) return;
-    var msg = (T[j.status] || (T.other + j.status)).replace("{c}", code);
-    var d = document.createElement("div");
-    d.setAttribute("role", "status");
-    d.style.cssText = "position:fixed;left:12px;right:12px;top:12px;z-index:9999;background:#0b2a33;color:#fff;padding:14px 44px 14px 16px;border-radius:12px;font:500 14px/1.4 system-ui,sans-serif;box-shadow:0 8px 30px rgba(0,0,0,.25)";
-    d.textContent = msg;
-    var x = document.createElement("button"); x.type = "button"; x.textContent = "\u00d7"; x.setAttribute("aria-label", "Close");
-    x.style.cssText = "position:absolute;right:10px;top:8px;background:none;border:0;color:#fff;font-size:22px;cursor:pointer";
-    x.onclick = function () { d.remove(); };
-    d.appendChild(x); document.body.appendChild(d);
-  }).catch(function () {});
+  var m = /[?&]booking=(NT[A-Z0-9]{8})(?:&|$)/i.exec(location.search); if (!m) return;
+  var code = m[1].toUpperCase(), tries = 0, closed = false, timer, current = null, failed = false, busy = false;
+  var box = document.createElement("section");
+  box.id = "payment-confirmation";
+  box.setAttribute("role","status"); box.setAttribute("aria-live","polite");
+  box.style.cssText="position:fixed;left:12px;right:12px;top:12px;max-width:540px;margin:auto;z-index:9999;background:#0b2a33;color:#fff;padding:18px 44px 18px 18px;border-radius:14px;font:500 14px/1.5 system-ui,sans-serif;box-shadow:0 8px 30px rgba(0,0,0,.25)";
+  function isID(){return (document.documentElement.lang||"en").slice(0,2)==="id";}
+  function line(text,style){var p=document.createElement("p");p.textContent=text;p.style.cssText=style||"margin:6px 0 0";box.appendChild(p);return p;}
+  function render(){
+    if(closed)return;
+    var id=isID(),status=current&&current.status;
+    box.replaceChildren();
+    var x=document.createElement("button");x.type="button";x.textContent="×";x.setAttribute("aria-label",id?"Tutup":"Close");
+    x.style.cssText="position:absolute;right:12px;top:8px;background:none;border:0;color:#fff;font-size:26px;cursor:pointer";x.onclick=function(){closed=true;clearTimeout(timer);box.remove();};box.appendChild(x);
+    if(status==="paid"){
+      line(id?"✓ Pembayaran berhasil":"✓ Payment successful","margin:0;font-size:19px;font-weight:750");
+      line((id?"Booking terkonfirmasi: ":"Booking confirmed: ")+code,"margin:4px 0;font-weight:700");
+      if(current.building&&current.check_in&&current.check_out)line(current.building+" · "+current.check_in+" – "+current.check_out);
+      line(id?"Bukti pembayaran dikirim ke email pemesanan. Hubungi admin via WhatsApp untuk koordinasi check-in dan serah terima kunci.":"A payment receipt is sent to the booking email. Contact our admin on WhatsApp for check-in and key handover.");
+      var a=document.createElement("a");a.textContent=id?"Konfirmasi via WhatsApp":"Confirm via WhatsApp";a.target="_blank";a.rel="noopener noreferrer";
+      var msg=id?"Halo Admin Nites.at, pembayaran booking "+code+" sudah berhasil.":"Hello Nites.at, payment for booking "+code+" has been successful.";
+      if(current.building&&current.check_in&&current.check_out)msg+=" "+current.building+", "+current.check_in+" – "+current.check_out+".";
+      msg+=id?" Mohon informasi check-in dan serah terima kunci. Terima kasih.":" Please share check-in and key handover instructions. Thank you.";
+      a.href="https://wa.me/6281211018010?text="+encodeURIComponent(msg);
+      a.style.cssText="display:block;margin-top:13px;background:#e2f5ed;color:#104b36;border-radius:10px;padding:12px 14px;text-decoration:none;text-align:center;font-weight:750;line-height:1.4";box.appendChild(a);
+      line(id?"Klik tombol, lalu kirim pesan di WhatsApp.":"Tap the button, then send the message in WhatsApp.","margin:7px 0 0;font-size:12px;color:#d2e4e7");
+    }else if(status==="expired"||status==="cancelled"){
+      line(id?"Booking "+code+" sudah "+(status==="expired"?"kedaluwarsa.":"dibatalkan."):"Booking "+code+" is "+status+".","margin:0;font-weight:700");
+    }else if(status==="checked_in"||status==="completed"){
+      line((id?"Booking ":"Booking ")+code+(id?(status==="checked_in"?" sudah check-in.":" sudah selesai."):(status==="checked_in"?" has checked in.":" is completed.")),"margin:0;font-weight:700");
+    }else{
+      line(failed?(id?"Status pembayaran belum dapat dimuat.":"Unable to check payment status."):(status==="pending_payment"?(id?"Menunggu konfirmasi pembayaran":"Awaiting payment confirmation"):(id?"Memeriksa pembayaran…":"Checking payment…")),"margin:0;font-size:17px;font-weight:700");
+      line(code);line(id?"Jika baru saja membayar, tunggu sebentar. Jangan bayar ulang.":"If you have just paid, please wait. Do not pay twice.");
+      var b=document.createElement("button");b.type="button";b.disabled=busy;b.textContent=id?"Cek status":"Check status";b.style.cssText="margin-top:12px;padding:9px 14px;border:0;border-radius:9px;background:#e6f4f7;color:#0b2a33;font:inherit;font-weight:700;cursor:pointer";b.onclick=function(){clearTimeout(timer);tries=0;check();};box.appendChild(b);
+    }
+  }
+  async function check(){
+    if(closed||busy)return;
+    busy=true;failed=false;tries++;render();
+    try{
+      var ctl=new AbortController(),abortTimer=setTimeout(function(){ctl.abort();},10000);var res;try{res=await fetch("https://txdjnvipuhhkbuofbntl.supabase.co/functions/v1/nites-booking-status?code="+encodeURIComponent(code),{cache:"no-store",signal:ctl.signal});}finally{clearTimeout(abortTimer);}
+      if(!res.ok)throw Error("status");var data=await res.json();
+      if(!data||data.code!==code||typeof data.status!=="string")throw Error("invalid");
+      current=data;
+    }catch(e){failed=true;current=null;}
+    busy=false;render();
+    if(!closed && tries<15 && (failed||current&&current.status==="pending_payment"))timer=setTimeout(check,4000);
+  }
+  function init(){document.body.appendChild(box);render();check();new MutationObserver(render).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});}
+  if(document.body)init();else document.addEventListener("DOMContentLoaded",init,{once:true});
 })();
 </script>
 
