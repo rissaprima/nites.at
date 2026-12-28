@@ -1889,13 +1889,37 @@ window.NITES_SCENE_PARTNER = function () { return "soon_home"; };
         state.adj = { early: ok(r[0], "early"), late: ok(r[1], "late"), ready: true }; done();
       }).catch(function () { done(); });
     }
+    var CP = {input:"", code:"", discount:0, key:"", busy:false, message:"", ok:false};
+    function cpKey(){return state.from+"|"+state.to;}
+    function cpDiscount(){return CP.key===cpKey()&&CP.ok?CP.discount:0;}
+    function cpText(id,en){return lang==="id"?id:en;}
+    function cpClear(){CP.code="";CP.input="";CP.key="";CP.discount=0;CP.ok=false;CP.message="";}
+    function couponField(){
+      if(state.mode!=="night")return "";
+      return '<div class="field"><label>'+cpText("Kode kupon (opsional)","Coupon code (optional)")+'</label><div class="row"><input id="f-coupon" autocomplete="off" maxlength="40" placeholder="'+cpText("Masukkan kode","Enter code")+'" value="'+esc(CP.input)+'" '+(CP.busy?"disabled":"")+'><button type="button" class="btn ghost" id="f-coupon-apply" '+(CP.busy?"disabled":"")+'>'+cpText("Pakai","Apply")+'</button></div>'+(CP.ok&&CP.key===cpKey()?'<button type="button" class="btn ghost" id="f-coupon-clear">'+cpText("Hapus kupon","Remove coupon")+'</button>':"")+(CP.message?'<p class="note '+(CP.ok?"muted":"err")+'">'+esc(CP.message)+'</p>':"")+'</div>';
+    }
+    function applyCoupon(){
+      if(CP.busy)return;keep();
+      var inp=$("#f-coupon");if(!inp)return;
+      var code=inp.value.trim().toUpperCase(), key=cpKey();
+      CP.input=code; CP.code="";CP.discount=0;CP.ok=false;CP.key="";
+      if(!code){CP.message="";render();return;}
+      CP.busy=true;CP.message=cpText("Memeriksa kupon...","Checking coupon...");render();
+      fetch(CFG.fn+"/nites-quote",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({unit:u.slug,check_in:state.from,check_out:state.to,coupon:code})}).then(function(r){return r.json().then(function(j){if(!r.ok||!j.coupon_discount||!j.room_before_coupon)throw Error("coupon_invalid");return j;});}).then(function(j){
+        keep(); if(cpKey()!==key){CP.busy=false;cpClear();render();return;}
+        CP.code=code;CP.discount=+j.coupon_discount;CP.key=key;CP.ok=true;CP.message=cpText("Kupon diterapkan.","Coupon applied.");CP.busy=false;
+        var base=DP.q[key]||{};DP.q[key]=Object.assign({},base,{total:+j.room_before_coupon,base_total:j.base_total,monthly:j.monthly,deposit:j.deposit});
+        render();
+      }).catch(function(){keep();CP.busy=false;CP.code="";CP.ok=false;CP.discount=0;CP.message=cpText("Kupon tidak berlaku atau tidak bisa diperiksa.","Coupon is invalid or could not be checked.");render();});
+    }
     function summary(n) {
       if (state.mode === "transit") {
         return '<div class="totals"><b>' + t("book.sum") + "</b><div>" + t("mode.transit.s") + " · " + esc(state.tdate || "") + " · " + state.tstart + "–" + endTime(state.tstart) + '</div><div class="t"><span>' + t("unit.total") + "</span><span>" + money(transitTotal(state.tdate) + preTotal()) + "</span></div>" + preBlock() + "</div>";
       }
       var rows = '<div>' + stayPrice(state.from, state.to) + " · " + n + " " + t("unit.nights") + '</div>';
+      if(cpDiscount())rows+='<div>'+cpText("Diskon kupon","Coupon discount")+' · −'+money(cpDiscount())+'</div>';
       DATA.perks.forEach(function (p) { if (state.extras[p.id]) rows += "<div>" + esc(L(p.name)) + (qty(p) > 1 ? " × " + qty(p) : "") + " · " + money(lineTotal(p)) + "</div>"; });
-      return '<div class="totals"><b>' + t("book.sum") + "</b>" + rows + '<div class="t"><span>' + t("unit.total") + "</span><span>" + money(nightTotal(state.from, state.to) + extrasTotal() + preTotal()) + "</span></div>" + monthNote(state.from, state.to) + preBlock() + "</div>";
+      return '<div class="totals"><b>' + t("book.sum") + "</b>" + rows + '<div class="t"><span>' + t("unit.total") + "</span><span>" + money(nightTotal(state.from, state.to) - cpDiscount() + extrasTotal() + preTotal()) + "</span></div>" + monthNote(state.from, state.to) + preBlock() + "</div>";
     }
 
     function render() {
@@ -1950,7 +1974,7 @@ window.NITES_SCENE_PARTNER = function () { return "soon_home"; };
             (rest.length ? '<button type="button" class="btn ghost pre-all" id="f-all">' + (state.preAll ? t("pre.less") : t("pre.all") + " (" + rest.length + ")") + "</button>" : "") + allHTML +
             summary(n) + '<div class="btnrow"><button class="btn ghost" type="button" id="f-back">' + t("book.back") + '</button><button class="btn" type="button" id="f-next"' + (xneed() && !xchosen() ? " disabled" : "") + ">" + (preChosen().length || xchosen() ? t("book.next") : t("book.skip")) + "</button></div>";
         } else {
-          body = summary(n) +
+          body = summary(n) + couponField() +
             '<div class="field"><label>' + t("unit.name") + '</label><input id="f-n" autocomplete="name" value="' + esc(state.name) + '"></div>' +
             '<div class="field"><label>' + t("unit.email") + '</label><input id="f-e" type="email" autocomplete="email" value="' + esc(state.email) + '"></div>' +
             '<div class="field"><label>' + t("unit.phone") + '</label><input id="f-p" type="tel" autocomplete="tel" placeholder="+62" value="' + esc(state.phone) + '"></div>' +
@@ -1980,7 +2004,8 @@ window.NITES_SCENE_PARTNER = function () { return "soon_home"; };
     }
 
     function keep() {
-      var n = $("#f-n"), e = $("#f-e"), p = $("#f-p");
+      var n = $("#f-n"), e = $("#f-e"), p = $("#f-p"), cp=$("#f-coupon");
+      if(cp)CP.input=cp.value;
       if (n) state.name = n.value; if (e) state.email = e.value; if (p) state.phone = p.value;
     }
     function bind() {
@@ -1990,6 +2015,7 @@ window.NITES_SCENE_PARTNER = function () { return "soon_home"; };
       document.querySelectorAll("#unit input[data-trip]").forEach(function (c) { c.addEventListener("change", function () { state.trip[c.getAttribute("data-trip")] = c.checked; c.parentNode.classList.toggle("on", c.checked); }); });
       if (trip) trip.addEventListener("click", function () { state.tripSent = true; render(); });
       var f = $("#bf"); if (!f) return;
+      var ca=$("#f-coupon-apply"),cc=$("#f-coupon-clear"),cin=$("#f-coupon"); if(ca)ca.addEventListener("click",applyCoupon);if(cc)cc.addEventListener("click",function(){keep();cpClear();render();});if(cin){cin.addEventListener("input",function(){CP.input=cin.value;});cin.addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();applyCoupon();}});}
       var ci = $("#f-ci"), co = $("#f-co"), g = $("#f-g"), td = $("#f-td"), ts = $("#f-ts");
       document.querySelectorAll("#bf .modebar button").forEach(function (b) { b.addEventListener("click", function () { state.mode = b.getAttribute("data-mode"); state.err = ""; state.step = 1; if (state.mode === "night" && state.from && state.to && !state.adj.ready) checkAvail(); else render(); }); });
       if (td) td.addEventListener("change", function () { state.tdate = td.value < today() ? "" : td.value; render(); });
@@ -2051,6 +2077,7 @@ window.NITES_SCENE_PARTNER = function () { return "soon_home"; };
         e.preventDefault();
         if (state.step !== 3) return;
         keep();
+        if(CP.busy)return;if(state.mode==="night"&&CP.input.trim()&&(!CP.ok||CP.key!==cpKey()||CP.input.trim().toUpperCase()!==CP.code)){state.err=cpText("Pakai atau hapus kode kupon terlebih dahulu.","Apply or remove the coupon first.");render();return;}
         var name = state.name.trim(), email = state.email.trim(), phone = state.phone.trim();
         var tr = state.mode === "transit";
         if (!tr && state.from && state.from < today()) { state.from = ""; state.to = ""; render(); return; }
@@ -2071,12 +2098,12 @@ window.NITES_SCENE_PARTNER = function () { return "soon_home"; };
         function noteOf(x) { return [x.choices ? JSON.stringify(x.choices) : "", x.message ? "msg: " + x.message : "", x.returnDate ? "return " + x.returnDate + " " + (x.returnTime || "") : "", x.direction ? "dir " + x.direction : ""].filter(Boolean).join(" | ").slice(0, 300); }
         var items = DATA.perks.filter(function (p) { return !p.pre && state.extras[p.id]; }).map(function (p) { return { item_id: p.id, option: p.options ? p.options[optIdx(p)].label.en : undefined, qty: qty(p) }; });
         pre.forEach(function (x) { items.push({ item_id: x.id, option: x.option, qty: x.qty, days: x.days, upgrade: x.upgrade, delivery_date: x.date, delivery_slot: x.time, note: noteOf(x) }); });
-        var payload = { unit: u.slug, check_in: state.from, check_out: state.to, guests: +state.guests, guest_name: name, guest_email: email, guest_phone: phone, lang: lang, items: items };
+        var payload = { unit: u.slug, check_in: state.from, check_out: state.to, guests: +state.guests, guest_name: name, guest_email: email, guest_phone: phone, lang: lang, items: items, coupon: cpDiscount()?CP.code:undefined };
         function finish(j) { if (j.payment_url) { window.location.href = j.payment_url; return; } state.done = true; state.demo = false; state.held = true; state.donePre = pre; state.bookingId = j.code; state.heldTotal = j.total; state.heldDeposit = j.deposit || 0; state.heldFrom = state.from; state.heldTo = state.to; state.err = ""; state.pre = {}; window.NITES_PRE_KEEP = null; render(); }
         fetch(CFG.fn + "/nites-create-booking", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) })
           .then(function (r) { return r.json().catch(function () { return { ok: false }; }); })
           .then(function (j) { if (!j || j.ok !== true || !j.code) throw j; finish(j); })
-          .catch(function (e) { state.err = (e && e.error === "dates_unavailable") ? t("unit.taken") : t("pre.fail"); render(); });
+          .catch(function (e) { state.err = (e && e.error === "coupon_invalid") ? cpText("Kupon tidak lagi berlaku. Hapus atau coba kode lain.","Coupon is no longer valid. Remove it or try another code.") : (e && e.error === "dates_unavailable") ? t("unit.taken") : t("pre.fail"); if(e&&e.error==="coupon_invalid"){CP.ok=false;CP.code="";CP.discount=0;CP.message=state.err;} render(); });
       });
     }
 

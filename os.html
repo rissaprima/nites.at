@@ -1627,7 +1627,7 @@ function apply(silent){
  BK.length=0;
  list.forEach(function(b){var ui=b.nites_units?idxOf(b.nites_units.name):-1;if(ui<0)return;
   var n=Math.round((Date.parse(b.check_out)-Date.parse(b.check_in))/864e5);
-  BK.push({id:b.code,u:ui,s:dd(b.check_in),n:n,g:b.guest_name,wa:b.guest_phone,pax:b.guests,st:b.status==="pending_payment"?"pending":"paid",x:(byB[b.id]||[]).filter(function(i){return i.vendor_status!=="cancelled"}).map(function(i){return i.name+(i.qty>1?" ×"+i.qty:"")}),tot:b.total,_uuid:b.id,_st:b.status,_exp:b.expires_at,_unit:b.nites_units&&b.nites_units.slug,_ci:b.check_in,_co:b.check_out,_uid:b.unit_id});
+  BK.push({id:b.code,u:ui,s:dd(b.check_in),n:n,g:b.guest_name,wa:b.guest_phone,pax:b.guests,st:b.status==="pending_payment"?"pending":"paid",x:(byB[b.id]||[]).filter(function(i){return i.vendor_status!=="cancelled"}).map(function(i){return i.name+(i.qty>1?" ×"+i.qty:"")}),tot:b.total,coupon:b.coupon_code||"",couponDiscount:b.coupon_discount||0,_uuid:b.id,_st:b.status,_exp:b.expires_at,_unit:b.nites_units&&b.nites_units.slug,_ci:b.check_in,_co:b.check_out,_uid:b.unit_id});
  });
  BLOCK.length=0;Q.length=0;FEED.length=0;
  var jk=function(d){return new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Jakarta",day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit",hour12:false}).formatToParts(d).reduce(function(o,x){o[x.type]=x.value;return o},{})},tn=jk(new Date());
@@ -1681,7 +1681,7 @@ PG.book=function(){
    if(b._st==="checked_in")acts+=xb("out","Check out","")+xb("undoin","Undo check-in");
    if(b._st==="completed")acts+=xb("undoout","Undo check-out");
    if(["paid","checked_in","completed"].indexOf(b._st)>-1)acts+=xb("cmpnew","Complaint");
-   det='<div class="det"><div><small>ID</small>'+esc(b.id)+'</div><div><small>WhatsApp</small>'+esc(b.wa)+'</div><div><small>Guests</small>'+b.pax+'</div><div><small>Total</small>'+rp(b.tot)+'</div><div style="grid-column:1/-1"><small>Extras</small>'+(b.x.length?b.x.map(esc).join(" · "):"—")+'</div><div style="grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap">'+acts+'</div>'+stayPanel(b)+'</div>'}
+   det='<div class="det"><div><small>ID</small>'+esc(b.id)+'</div><div><small>WhatsApp</small>'+esc(b.wa)+'</div><div><small>Guests</small>'+b.pax+'</div><div><small>Total</small>'+rp(b.tot)+'</div>'+(b.coupon?'<div style="grid-column:1/-1"><small>Coupon</small>'+esc(b.coupon)+' · −'+rp(b.couponDiscount)+'</div>':"")+'<div style="grid-column:1/-1"><small>Extras</small>'+(b.x.length?b.x.map(esc).join(" · "):"—")+'</div><div style="grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap">'+acts+'</div>'+stayPanel(b)+'</div>'}
   return '<div class="row" data-open="'+esc(b.id)+'" style="cursor:pointer"><div class="av">'+esc(ini(b.g))+'</div><div class="grow"><b>'+esc(b.g)+'</b><small>'+esc(UNITS[b.u][0])+' · '+fmt(ci)+' – '+fmt(co)+' · '+b.n+' night'+(b.n>1?"s":"")+'</small></div><div class="hide-m num"><b class="mono">'+rp(b.tot)+'</b></div>'+stP(b.st)+'</div>'+det}).join("");
  return '<h1>Bookings</h1><div class="seg" style="display:inline-flex;margin-bottom:12px">'+chips+'</div><div class="card">'+(rows||emptyRow("No bookings yet"))+'</div>'
 };
@@ -1696,7 +1696,7 @@ var NC='<div class="card" style="border-color:#E8B84B;margin-bottom:12px"><small
 ["fin","opex","tax","rep","radar","rev","exp","agents","audit","builder","tools","props","team"].forEach(function(k){if(typeof PG[k]!=="function")return;var f=PG[k];PG[k]=function(){return window.LIVE?NC+f():f()}});
 
 /* ---------- Harga (dynamic pricing) ---------- */
-var PRICE={loaded:false,busy:false,s:null,units:[],peaks:[],lows:[],ovs:[],prev:null,ouSel:"",err:"",bed:null};
+var PRICE={loaded:false,busy:false,s:null,units:[],peaks:[],lows:[],ovs:[],prev:null,ouSel:"",err:"",bed:null,coupons:[],couponErr:false};
 function priceLoad(){
  if(PRICE.busy)return;PRICE.busy=true;
  Promise.all([
@@ -1705,9 +1705,11 @@ function priceLoad(){
   sb.from("nites_peak_dates").select("*").order("start_date"),
   sb.from("nites_low_season").select("*").order("start_date"),
   sb.from("nites_price_overrides").select("*").gte("day",ymd(0)).order("day"),
-  sb.from("nites_addons").select("id,price").eq("id","extra-bed").maybeSingle()
+  sb.from("nites_addons").select("id,price").eq("id","extra-bed").maybeSingle(),
+  sb.from("nites_coupons").select("*").order("created_at",{ascending:false})
  ]).then(function(r){
   PRICE.bed=(r[5]&&r[5].data)?r[5].data.price:null;
+  PRICE.couponErr=!!(r[6]&&r[6].error);PRICE.coupons=(r[6]&&r[6].data)||[];
   PRICE.err=(r[0].error||r[1].error||r[2].error||r[3].error||r[4].error)?"Gagal memuat data harga":"";
   PRICE.s=r[0].data||{weekend_pct:25,peak_pct:60,los_tiers:[],early_bird_days:30,early_bird_pct:5,last_minute_days:2,last_minute_pct:10,round_to:0};
   PRICE.units=normU(r[1].data||[]);PRICE.peaks=r[2].data||[];PRICE.lows=r[3].data||[];PRICE.ovs=r[4].data||[];
@@ -1746,6 +1748,9 @@ PG.price=function(){
  h+='<div class="card"><b>Harga manual per tanggal</b><small style="display:block;margin:4px 0 10px">Harga final untuk satu tanggal dan satu unit. Mengalahkan semua aturan lain.</small>'+
   (PRICE.ovs.map(function(o){var u=PRICE.units.filter(function(x){return x.id===o.unit_id})[0];return '<div class="row"><div class="grow"><b>'+o.day+'</b><small>'+esc(u?u.name:"")+' · '+rp(o.price)+'</small></div><button class="btn" data-hg-del="nites_price_overrides:'+o.unit_id+'|'+o.day+'">Hapus</button></div>'}).join("")||'<div class="row"><small>Belum ada</small></div>')+
   '<div class="row" style="flex-wrap:wrap;gap:6px"><select class="sel" id="hg-ov-u">'+PRICE.units.map(function(u){return '<option value="'+u.id+'">'+esc(u.name)+'</option>'}).join("")+'</select><input class="sel" type="date" id="hg-ov-d"><input class="sel" type="number" id="hg-ov-p" placeholder="Harga" style="width:104px"><button class="btn" data-hg-add="ov">Tambah</button></div></div>';
+ h+='<div class="card"><b>Coupons / Kupon</b><small style="display:block;margin:4px 0 10px">Kode privat, potongan tarif kamar setelah diskon sistem. Tidak berlaku untuk transit, bulanan, add-on, atau deposit. Batas kosong = berulang.</small>'+
+ (PRICE.couponErr?'<small>Data kupon belum dapat dimuat.</small>':PRICE.coupons.map(function(c){var un=PRICE.units.find(function(u){return u.id===c.unit_id});return '<div class="row" style="flex-wrap:wrap;gap:6px"><div class="grow"><b>'+esc(c.code)+'</b><small>'+ (c.kind==="percent"?c.value+"%":rp(c.value))+' · '+esc(un?un.name:"Semua unit")+' · '+(c.max_uses||"Berulang")+' · '+esc(c.valid_from||"")+(c.valid_until?" – "+esc(c.valid_until):"")+'</small></div><button type="button" class="btn g s" data-coupon-toggle="'+esc(c.code)+'" data-coupon-active="'+(c.active?"1":"0")+'">'+(c.active?"Nonaktifkan":"Aktifkan")+'</button></div>';}).join("")||'<small>Belum ada kupon</small>')+
+ '<div class="row" style="flex-wrap:wrap;gap:6px"><input class="sel" id="cp-code" placeholder="Kode kupon" maxlength="40" style="max-width:160px"><select class="sel" id="cp-kind"><option value="percent">%</option><option value="fixed">Rp</option></select><input class="sel" type="number" id="cp-value" min="1" placeholder="Diskon" style="max-width:100px"><select class="sel" id="cp-unit"><option value="">Semua unit</option>'+PRICE.units.map(function(u){return '<option value="'+esc(u.id)+'">'+esc(u.name)+'</option>'}).join("")+'</select><label><small>Mulai (opsional)</small><br><input class="sel" type="date" id="cp-start"></label><label><small>Hingga (opsional)</small><br><input class="sel" type="date" id="cp-end"></label><input class="sel" type="number" id="cp-uses" min="1" placeholder="Batas pemakaian" style="max-width:140px"><button type="button" class="btn" data-coupon-create>Tambah kupon</button></div></div>';
  var pv=PRICE.prev;
  if(pv&&pv.units){var days=Object.keys((pv.units[0]||{}).days||{});
   h+='<div class="card" style="overflow:auto"><b>Harga 14 hari ke depan</b><small style="display:block;margin:4px 0 10px">Harga satu malam sebelum diskon menginap, early bird, dan last-minute.</small><table style="font-size:12px;border-collapse:collapse;min-width:100%"><tr><th style="text-align:left;padding:3px 6px">Tanggal</th>'+pv.units.map(function(u){var n=PRICE.units.filter(function(x){return x.slug===u.slug})[0];return '<th style="text-align:right;padding:3px 6px">'+esc(n?n.name:u.slug)+'</th>'}).join("")+'</tr>'+days.map(function(d){return '<tr><td style="padding:3px 6px">'+d+'</td>'+pv.units.map(function(u){var x=u.days[d];return '<td style="text-align:right;padding:3px 6px">'+rp(x.p)+(x.s?' <small style="color:#3bb273">-'+x.s+'%</small>':"")+'</td>'}).join("")+'</tr>'}).join("")+'</table></div>';
@@ -1778,6 +1783,16 @@ document.addEventListener("click",function(e){
   priceSave(sb.from("nites_low_season").insert({start_date:g("hg-lo-s"),end_date:g("hg-lo-e"),pct:lp,label:g("hg-lo-l")||null}).select())}
  else if(add==="ov"){var op=parseInt(g("hg-ov-p"),10);if(!g("hg-ov-d")||!(op>0)){toast("Isi tanggal dan harga");return}
   priceSave(sb.from("nites_price_overrides").upsert({unit_id:g("hg-ov-u"),day:g("hg-ov-d"),price:op}).select())}
+},true);
+
+document.addEventListener("click",function(e){
+ var t=e.target.closest&&e.target.closest("[data-coupon-create],[data-coupon-toggle]");if(!t||!window.LIVE)return;
+ var code=t.getAttribute("data-coupon-toggle");
+ if(code){if(!confirm(t.getAttribute("data-coupon-active")==="1"?"Nonaktifkan kupon ini?":"Aktifkan kupon ini?"))return;priceSave(sb.from("nites_coupons").update({active:t.getAttribute("data-coupon-active")!=="1"}).eq("code",code).select());return;}
+ var g=function(id){var el=document.getElementById(id);return el?el.value:"";};
+ var c=g("cp-code").trim().toUpperCase(),k=g("cp-kind"),v=Number(g("cp-value")),st=g("cp-start"),en=g("cp-end"),uses=g("cp-uses")?Number(g("cp-uses")):null;
+ if(!/^[A-Z0-9-]{4,40}$/.test(c)||!Number.isInteger(v)||v<1||(k==="percent"&&v>50)||(k==="fixed"&&v>10000000)||(uses!==null&&(!Number.isInteger(uses)||uses<1))||(st&&en&&en<st)){toast("Periksa kode, diskon, tanggal dan batas pemakaian");return;}
+ priceSave(sb.from("nites_coupons").insert({code:c,kind:k,value:v,unit_id:g("cp-unit")||null,valid_from:st||null,valid_until:en||null,max_uses:uses,active:true}).select());
 },true);
 
 /* ---------- Kalender simpel ---------- */
