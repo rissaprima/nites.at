@@ -1609,7 +1609,7 @@ window.NITES_SCENE_PARTNER = function () { return "soon_home"; };
     ci.addEventListener("change", function () {
       if (ci.value && ci.value < min) ci.value = min;
       co.min = addDays(ci.value || min, 1);
-      if (!co.value || co.value <= ci.value) co.value = addDays(ci.value, 1);
+      if (!ci.value) co.value=""; else if (!co.value || co.value <= ci.value) co.value = addDays(ci.value, 1);
     });
 
     var avail = null, catSel = "all";
@@ -1885,7 +1885,9 @@ window.NITES_SCENE_PARTNER = function () { return "soon_home"; };
     function loadAdj(done) {
       state.adj = { early: false, late: false, ready: false };
       if (state.mode !== "night" || nightsBetween(state.from, state.to) < 1 || state.free === 0) { done(); return; }
-      Promise.all([getAvailability(addDays(state.from, -1), state.from), getAvailability(state.to, addDays(state.to, 1))]).then(function (r) {
+      var adjFrom=state.from,adjTo=state.to;
+      Promise.all([getAvailability(addDays(adjFrom, -1), adjFrom), getAvailability(adjTo, addDays(adjTo, 1))]).then(function (r) {
+        if(state.from!==adjFrom||state.to!==adjTo||state.mode!=="night")return;
         function ok(a, k) { var e = a && a[u.slug]; if (!e) return false; if (e.adj && e.adj[k] != null) return !!e.adj[k]; return e.free > 0; }
         state.adj = { early: ok(r[0], "early"), late: ok(r[1], "late"), ready: true }; done();
       }).catch(function () { done(); });
@@ -1981,7 +1983,7 @@ window.NITES_SCENE_PARTNER = function () { return "soon_home"; };
         }
         form = u.tbc ? '<div class="ok-panel"><h3>' + t("tbc") + "</h3><p>" + t("soon.d") + "</p></div>" : '<form id="bf" novalidate>' + stepBar() + body + "</form>";
       }
-      root.innerHTML =
+      var html =
         '<p class="crumb" style="padding-top:0"><a href="' + staysHref() + '">&larr; ' + t("unit.back") + "</a></p>" +
         '<div class="unit-grid"><div class="unit-info">' +
         '<div class="gallery">' + (function () { var ph = u.photos || []; window.__phAll = ph; var g = phHTML("soon_home", "main", lineChip(u), ph[0] || u.photo); ph.slice(1, 3).forEach(function (p) { g += phHTML("soon_home", "", "", p); }); return g; })() + "</div>" +
@@ -1990,16 +1992,38 @@ window.NITES_SCENE_PARTNER = function () { return "soon_home"; };
         "<h3>" + t("unit.amenities") + '</h3><ul class="amen">' + amen + "</ul>" +
         "<h3>" + t("unit.where") + "</h3>" + mapBlock() + "</div>" +
         '<aside class="book"><div class="price-line">' + '<span class="fr">' + t("card.from") + "</span> <b>" + money(u.priceIDR) + "</b> " + t("card.night") + (canTransit ? ' <span class="tp">· ' + t("mode.transit.s") + " " + money(transitTotal("2026-01-05")) + "</span>" : "") + "</div>" + form + "</aside></div>";
+      // Keep the actual date inputs mounted during asynchronous rate and availability updates.
+      // Replacing a focused native date picker closes it on mobile Safari.
+      var oldForm=root.querySelector("#bf"), oldCi=root.querySelector("#f-ci"), oldCo=root.querySelector("#f-co");
+      var stableDates=state.mode==="night"&&state.step===1&&!state.done&&oldForm&&oldCi&&oldCo&&root.dataset.renderLang===lang&&root.dataset.renderCur===cur;
+      if(stableDates){
+        var tmp=document.createElement("div");tmp.innerHTML=form;
+        var newForm=tmp.querySelector("#bf"),newCi=tmp.querySelector("#f-ci");
+        var oldRow=oldCi.closest(".row"),newRow=newCi&&newCi.closest(".row");
+        if(newForm&&oldRow&&newRow&&oldRow.parentNode===oldForm&&newRow.parentNode===newForm){
+          while(oldRow.previousSibling)oldForm.removeChild(oldRow.previousSibling);
+          while(oldRow.nextSibling)oldForm.removeChild(oldRow.nextSibling);
+          while(newForm.firstChild!==newRow)oldForm.insertBefore(newForm.firstChild,oldRow);
+          while(newRow.nextSibling)oldForm.appendChild(newRow.nextSibling);
+          if(root.dataset.bedEligible!==String(xbedP()!=null)){var ui=root.querySelector(".unit-info");var detail=document.createElement("div");detail.innerHTML=html;var newInfo=detail.querySelector(".unit-info");if(ui&&newInfo)ui.replaceWith(newInfo);}
+        }else root.innerHTML=html;
+      }else root.innerHTML=html;
+      root.dataset.renderLang=lang;root.dataset.renderCur=cur;root.dataset.bedEligible=String(xbedP()!=null);
       bind();
     }
 
+    var availSeq=0;
     function checkAvail() {
+      var seq=++availSeq;
       if (state.from && state.from < today()) { state.from = ""; state.to = ""; }
+      state.free=null;state.adj={early:false,late:false,ready:false};render();
       if (nightsBetween(state.from, state.to) > 0) {
-        getAvailability(state.from, state.to).then(function (a) {
-          state.free = a ? a[u.slug].free : null; state.demoNote = !!(a && a[u.slug].demo); loadAdj(render);
+        var from=state.from,to=state.to;
+        getAvailability(from,to).then(function (a) {
+          if(seq!==availSeq||from!==state.from||to!==state.to)return;
+          state.free = a && a[u.slug] ? a[u.slug].free : null; state.demoNote = !!(a && a[u.slug] && a[u.slug].demo); loadAdj(function(){if(seq===availSeq)render();});
         });
-      } else { state.free = null; state.adj = { early: false, late: false, ready: false }; render(); }
+      }
     }
 
     function keep() {
@@ -2019,11 +2043,13 @@ window.NITES_SCENE_PARTNER = function () { return "soon_home"; };
       document.querySelectorAll("#bf .modebar button").forEach(function (b) { b.addEventListener("click", function () { state.mode = b.getAttribute("data-mode"); state.err = ""; state.step = 1; if (state.mode === "night" && state.from && state.to && !state.adj.ready) checkAvail(); else render(); }); });
       if (td) td.addEventListener("change", function () { state.tdate = td.value < today() ? "" : td.value; render(); });
       if (ts) ts.addEventListener("change", function () { state.tstart = ts.value; render(); });
-      if (ci) ci.addEventListener("change", function () {
-        if (ci.value && ci.value < today()) { state.from = ""; state.to = ""; state.err = ""; checkAvail(); return; }
-        state.from = ci.value; if (!state.to || state.to <= state.from) state.to = addDays(state.from, 1); cpClear(); state.err = ""; checkAvail();
-      });
-      if (co) co.addEventListener("change", function () { state.to = (co.value && state.from && co.value <= state.from) || co.value < today() ? "" : co.value; cpClear(); state.err = ""; checkAvail(); });
+      if (ci) ci.onchange=function () {
+        state.from=ci.value&&ci.value>=today()?ci.value:"";
+        if(!state.from){state.to="";ci.value="";}else if(!state.to||state.to<=state.from)state.to=addDays(state.from,1);
+        if(co){co.min=addDays(state.from||today(),1);co.value=state.to;}
+        cpClear();state.err="";checkAvail();
+      };
+      if(co) co.onchange=function(){state.to=co.value&&co.value>(state.from||today())?co.value:"";if(co.value!==state.to)co.value=state.to;cpClear();state.err="";checkAvail();};
       if (g) g.addEventListener("change", function () { state.guests = g.value; });
       document.querySelectorAll("#bf input[data-x]").forEach(function (c) { c.addEventListener("change", function () {
         var id = c.getAttribute("data-x"); state.extras[id] = c.checked;
@@ -2072,7 +2098,7 @@ window.NITES_SCENE_PARTNER = function () { return "soon_home"; };
       var nx = $("#f-next"), bk = $("#f-back");
       if (nx) nx.addEventListener("click", function () { if (state.step === 2) state.adjNote = false; state.step = Math.min(3, state.step + 1); state.err = ""; render(); window.scrollTo(0, $(".book").getBoundingClientRect().top + window.pageYOffset - 70); });
       if (bk) bk.addEventListener("click", function () { keep(); state.step = Math.max(1, state.step - 1); state.err = ""; render(); });
-      f.addEventListener("submit", function (e) {
+      f.onsubmit=function (e) {
         e.preventDefault();
         if (state.step !== 3) return;
         keep();
@@ -2104,7 +2130,7 @@ window.NITES_SCENE_PARTNER = function () { return "soon_home"; };
           .then(function (r) { return r.json().catch(function () { return { ok: false }; }); })
           .then(function (j) { if (!j || j.ok !== true || !j.code) throw j; finish(j); })
           .catch(function (e) { state.err = (e && e.error === "coupon_invalid") ? cpText("Kupon tidak lagi berlaku. Hapus atau coba kode lain.","Coupon is no longer valid. Remove it or try another code.") : (e && e.error === "dates_unavailable") ? t("unit.taken") : t("pre.fail"); if(e&&e.error==="coupon_invalid"){CP.ok=false;CP.code="";CP.discount=0;CP.message=state.err;} render(); });
-      });
+      };
     }
 
     if (state.from && state.to) checkAvail(); else render();
