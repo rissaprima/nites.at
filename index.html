@@ -1670,15 +1670,16 @@ window.NITES_SCENE_PARTNER = function () { return "soon_home"; };
     function tierOf(d) { if ((ST.peak || []).some(function (r) { return d >= r[0] && d <= r[1]; })) return "pk"; var w = new Date(d + "T00:00:00Z").getUTCDay(); return (w === 5 || w === 6) ? "we" : "wd"; }
     function rateOf(o, d) { var t = tierOf(d); return t === "pk" ? (o.peakIDR || o.priceIDR) : t === "we" ? (o.weekendIDR || o.priceIDR) : o.priceIDR; }
     /* Harga dinamis: angka resmi dari server (nites-quote); hitungan lokal hanya cadangan sambil menunggu */
-    var DP = { days: null, q: {}, busy: {} };
+    var DP = { days: null, q: {}, busy: {}, errors: {} };
     var TAGSVG = '<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.2"/></svg>';
-    function dpPost(body, cb) { fetch(CFG.fn + "/nites-quote", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) }).then(function (r) { return r.ok ? r.json() : null; }).then(cb).catch(function () {}); }
+    function dpPost(body, cb) { var ctl = new AbortController(); var timer = setTimeout(function(){ctl.abort();}, 15000); fetch(CFG.fn + "/nites-quote", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body), signal: ctl.signal }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }).then(function(j){clearTimeout(timer);cb(j);}); }
     function dpDays() { if (DP.days || DP.busy.days) return; DP.busy.days = 1; var t0 = today(); dpPost({ from: t0, to: addDays(t0, 400) }, function (j) { var m = j && (j.units || []).filter(function (x) { return x.slug === u.slug; })[0]; if (m) { DP.days = m.days; render(); } }); }
     function dayRate(d) { var x = DP.days && DP.days[d]; return x ? x.p : rateOf(u, d); }
-    function quoteFor(from, to) { var k = from + "|" + to; if (DP.q[k]) return DP.q[k]; if (!DP.busy[k] && from && to && to > from) { DP.busy[k] = 1; dpPost({ unit: u.slug, check_in: from, check_out: to }, function (j) { if (j && j.total) { DP.q[k] = j; render(); } }); } return null; }
+    function quoteFor(from, to) { var k = from + "|" + to, n = nightsBetween(from,to); if (DP.q[k]) return DP.q[k]; if (!DP.busy[k] && !DP.errors[k] && n > 0 && n <= 31) { DP.busy[k] = 1; dpPost({ unit: u.slug, check_in: from, check_out: to }, function (j) { delete DP.busy[k]; if (j && Number(j.total)>0 && j.nights===n) DP.q[k] = j; else DP.errors[k] = true; if (state.from+"|"+state.to===k && state.mode==="night") { keep(); render(); } }); } return null; }
     function nightTotal(from, to) { var q = quoteFor(from, to); if (q) return q.total; var s = 0, d = from; while (d < to) { s += dayRate(d); d = addDays(d, 1); } return s; }
     function stayPrice(from, to) { var q = quoteFor(from, to), tot = money(nightTotal(from, to)); if (q && q.save_pct > 0) return '<s class="was">' + money(q.base_total) + "</s> " + tot + ' <span class="hemat">' + TAGSVG + " " + t("price.save").replace("{n}", q.save_pct) + "</span>"; return tot; }
     function monthNote(from, to) { var q = DP.q[from + "|" + to]; return (q && q.monthly) ? '<p class="note muted">' + t("unit.month").replace("{dep}", money(q.deposit || 0)) + "</p>" : ""; }
+    function quoteStatus(n){var q=quoteFor(state.from,state.to),k=state.from+"|"+state.to;if(n>31)return '<p class="note err">'+cpText("Untuk menginap lebih dari 31 malam, hubungi kami melalui WhatsApp.","For stays longer than 31 nights, please contact us via WhatsApp.")+"</p>";if(q)return '<div class="totals"><div>'+n+" "+t("unit.nights")+'</div><div class="t"><span>'+t("unit.total")+"</span><span>"+stayPrice(state.from,state.to)+"</span></div>"+(monthNote(state.from,state.to)||'<p class="note muted">'+t("unit.weekend")+"</p>")+"</div>";if(DP.errors[k])return '<p class="note err">'+cpText("Tarif belum dapat dimuat. Silakan coba lagi.","Unable to load the rate. Please try again.")+'</p><button type="button" class="btn ghost" id="quote-retry">'+cpText("Coba lagi","Try again")+"</button>";return '<p class="note muted">'+cpText("Memuat tarif aktual...","Checking current rate...")+"</p>";}
     dpDays();
     loadX(function () { if (state.mode === "night") render(); });
     function gmax() { return u.maxGuests + gcap(u.slug); }
@@ -1895,7 +1896,7 @@ window.NITES_SCENE_PARTNER = function () { return "soon_home"; };
     function cpText(id,en){return lang==="id"?id:en;}
     function cpClear(){CP.code="";CP.input="";CP.key="";CP.discount=0;CP.ok=false;CP.message="";}
     function couponField(){
-      if(state.mode!=="night")return "";
+      if(state.mode!=="night" || (quoteFor(state.from,state.to)||{}).monthly)return "";
       return '<div class="field"><label>'+cpText("Kode kupon (opsional)","Coupon code (optional)")+'</label><div class="row"><input id="f-coupon" autocomplete="off" maxlength="40" placeholder="'+cpText("Masukkan kode","Enter code")+'" value="'+esc(CP.input)+'" '+(CP.busy?"disabled":"")+'><button type="button" class="btn ghost" id="f-coupon-apply" '+(CP.busy?"disabled":"")+'>'+cpText("Pakai","Apply")+'</button></div>'+(CP.ok&&CP.key===cpKey()?'<button type="button" class="btn ghost" id="f-coupon-clear">'+cpText("Hapus kupon","Remove coupon")+'</button>':"")+(CP.message?'<p class="note '+(CP.ok?"muted":"err")+'">'+esc(CP.message)+'</p>':"")+'</div>';
     }
     function applyCoupon(){
@@ -1958,10 +1959,8 @@ window.NITES_SCENE_PARTNER = function () { return "soon_home"; };
             '<div class="field"><label>' + t("search.checkout") + " · " + (ST.checkOut || "12:00") + '</label><input type="date" id="f-co" min="' + addDays(state.from || today(), 1) + '" value="' + state.to + '"></div></div>' +
             '<div class="field"><label>' + t("search.guests") + '</label><select id="f-g">' +
             Array.apply(null, { length: gmax() }).map(function (_, i) { return '<option value="' + (i + 1) + '"' + (String(i + 1) === String(state.guests) ? " selected" : "") + ">" + (i + 1) + "</option>"; }).join("") + "</select></div>" +
-            (n > 0
-              ? '<div class="totals"><div>' + n + " " + t("unit.nights") + '</div><div class="t"><span>' + t("unit.total") + "</span><span>" + stayPrice(state.from, state.to) + '</span></div>' + (monthNote(state.from, state.to) || '<p class="note muted">' + t("unit.weekend") + "</p>") + "</div>"
-              : '<p class="note muted">' + t("unit.pick") + "</p>") +
-            timeBlock(n) + msg + '<button class="btn" type="button" id="f-next"' + (state.free === 0 || n < 1 ? " disabled" : "") + ">" + t("book.next") + "</button>";
+            (n > 0 ? quoteStatus(n) : '<p class="note muted">' + t("unit.pick") + "</p>") +
+            timeBlock(n) + msg + '<button class="btn" type="button" id="f-next"' + (state.free === 0 || n < 1 || !quoteFor(state.from,state.to) ? " disabled" : "") + ">" + t("book.next") + "</button>";
         } else if (state.step === 2) {
           var vis = PRE.filter(pVisible), feat = vis.filter(function (p) { return p.featured; }), rest = vis.filter(function (p) { return !p.featured; });
           feat.sort(function (a, b) { return (a.fo || 0) - (b.fo || 0); }); feat = feat.concat(rest.slice(0, Math.max(0, 3 - feat.length))); rest = vis.filter(function (p) { return feat.indexOf(p) < 0; });
@@ -2016,15 +2015,15 @@ window.NITES_SCENE_PARTNER = function () { return "soon_home"; };
       if (trip) trip.addEventListener("click", function () { state.tripSent = true; render(); });
       var f = $("#bf"); if (!f) return;
       var ca=$("#f-coupon-apply"),cc=$("#f-coupon-clear"),cin=$("#f-coupon"); if(ca)ca.addEventListener("click",applyCoupon);if(cc)cc.addEventListener("click",function(){keep();cpClear();render();});if(cin){cin.addEventListener("input",function(){CP.input=cin.value;});cin.addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();applyCoupon();}});}
-      var ci = $("#f-ci"), co = $("#f-co"), g = $("#f-g"), td = $("#f-td"), ts = $("#f-ts");
+      var ci = $("#f-ci"), co = $("#f-co"), g = $("#f-g"), td = $("#f-td"), ts = $("#f-ts"); var qr=$("#quote-retry"); if(qr) qr.addEventListener("click",function(){delete DP.errors[state.from+"|"+state.to];render();});
       document.querySelectorAll("#bf .modebar button").forEach(function (b) { b.addEventListener("click", function () { state.mode = b.getAttribute("data-mode"); state.err = ""; state.step = 1; if (state.mode === "night" && state.from && state.to && !state.adj.ready) checkAvail(); else render(); }); });
       if (td) td.addEventListener("change", function () { state.tdate = td.value < today() ? "" : td.value; render(); });
       if (ts) ts.addEventListener("change", function () { state.tstart = ts.value; render(); });
       if (ci) ci.addEventListener("change", function () {
         if (ci.value && ci.value < today()) { state.from = ""; state.to = ""; state.err = ""; checkAvail(); return; }
-        state.from = ci.value; if (!state.to || state.to <= state.from) state.to = addDays(state.from, 1); state.err = ""; checkAvail();
+        state.from = ci.value; if (!state.to || state.to <= state.from) state.to = addDays(state.from, 1); cpClear(); state.err = ""; checkAvail();
       });
-      if (co) co.addEventListener("change", function () { state.to = (co.value && state.from && co.value <= state.from) || co.value < today() ? "" : co.value; state.err = ""; checkAvail(); });
+      if (co) co.addEventListener("change", function () { state.to = (co.value && state.from && co.value <= state.from) || co.value < today() ? "" : co.value; cpClear(); state.err = ""; checkAvail(); });
       if (g) g.addEventListener("change", function () { state.guests = g.value; });
       document.querySelectorAll("#bf input[data-x]").forEach(function (c) { c.addEventListener("change", function () {
         var id = c.getAttribute("data-x"); state.extras[id] = c.checked;
@@ -2077,6 +2076,7 @@ window.NITES_SCENE_PARTNER = function () { return "soon_home"; };
         e.preventDefault();
         if (state.step !== 3) return;
         keep();
+        if(state.mode==="night" && !quoteFor(state.from,state.to)){state.step=1;render();return;}
         if(CP.busy)return;if(state.mode==="night"&&CP.input.trim()&&(!CP.ok||CP.key!==cpKey()||CP.input.trim().toUpperCase()!==CP.code)){state.err=cpText("Pakai atau hapus kode kupon terlebih dahulu.","Apply or remove the coupon first.");render();return;}
         var name = state.name.trim(), email = state.email.trim(), phone = state.phone.trim();
         var tr = state.mode === "transit";
