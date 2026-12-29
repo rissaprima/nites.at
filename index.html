@@ -647,8 +647,8 @@ section.after-perks { padding-top: 0; }
       hint: L("Stay package: choose one, a motorbike or a car. Only with your stay, rate follows the day. A valid driver's licence and ID are needed at hand-over.", "Paket menginap: pilih satu, motor atau mobil. Hanya bersama menginap, tarif mengikuti hari. Perlu SIM aktif dan KTP saat serah terima."),
       name: L("Motor or car", "Motor atau mobil"), desc: L("One motorbike or one car with your stay, delivered to your door.", "Satu motor atau satu mobil selama menginap, diantar ke pintumu.") },
     { id: "car-tour", group: "transport", kind: "slot", transit: false, dates: "any", per: "trip", qmax: 1, lead: 24, slots: ["07:00", "08:00", "09:00", "13:00"], tl: "pre.f.start", optLabel: "pre.f.opt",
-      options: [{ label: L("Car + driver, 12 h", "Mobil + sopir, 12 jam"), priceIDR: 650000 }, { label: L("Jogja city tour, 8 h", "Tur kota Jogja, 8 jam"), priceIDR: 700000 }, { label: L("Merapi jeep tour, 4 h", "Tur jip Merapi, 4 jam"), priceIDR: 450000 }],
-      name: L("Car & tour", "Mobil & tur"), desc: L("A car with driver or a guided tour, booked with your room.", "Mobil dengan sopir atau tur berpemandu, dipesan bareng kamar.") },
+      options: [{ label: L("Jogja city tour, 8 h", "Tur kota Jogja, 8 jam"), priceIDR: 700000 }, { label: L("Merapi jeep tour, 4 h", "Tur jip Merapi, 4 jam"), priceIDR: 450000 }],
+      name: L("Tours", "Tur"), desc: L("Explore Jogja with local guides.", "Jelajahi Jogja bersama pemandu lokal.") },
     { id: "airport-transfer", group: "transport", kind: "transfer", transit: true, per: "trip", qmax: 1, lead: 12, slots: ["06:00", "08:00", "10:00", "12:00", "14:00", "16:00", "18:00", "20:00"], tl: "pre.f.pickup", optLabel: "pre.f.route",
       options: [{ label: L("YIA airport", "Bandara YIA"), priceIDR: 250000 }, { label: L("Adisutjipto airport", "Bandara Adisutjipto"), priceIDR: 120000 }, { label: L("Tugu station", "Stasiun Tugu"), priceIDR: 80000 }],
       name: L("Airport transfer", "Transfer bandara"), desc: L("Private car between the airport or station and your studio.", "Mobil pribadi antara bandara atau stasiun dan studiomu.") },
@@ -656,7 +656,7 @@ section.after-perks { padding-top: 0; }
       name: L("Express laundry", "Laundry ekspres"), desc: L("Picked up at your door, washed, folded and back same day.", "Dijemput di pintu, dicuci, dilipat, kembali di hari yang sama.") }
   ];
   var time = (D.perks || []).filter(function (p) { return p.group === "time" || p.id === "extra-bed" || p.id === "extra-pax"; });
-  PRE.forEach(function (p) { p.pre = true; p.tbc = true; if (p.options) p.priceIDR = Math.min.apply(null, p.options.map(function (o) { return o.priceIDR; })); });
+  PRE.forEach(function (p) { p.pre = true; p.comingSoon = p.id !== "motorbike-rental"; p.tbc = p.comingSoon; if (p.options) p.priceIDR = Math.min.apply(null, p.options.map(function (o) { return o.priceIDR; })); });
   D.perks = time.concat(PRE);
   /* Atur per unit: { itemId: { off: true, priceIDR: n, lead: jam } }. Kosong = ikut default. */
   D.preorderUnits = { _note: "per-unit override, tbc" };
@@ -1745,7 +1745,7 @@ window.NITES_SCENE_PARTNER = function () { return "soon_home"; };
       return '<div class="stepbar">' + [1, 2, 3].map(function (i) { return '<span class="' + (state.step === i ? "on" : state.step > i ? "past" : "") + '">' + t("book.s" + i) + "</span>"; }).join("") + "</div>";
     }
     /* ---------- PREORDER (vendor) ---------- */
-    var PRE = DATA.perks.filter(function (p) { return p.pre; });
+    var PRE = DATA.perks.filter(function (p) { return p.pre && !p.comingSoon; });
     var PGROUPS = ["pkg", "stay", "transport"];
     var quiet = false;
     function ucfg(p) { return ((DATA.preorderUnits || {})[u.slug] || {})[p.id] || {}; }
@@ -1777,7 +1777,7 @@ window.NITES_SCENE_PARTNER = function () { return "soon_home"; };
       return pDates(p);
     }
     function pVisible(p) {
-      if (ucfg(p).off) return false;
+      if (p.comingSoon || ucfg(p).off) return false;
       if (p.kind === "package") return state.mode === "transit" && !!state.tdate && Date.parse(state.tdate + "T" + state.tstart + ":00+07:00") - Date.now() >= leadOf(p) * 36e5;
       if (state.mode === "transit" && !p.transit) return false;
       if (p.kind === "transfer" && state.mode !== "transit") return nightsBetween(state.from, state.to) > 0 && [state.from, state.to].some(function (d) { return pSlots(p, d).length; });
@@ -1939,8 +1939,7 @@ window.NITES_SCENE_PARTNER = function () { return "soon_home"; };
           (state.held && state.bookingId ? '<a class="btn" target="_blank" rel="noopener" href="https://wa.me/6281211018010?text=' + encodeURIComponent(t("unit.held.msg").replace("{code}", state.bookingId).replace("{unit}", L(u.name)).replace("{from}", state.heldFrom).replace("{to}", state.heldTo).replace("{total}", money(state.heldTotal || 0))) + '">' + t("unit.held.wa") + "</a>" : "") +
           (state.donePre.length ? '<div class="presum"><b>' + t("pre.sub") + "</b>" + state.donePre.map(function (x) { return "<div>" + esc(x.name) + (x.qty > 1 ? " × " + x.qty : "") + " · " + x.date + " " + x.time + ' <span class="pst">' + t("pre.status") + "</span></div>"; }).join("") + '<p class="note muted">' + t("pre.later") + "</p></div>" : "") + "</div>" +
           '<div class="trip"><h3>' + t("book.trip.t") + '</h3><p class="muted note">' + t("book.trip.d") + "</p>" +
-          acts.map(function (x) { return xrow({ id: x.slug, photo: x.photo, name: x.name, desc: x.tagline, priceIDR: x.priceIDR }, "trip", !!state.trip[x.slug]); }).join("") +
-          (state.tripSent ? '<p class="note ok-note">' + t("book.trip.ok") + "</p>" : '<button class="btn" type="button" id="f-trip">' + t("book.trip.add") + "</button>") + "</div>";
+          '<span class="pre-opt">' + t("tbc") + '</span></div>';
       } else {
         var msg = "";
         if (state.err) msg = '<p class="note err">' + state.err + "</p>";
@@ -1971,7 +1970,7 @@ window.NITES_SCENE_PARTNER = function () { return "soon_home"; };
           var allHTML = state.preAll ? PGROUPS.map(function (g) { var l = rest.filter(function (p) { return p.group === g; }); return l.length ? "<h4>" + t("pre.g." + g) + "</h4>" + l.map(preRow).join("") : ""; }).join("") : "";
           body = extraBlock() + '<h3 class="pre-t">' + t("pre.t") + ' <span class="pre-opt">' + t("pre.optb") + '</span></h3><p class="muted note">' + t("pre.opt") + '</p><p class="muted note">' + t("pre.note") + "</p>" +
             (state.adjNote ? '<p class="note err">' + t("pre.adjusted") + "</p>" : "") +
-            shown.map(preRow).join("") + (vis.length ? "" : '<p class="note muted">' + t("pre.none") + "</p>") +
+            shown.map(preRow).join("") + (vis.length ? "" : '<p class="note muted">' + t("pre.none") + "</p>") + '<p class="note muted"><span class="pre-opt">' + t("tbc") + "</span> " + cpText("Perks lainnya sedang disiapkan.", "Other perks are being prepared.") + "</p>" +
             (rest.length ? '<button type="button" class="btn ghost pre-all" id="f-all">' + (state.preAll ? t("pre.less") : t("pre.all") + " (" + rest.length + ")") + "</button>" : "") + allHTML +
             summary(n) + '<div class="btnrow"><button class="btn ghost" type="button" id="f-back">' + t("book.back") + '</button><button class="btn" type="button" id="f-next"' + (xneed() && !xchosen() ? " disabled" : "") + ">" + (preChosen().length || xchosen() ? t("book.next") : t("book.skip")) + "</button></div>";
         } else {
@@ -2139,7 +2138,8 @@ window.NITES_SCENE_PARTNER = function () { return "soon_home"; };
 
   /* ---------- PERKS ---------- */
   function perkCard(p) {
-    return '<div class="card">' + phHTML("soon_home", "", "", p.photo) + '<div class="body"><h3>' + esc(L(p.name)) + '</h3><p class="muted" style="font-size:.9rem">' + esc(L(p.desc)) + '</p><div class="price">' + '<span class="fr">' + t("card.from") + "</span> <b>" + money(p.priceIDR) + "</b>" + (p.per ? ' <span class="u">' + t("per." + p.per) + "</span>" : "") + "</div>" + "" + "</div></div>";
+    var price = p.comingSoon ? '<span class="pre-opt">' + t("tbc") + '</span>' : '<div class="price"><span class="fr">' + t("card.from") + '</span> <b>' + money(p.priceIDR) + '</b>' + (p.per ? ' <span class="u">' + t("per." + p.per) + '</span>' : '') + '</div>';
+    return '<div class="card">' + phHTML("soon_home", "", "", p.photo) + '<div class="body"><h3>' + esc(L(p.name)) + '</h3><p class="muted" style="font-size:.9rem">' + esc(L(p.desc)) + '</p>' + price + '</div></div>';
   }
   function initPerks() {
     function render() {
@@ -2173,7 +2173,7 @@ window.NITES_SCENE_PARTNER = function () { return "soon_home"; };
   }
   function activityCard(a) {
     return '<a class="card" href="' + link("activity", "slug=" + a.slug) + '">' + phHTML("soon_home", "", t("cat." + a.category), a.photo) +
-      '<div class="body"><div class="meta">' + esc(L(a.duration)) + "</div><h3>" + esc(L(a.name)) + '</h3><p class="muted" style="font-size:.9rem">' + esc(L(a.tagline)) + '</p><div class="price">' + '<span class="fr">' + t("card.from") + "</span> <b>" + money(a.priceIDR) + "</b> / " + t("act.pp") + "</div>" + "" + "</div></a>";
+      '<div class="body"><div class="meta">' + esc(L(a.duration)) + '</div><h3>' + esc(L(a.name)) + '</h3><p class="muted" style="font-size:.9rem">' + esc(L(a.tagline)) + '</p><span class="pre-opt">' + t("tbc") + '</span></div></a>';
   }
   function stayCard(u) {
     return '<a class="card" href="' + link("unit", "slug=" + u.slug) + '">' + phHTML("soon_home", "", lineChip(u), u.photo) +
@@ -2235,7 +2235,7 @@ window.NITES_SCENE_PARTNER = function () { return "soon_home"; };
         "<h1>" + esc(L(pt.name)) + '</h1><p class="muted">' + esc(L(pt.tagline)) + "</p>" +
         '<div class="hero-img">' + phHTML("soon_home", "", "", pt.photo) + "</div>" +
         '<p class="txt">' + esc(L(pt.about)) + "</p>" +
-        '<div class="perk-box"><span class="brand">' + t("card.from") + " " + money(pt.priceIDR) + " / " + t("act.pp") + "</span><p>" + t("act.book") + "</p>" + "" + "</div></article>" +
+        '<div class="perk-box"><span class="brand">' + t("tbc") + "</span><p>" + t("cs.d") + "</p></div></article>" +
         '<div class="block"><h3>' + t("p.near") + '</h3><div class="grid">' + pt.units.slice(0, 3).map(function (s) { return stayCard(unitBySlug(s)); }).join("") + "</div></div>" +
         (pt.posts.length ? '<div class="block"><h3>' + t("p.featured") + '</h3><div class="grid">' + pt.posts.map(function (s) { return postCard(postBySlug(s)); }).join("") + "</div></div>" : "") +
         seoNote("/activities/" + pt.slug + ".html", "Event/Service + BreadcrumbList");
