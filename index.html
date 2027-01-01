@@ -2107,10 +2107,17 @@ window.NITES_SCENE_PARTNER = function () { return "soon_home"; };
         if (!tr && state.from && state.from < today()) { state.from = ""; state.to = ""; render(); return; }
         var n = tr ? 1 : nightsBetween(state.from, state.to);
         if (n < 1 || (tr && (!state.tdate || tierOf(state.tdate) !== "wd")) || !name || !/^\S+@\S+\.\S+$/.test(email) || !phone) { state.err = t("unit.invalid"); render(); return; }
+        if (tr && Date.parse(state.tdate + "T" + state.tstart + ":00+07:00") <= Date.now()) { state.err = lang === "id" ? "Jam mulai sudah lewat. Pilih jam atau tanggal lain." : "That start time has passed. Pick another time or date."; render(); return; }
+        /* WhatsApp and email must be usable, so confirmations and reminders arrive */
+        var ph = phone.replace(/[^\d+]/g, ""); if (/^8/.test(ph)) ph = "0" + ph; else if (/^628/.test(ph)) ph = "+" + ph;
+        if (!/^(\+62|0)8\d{7,11}$/.test(ph) && !/^\+(?!62)[1-9]\d{7,14}$/.test(ph)) { state.err = lang === "id" ? "Nomor WhatsApp belum benar. Awali dengan 08, atau + dan kode negara." : "That WhatsApp number doesn't look right. Start with 08, or + and your country code."; render(); return; }
+        var typo = { "gmial.com": "gmail.com", "gmai.com": "gmail.com", "gmal.com": "gmail.com", "gamil.com": "gmail.com", "gnail.com": "gmail.com", "gmail.co": "gmail.com", "gmail.con": "gmail.com", "yaho.com": "yahoo.com", "yahoo.con": "yahoo.com", "hotmial.com": "hotmail.com" }[email.split("@")[1].toLowerCase()];
+        if (typo || !/^[^\s@]+@[^\s@]+\.[A-Za-z]{2,}$/.test(email)) { state.err = lang === "id" ? "Email belum benar." + (typo ? " Maksudmu @" + typo + "?" : "") : "That email doesn't look right." + (typo ? " Did you mean @" + typo + "?" : ""); render(); return; }
+        if (ph.charAt(0) === "0") ph = "+62" + ph.slice(1);
+        phone = ph;
         xfix();
         if (xneed() && !xchosen()) { state.step = 2; state.err = t(xbedP() != null ? "xg.need" : "xg.paxOnly"); render(); return; }
         if (revalidate()) { state.err = t("pre.adjusted"); render(); return; }
-        if (tr) { var wt = "Hi Nites.at, I would like a transit stay at " + L(u.name) + " on " + state.tdate + ", " + state.tstart + "-" + endTime(state.tstart) + ", " + state.guests + " guest(s). Name: " + name + "."; window.open("https://wa.me/6281211018010?text=" + encodeURIComponent(wt), "_blank"); state.err = t("transit.wa"); render(); return; }
         var btn = $("#f-go"); btn.disabled = true; btn.textContent = t("unit.sending");
         var chosen = DATA.perks.filter(function (p) { return state.extras[p.id]; }).map(function (p) { return { id: p.id, qty: qty(p), unitIDR: unitPrice(p), per: p.per, option: p.options ? L(p.options[optIdx(p)].label) : undefined }; });
         var pre = preChosen().map(function (p) {
@@ -2123,7 +2130,8 @@ window.NITES_SCENE_PARTNER = function () { return "soon_home"; };
         var items = DATA.perks.filter(function (p) { return !p.pre && state.extras[p.id]; }).map(function (p) { return { item_id: p.id, option: p.options ? p.options[optIdx(p)].label.en : undefined, qty: qty(p) }; });
         pre.forEach(function (x) { items.push({ item_id: x.id, option: x.option, qty: x.qty, days: x.days, upgrade: x.upgrade, delivery_date: x.date, delivery_slot: x.time, note: noteOf(x) }); });
         var payload = { unit: u.slug, check_in: state.from, check_out: state.to, guests: +state.guests, guest_name: name, guest_email: email, guest_phone: phone, lang: lang, items: items, coupon: cpDiscount()?CP.code:undefined };
-        function finish(j) { if (j.payment_url) { window.location.href = j.payment_url; return; } state.done = true; state.demo = false; state.held = true; state.donePre = pre; state.bookingId = j.code; state.heldTotal = j.total; state.heldDeposit = j.deposit || 0; state.heldFrom = state.from; state.heldTo = state.to; state.err = ""; state.pre = {}; window.NITES_PRE_KEEP = null; render(); }
+        if (tr) { payload.mode = "transit"; payload.check_in = payload.check_out = state.tdate; payload.start_time = state.tstart; payload.end_time = endTime(state.tstart); payload.items = []; payload.coupon = undefined; }
+        function finish(j) { if (j.payment_url) { window.location.href = j.payment_url; return; } state.done = true; state.demo = false; state.held = true; state.donePre = pre; state.bookingId = j.code; state.heldTotal = j.total; state.heldDeposit = j.deposit || 0; state.heldFrom = tr ? state.tdate + " " + state.tstart : state.from; state.heldTo = tr ? endTime(state.tstart) : state.to; state.err = ""; state.pre = {}; window.NITES_PRE_KEEP = null; render(); }
         fetch(CFG.fn + "/nites-create-booking", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) })
           .then(function (r) { return r.json().catch(function () { return { ok: false }; }); })
           .then(function (j) { if (!j || j.ok !== true || !j.code) throw j; finish(j); })
@@ -2498,7 +2506,7 @@ window.NITES_SCENE_PARTNER = function () { return "soon_home"; };
     if(status==="paid"){
       line(id?"✓ Pembayaran berhasil":"✓ Payment successful","margin:0;font-size:19px;font-weight:750");
       line((id?"Booking terkonfirmasi: ":"Booking confirmed: ")+code,"margin:4px 0;font-weight:700");
-      if(current.building&&current.check_in&&current.check_out)line(current.building+" · "+current.check_in+" – "+current.check_out);
+      if(current.mode==="transit")line(current.building+" · "+current.check_in+" · "+current.start_time+"–"+current.end_time);else if(current.building&&current.check_in&&current.check_out)line(current.building+" · "+current.check_in+" – "+current.check_out);
       line(id?"Bukti pembayaran dikirim ke email pemesanan. Hubungi admin via WhatsApp untuk koordinasi check-in dan serah terima kunci.":"A payment receipt is sent to the booking email. Contact our admin on WhatsApp for check-in and key handover.");
       var a=document.createElement("a");a.textContent=id?"Konfirmasi via WhatsApp":"Confirm via WhatsApp";a.target="_blank";a.rel="noopener noreferrer";
       var msg=id?"Halo Admin Nites.at, pembayaran booking "+code+" sudah berhasil.":"Hello Nites.at, payment for booking "+code+" has been successful.";
@@ -2563,3 +2571,21 @@ window.NITES_SCENE_PARTNER = function () { return "soon_home"; };
   document.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
 })();
 </script>
+<style>
+/* date, time and choice boxes: one fixed size and one look on every phone */
+.search input:not([type=checkbox]):not([type=radio]), .search select, .field input:not([type=checkbox]):not([type=radio]), .field select {
+  -webkit-appearance: none; -moz-appearance: none; appearance: none; box-sizing: border-box; width: 100%; min-width: 0; max-width: 100%;
+  height: 48px; min-height: 48px; max-height: 48px; margin: 0; padding: 0 12px; line-height: normal; text-align: left;
+}
+.search input[type=date], .field input[type=date] { display: flex; align-items: center; }
+.search select, .field select, .xrow .pfield select {
+  -webkit-appearance: none; -moz-appearance: none; appearance: none; padding-right: 32px;
+  background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%235f7a82' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 12px center / 12px 8px;
+}
+.xrow .pfield select { height: 40px; }
+input[type=date]::-webkit-date-and-time-value { text-align: left; margin: 0; }
+input[type=date]::-webkit-datetime-edit, input[type=date]::-webkit-datetime-edit-fields-wrapper { padding: 0; }
+input[type=date]::-webkit-calendar-picker-indicator { margin: 0 0 0 auto; }
+.book .row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: end; }
+.search { align-items: end; }
+</style>

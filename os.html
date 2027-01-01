@@ -1087,9 +1087,9 @@ function repDoc(pid,mi){const K=KXM,p=PD[pid],f=finOne(pid,mi),M=MONS[mi];K.setA
  sec.push(K.H("Statement · "+M.label)+K.TBL(["Line","Amount"],[["<b>"+(S.brand==="lelana"?"Stays":"Rooms")+"</b> · "+f.nights+" nights",rp(f.room)],...f.roomBy.map(r=>["&nbsp;&nbsp;"+r[0],rp(r[1])]),["<b>Non-room extras</b>",rp(f.extra)],...f.ext.map(e=>["&nbsp;&nbsp;"+e.n+" · "+e.o+" orders",rp(e.rev)]),["<b>Gross revenue</b>","<b>"+rp(f.gross)+"</b>"],["Local tax ("+p.fin.tax+"%"+(p.fin.incl?", included in price":"")+")","− "+rp(p.fin.incl?f.taxAmt:0)],["<b>Revenue after tax</b>","<b>"+rp(f.revNet)+"</b>"]]));
  sec.push(K.H("Operating costs")+K.TBL(["Cost","Amount"],[...f.fixed.map(a=>[a.n,rp(a.amt)]),...f.auto.map(a=>[a[0],rp(a[2])]),...f.man.map(m=>[m.c+" · "+m.v,rp(m.a)]),["<b>Total costs</b>","<b>− "+rp(f.opex)+"</b>"]]));
  sec.push(K.H("Cost per room")+K.TBL(["Room","Revenue","Costs","Margin"],alloc(pid,mi).map(r=>[r.n,M0(r.rev),M0(r.total),M0(r.net)])));
- sec.push(K.H("Owner payout")+K.TBL(["Line","Amount"],[["Net revenue",rp(f.net)],["Komplex fee "+p.fin.fee+"% of revenue","− "+rp(f.fee)],["<b>Transferred to owner</b>","<b>"+rp(f.pay)+"</b>"]]));
- let perf=[];try{perf=K.DOC_BUILDERS.report("x").sections.slice(1)}catch(e){}
- sec.push(K.H("Performance"));
+ sec.push(K.H("Owner payout")+K.TBL(["Line","Amount"],[["Net revenue",rp(f.net)],...(window.KXFEE||!window.LIVE?[["Komplex fee "+p.fin.fee+"% of revenue","− "+rp(f.fee)]]:[]),["<b>Transferred to owner</b>","<b>"+rp(f.pay)+"</b>"]]));
+ let perf=[];if(!window.LIVE){try{perf=K.DOC_BUILDERS.report("x").sections.slice(1)}catch(e){}
+ sec.push(K.H("Performance"));}
  const d=K.finalizeDoc({title:"Report · "+M.label,summary:p.name,sections:[...sec,...perf]},"report");d.prop=p.name;d.city=p.city;return d}
 
 function alloc(pid,mi){const p=PD[pid],f=finOne(pid,mi),us=p.units,n=us.length;if(!n)return[];
@@ -1116,7 +1116,7 @@ function finBar(pid,mi){const ids=pidList();return `<div class="strip">${ids.len
 function docModal(){const d=S.doc?KXM.DOCS[S.doc]:null;if(!d)return "";const rep=S.doc.startsWith("rep_"),can=R().queue.includes("fin");
  return `<div class="docmodal on"><div class="dm-box"><div class="dm-head"><div><div class="dm-title">${d.title}</div><div class="dm-meta">${d.prop} · ${d.city} · ${d.stamp} · Ref ${d.ref}</div></div><div class="dm-act"><button data-dcp>Copy text</button><button data-dpr>Print / Save PDF</button>${rep&&can?`<button data-dsend>Send to owner</button>`:""}<button class="pri" data-dc>Close</button></div></div><div class="dm-body"><div class="dm-paper"><div class="pr-head"><div class="pr-brand">nites.at</div><div class="pr-ref">${d.ref}</div></div><h2>${d.title}</h2><div class="pr-meta">${d.prop} · ${d.city} · generated ${d.stamp}</div><div class="doc">${d.sections.join("")}</div><div class="pr-foot">Prepared with Komplex for nites.at</div></div></div></div></div>`}
 const PG={
-settings(){const on=typeof SND!=="undefined"&&SND&&SND.on;return `<h1>Settings</h1><div class="card"><div class="row"><div class="grow"><b>Theme</b><small>${S.theme==="dark"?"Dark":"Light"}</small></div><button class="btn g s" data-th="${S.theme==="dark"?"light":"dark"}">${S.theme==="dark"?"Switch to light":"Switch to dark"}</button></div><div class="row"><div class="grow"><b>Language</b><small>${window.OSLANG==="en"?"English":"Bahasa Indonesia"}</small></div><button class="btn g s" data-lang>${window.OSLANG==="en"?"Bahasa Indonesia":"English"}</button></div><div class="row"><div class="grow"><b>Booking sound</b><small>${on?"On: plays a chime for new bookings and payments":"Off"}</small></div><button class="btn g s" data-snd>${on?"Turn off":"Turn on"}</button></div><div class="row"><div class="grow"><b>Account</b><small>Sign out of Komplex OS on this device</small></div><button class="btn g s" data-so>Sign out</button></div></div>`},
+settings(){const on=typeof SND!=="undefined"&&SND&&SND.on;return `<h1>Settings</h1><div class="card"><div class="row"><div class="grow"><b>Theme</b><small>${S.theme==="dark"?"Dark":"Light"}</small></div><button class="btn g s" data-th="${S.theme==="dark"?"light":"dark"}">${S.theme==="dark"?"Switch to light":"Switch to dark"}</button></div><div class="row"><div class="grow"><b>Language</b><small>${window.OSLANG==="en"?"English":"Bahasa Indonesia"}</small></div><button class="btn g s" data-lang>${window.OSLANG==="en"?"Bahasa Indonesia":"English"}</button></div><div class="row"><div class="grow"><b>Booking sound</b><small>${on?"On: plays a chime for new bookings and payments":"Off"}</small></div><button class="btn g s" data-snd>${on?"Turn off":"Turn on"}</button></div><div class="row"><div class="grow"><b>Management fee</b><small>${window.KXFEE?(window.OSLANG==="en"?"On: 15% of revenue":"Aktif: 15% dari pendapatan"):(window.OSLANG==="en"?"Off: the units are your own":"Mati: unit milik sendiri")}</small></div><button class="btn g s" data-fee>${window.KXFEE?"Turn off":"Turn on"}</button></div><div class="row"><div class="grow"><b>Account</b><small>Sign out of Komplex OS on this device</small></div><button class="btn g s" data-so>Sign out</button></div></div>`},
 today(){const arr=BK.filter(b=>b.s===0),dep=BK.filter(b=>b.s<0&&b.s+b.n===1);
  return `<h1>Today</h1>${tilesToday()}
  <div class="two"><div><h2>Arrivals</h2><div class="card">${arr.map(b=>guestRow(b,b.x.some(x=>x.startsWith("Early"))?"12:00 (early)":"14:00")).join("")}</div></div><div><h2>Departures</h2><div class="card">${dep.map(b=>guestRow(b,b.x.some(x=>x.startsWith("Late"))?"14:00 (late)":"12:00")).join("")}</div></div></div>
@@ -1144,8 +1144,8 @@ fin(){const pid=FP(),mi=S.fm,f=finSel(pid,mi),L=(a,b,c)=>`<div class="l ${c||"i"
  return `<h1>Finance</h1>${finBar(pid,mi,true)}
  <div class="tiles" style="--c:4;--cm:2"><div class="tile sm"><span>Gross</span><b>${M0(f.gross)}</b></div><div class="tile sm"><span>Costs</span><b>${M0(f.opex)}</b></div><div class="tile sm"><span>Tax</span><b>${M0(f.taxAmt)}</b></div><div class="tile sm"><span>Net</span><b>${M0(f.net)}</b></div></div>
  <div class="two"><div><h2>Revenue</h2><div class="card stm">${L((S.brand==="lelana"?"Stays":"Rooms")+" · "+f.nights+" nights",rp(f.room),"h")}${f.roomBy.map(r=>L(r[0],rp(r[1]))).join("")}${L("Non-room extras",rp(f.extra),"h")}${f.ext.map(e=>L(e.n+" · "+e.o,rp(e.rev))).join("")}${L("Gross revenue",rp(f.gross),"t")}</div></div>
- <div><h2>Result</h2><div class="card stm">${L("Gross revenue",rp(f.gross),"h")}${L("Local tax "+(pid==="all"?"":PD[pid].fin.tax+"%"),"− "+rp(f.taxAmt))}${L("Operating costs","− "+rp(f.opex),"h")}${f.fixed.map(a=>L(a.n,rp(a.amt))).join("")}${f.auto.map(a=>L(a[0],rp(a[2]))).join("")}${f.man.map(m=>L(m.c,rp(m.a))).join("")}${L("Net revenue",rp(f.net),"h")}${L("Komplex fee 15% of revenue","− "+rp(f.fee))}${L("To owner",`<span style="color:var(--teal)">${rp(f.pay)}</span>`,"t")}</div></div></div>
- ${pid==="all"&&f.list.length>1?`<h2>By property</h2><div class="card">${f.list.map(x=>`<div class="row"><div class="grow"><b>${PD[x.pid].name}</b><small>${x.nights} nights · gross ${M0(x.gross)} · costs ${M0(x.opex)}</small></div><div class="num"><b class="mono">${M0(x.pay)}</b></div></div>`).join("")}</div>`:""}`},
+ <div><h2>Result</h2><div class="card stm">${L("Gross revenue",rp(f.gross),"h")}${L("Local tax "+(pid==="all"?"":PD[pid].fin.tax+"%"),"− "+rp(f.taxAmt))}${L("Operating costs","− "+rp(f.opex),"h")}${f.fixed.map(a=>L(a.n,rp(a.amt))).join("")}${f.auto.map(a=>L(a[0],rp(a[2]))).join("")}${f.man.map(m=>L(m.c,rp(m.a))).join("")}${L("Net revenue",rp(f.net),"h")}${window.KXFEE||!window.LIVE?L("Komplex fee 15% of revenue","− "+rp(f.fee)):""}${L("To owner",`<span style="color:var(--teal)">${rp(f.pay)}</span>`,"t")}</div></div></div>
+ ${pid==="all"&&f.list.length>1?`<h2>By property</h2><div class="card">${f.list.map(x=>`<div class="row"><div class="grow"><b>${PD[x.pid].name}</b><small>${x.nights} nights · gross ${M0(x.gross)} · costs ${M0(x.opex)}</small></div><div class="num"><b class="mono">${M0(x.pay)}</b></div></div>`).join("")}${f.loose?`<div class="row"><div class="grow"><b>Belum dibagi ke unit</b><small>Biaya dari Komplex I/O</small></div><div class="num"><b class="mono">${M0(-f.loose)}</b></div></div>`:""}</div>`:""}`},
 opex(){const pid=FP(),mi=S.fm,f=finSel(pid,mi),st=S.rcpt,man=f.man.reduce((a,m)=>a+m.a,0),fx=f.fixed.reduce((a,c)=>a+c.amt,0),vr=f.opex-fx-man,canE=S.role==="owner"||S.role==="finance";
  const one=pid!=="all"?PD[pid]:null;
  const editor=one&&canE?`<h2>Monthly costs</h2><div class="card">${one.fin.costs.map((c,i)=>`<div class="erow"><div class="fg"><label class="fl">Cost<input class="inp" data-fp="${pid}|fin.costs.${i}.n|s" value="${c.n}"></label><label class="fl">Amount (Rp)<input class="inp" type="number" inputmode="numeric" data-fp="${pid}|fin.costs.${i}.amt|n" value="${c.amt}"></label><label class="fl">Type<select class="sel" data-fp="${pid}|fin.costs.${i}.c|s">${["Staff","Utilities","Other"].map(t=>`<option ${c.c===t?"selected":""}>${t}</option>`).join("")}</select></label><label class="fl">Split across rooms<select class="sel" data-fp="${pid}|fin.costs.${i}.al|s">${ALK.map(k=>`<option value="${k[0]}" ${c.al===k[0]?"selected":""}>${k[1]}</option>`).join("")}</select></label>${c.al==="un"?`<label class="fl">Room<select class="sel" data-fp="${pid}|fin.costs.${i}.u|n">${one.units.map((u,j)=>`<option value="${j}" ${+c.u===j?"selected":""}>${u.n}</option>`).join("")}</select></label>`:""}</div><button class="x" data-ucd="${pid},${i}" aria-label="Remove">×</button></div>`).join("")}<div style="margin-top:10px"><button class="btn g s" data-uca>+ Add cost</button></div></div>`:"";
@@ -1153,9 +1153,9 @@ opex(){const pid=FP(),mi=S.fm,f=finSel(pid,mi),st=S.rcpt,man=f.man.reduce((a,m)=
  const split=`<h2>Cost per room</h2><div class="card">${al.map(r=>{const k=r.pid+"|"+r.n,o=(S.ux||{})[k];return `<div class="row" data-ux="${k}" style="cursor:pointer"><div class="grow"><b>${r.n}</b><small>${pid==="all"?PD[r.pid].name+" · ":""}Revenue ${M0(r.rev)} · Costs ${M0(r.total)}</small></div><b class="mono" style="color:${r.net<0?"var(--bad,#F5455C)":"var(--teal)"}">${M0(r.net)}</b></div>${o?`<div class="det" style="grid-template-columns:1fr 1fr">${r.cost.map(c=>`<div><small>${c[0]}</small>${rp(c[1])}</div>`).join("")}</div>`:""}`}).join("")}</div>`;
  return `<h1>Opex</h1>${finBar(pid,mi,true)}
  <div class="tiles" style="--c:4;--cm:2"><div class="tile sm"><span>Total</span><b>${T0(f.opex)}</b></div><div class="tile sm"><span>Fixed</span><b>${T0(fx)}</b></div><div class="tile sm"><span>Variable</span><b>${T0(vr)}</b></div><div class="tile sm"><span>Receipts</span><b>${T0(man)}</b></div></div>
- <div class="card">${f.fixed.map(e=>`<div class="row"><div class="rc">▤</div><div class="grow"><b>${e.n}</b><small>${e.c} · ${(ALK.find(k=>k[0]===e.al)||ALK[0])[1]}</small></div><span class="pill p-b hide-m">Fixed</span><b class="mono">${rp(e.amt)}</b></div>`).join("")}${f.auto.map(e=>`<div class="row"><div class="rc">⚙</div><div class="grow"><b>${e[0]}</b><small>${e[1]}</small></div><span class="pill p-t hide-m">Automatic</span><b class="mono">${rp(e[2])}</b></div>`).join("")}${f.man.map(m=>`<div class="row"><div class="rc">▣</div><div class="grow"><b>${m.c}</b><small>${m.v} · ${PD[m.p].name}</small></div><span class="pill p-g hide-m">Receipt</span><b class="mono">${rp(m.a)}</b></div>`).join("")}</div>
+ <div class="card">${f.fixed.map(e=>`<div class="row"><div class="rc">▤</div><div class="grow"><b>${e.n}</b><small>${e.c} · ${(ALK.find(k=>k[0]===e.al)||ALK[0])[1]}</small></div><span class="pill p-b hide-m">Fixed</span><b class="mono">${rp(e.amt)}</b></div>`).join("")}${f.auto.map(e=>`<div class="row"><div class="rc">⚙</div><div class="grow"><b>${e[0]}</b><small>${e[1]}</small></div><span class="pill p-t hide-m">Automatic</span><b class="mono">${rp(e[2])}</b></div>`).join("")}${f.man.map(m=>`<div class="row"><div class="rc">▣</div><div class="grow"><b>${m.c}</b><small>${m.v} · ${(PD[m.p]||{name:"Belum dibagi ke unit"}).name}</small></div><span class="pill p-g hide-m">Receipt</span><b class="mono">${rp(m.a)}</b></div>`).join("")}</div>
  ${editor}${split}
- <h2>Receipt reader · Costs agent</h2><div class="card"><div class="stp"><span class="${st>=0?"on":""}">1 Snap</span><span class="${st>=1?"on":""}">2 Read</span><span class="${st>=2?"on":""}">3 Confirm</span></div><div class="two" style="align-items:start">
+ <h2 class="kxs">Receipt reader · Costs agent</h2><div class="card"><div class="stp"><span class="${st>=0?"on":""}">1 Snap</span><span class="${st>=1?"on":""}">2 Read</span><span class="${st>=2?"on":""}">3 Confirm</span></div><div class="two" style="align-items:start">
  <div class="rcpt"><div style="justify-content:center;font-weight:700">TOKO TEKNIK JAYA</div><div style="justify-content:center">Jl. Magelang Km 7, Sleman</div><hr><div><span>12/11/2026</span><span>10:42</span></div><hr><div><span>Servis AC 1PK</span><span>350.000</span></div><div><span>Freon R32</span><span>250.000</span></div><div><span>Ongkos teknisi</span><span>150.000</span></div><hr><div style="font-weight:700"><span>TOTAL</span><span>750.000</span></div></div>
  <div>${st===0?`<button class="btn" data-act="read" ${allowedAct("opex")?"":"disabled"}>Snap a receipt</button>`:st===1?`<small style="color:var(--dim)">Reading receipt…</small>`:`<div style="display:flex;gap:8px;align-items:center;margin-bottom:10px"><span class="pill p-t">Read by AI</span><small style="color:var(--mut)">Check before saving</small></div><div class="two" style="gap:10px"><label class="fl">Vendor<input class="inp" id="rc-v" value="Toko Teknik Jaya"></label><label class="fl">Amount<input class="inp" id="rc-a" type="number" value="750000"></label><label class="fl">Category<select class="sel" id="rc-c">${["Maintenance","Supplies","Utilities","Staff","Other"].map(c=>`<option>${c}</option>`).join("")}</select></label><label class="fl">Property<select class="sel" id="rc-p">${pidList().map(i=>`<option value="${i}" ${(pid===i||(pid==="all"&&i==="NA-01"))?"selected":""}>${PD[i].name}</option>`).join("")}</select></label></div><div style="margin-top:12px;display:flex;gap:8px"><button class="btn" data-act="save">Save</button><button class="btn g" data-act="again">Cancel</button></div>`}</div></div></div>`},
 tax(){const pid=FP(),mi=S.fm,f=finSel(pid,mi),L=pid==="all"?pidList().map(i=>finOne(i,mi)):[f],k=pid+"|"+mi,done=(S.txd||{})[k];
@@ -1163,7 +1163,7 @@ tax(){const pid=FP(),mi=S.fm,f=finSel(pid,mi),L=pid==="all"?pidList().map(i=>fin
  <div class="tiles" style="--c:3;--cm:3"><div class="tile sm"><span>Tax</span><b>${T0(f.taxAmt)}</b></div><div class="tile sm"><span>Taxable</span><b>${T0(f.gross)}</b></div><div class="tile sm"><span>Status</span><b>${done?"Remitted":"Due"}</b></div></div>
  <div class="card">${L.map(x=>{const p=PD[x.pid];return `<div class="row"><div class="grow"><b>${p.name}</b><small>${p.fin.tax}% · ${p.fin.incl?"included in price":"added to price"} · base ${M0(x.gross)}</small></div><b class="mono">${rp(x.taxAmt)}</b></div>`}).join("")}<div class="row"><div class="grow"><b>Total</b></div><b class="mono">${rp(f.taxAmt)}</b></div></div>
  <div style="margin-top:12px;display:flex;gap:9px;flex-wrap:wrap"><button class="btn" data-act="taxd" ${R().money&&!done?"":"disabled"}>${done?"Remitted":"Mark remitted"}</button><button class="btn g" data-act="taxx">Export</button></div>`},
-rep(){const can=R().queue.includes("fin"),pid=mkey(S.rp),mi=S.fm,L=S.rpts.filter(r=>pidList().includes(r.p)&&(can||r.st==="Sent")).slice().reverse(),g=S.rgen;
+rep(){const can=window.LIVE?R().money:R().queue.includes("fin"),pid=mkey(S.rp),mi=S.fm,L=S.rpts.filter(r=>pidList().includes(r.p)&&(can||r.st==="Sent")).slice().reverse(),g=S.rgen;
  const gen=can?`<div class="strip"><select class="sel" data-rps>${pidList().map(i=>`<option value="${i}" ${pid===i?"selected":""}>${PD[i].name}</option>`).join("")}</select>${selM(mi,"data-fms")}</div><div style="margin-bottom:12px"><button class="btn" data-act="rgen" ${g?"disabled":""}>Generate report</button></div>`:"";
  return `<h1>Reports</h1>${gen}${g?`<div class="card" style="margin-bottom:12px"><div class="stp" style="margin:0"><span class="${g>=1?"on":""}">1 Collect bookings</span><span class="${g>=2?"on":""}">2 Apply costs and tax</span><span class="${g>=3?"on":""}">3 Compose</span></div></div>`:""}
  ${L.length?`<div class="card">${L.map(r=>`<div class="row"><div class="rc">${svg("rep")}</div><div class="grow"><b>${PD[r.p].name}</b><small>${MONS[r.m].label} · generated ${r.t}</small></div><span class="pill ${r.st==="Sent"?"p-ok":"p-w"} hide-m">${r.st}</span><button class="btn g s act" data-ro="${r.id}">Open</button></div>`).join("")}</div>`:`<div class="card" style="color:var(--dim)">No reports yet.</div>`}`},
@@ -1519,7 +1519,7 @@ var RAW={bks:[],items:[],hk:[],act:[],cmp:[]},LOADING=false;
 var ACTIVE=["pending_payment","paid","checked_in","completed"];
 function ymd(n){var d=new Date(Date.now()+7*3600*1000+n*86400000);return d.toISOString().slice(0,10)}
 function dd(s){return Math.round((new Date(s+"T00:00:00")-D0)/864e5)}
-function waLink(p,m){var n=String(p||"").replace(/\D/g,"");if(n.indexOf("0")===0)n="62"+n.slice(1);return "https://wa.me/"+n+(m?"?text="+encodeURIComponent(m):"")}
+function waLink(p,m){var n=String(p||"").replace(/\D/g,"");if(n.indexOf("0")===0)n="62"+n.slice(1);else if(n.indexOf("8")===0&&String(p).trim().charAt(0)!=="+")n="62"+n;return "https://wa.me/"+n+(m?"?text="+encodeURIComponent(m):"")}
 var VSL={"new":["Awaiting vendor","w"],confirmed:["Confirmed","ok"],prepared:["In progress","t"],delivered:["Delivered","ok"],cancelled:["Cancelled","g"]};
 
 /* ---------- login overlay ---------- */
@@ -1552,7 +1552,7 @@ var CO_SEEN=new Set();
 function checkoutDue(){
  var nowWIB=new Date(Date.now()+7*3600000), hr=nowWIB.getUTCHours(), day=ymd(0);
  if(hr<11)return [];
- return RAW.bks.filter(function(b){return b.check_out===day&&["paid","checked_in"].indexOf(b.status)>-1&&!b.checked_out_at;}).map(function(b){
+ return RAW.bks.filter(function(b){return b.mode!=="transit"&&b.check_out===day&&["paid","checked_in"].indexOf(b.status)>-1&&!b.checked_out_at;}).map(function(b){
   var late=RAW.items.some(function(i){return i.booking_id===b.id&&i.item_id==="late-checkout"&&i.vendor_status!=="cancelled"});
   return {id:b.id,code:b.code,unit:(b.nites_units&&b.nites_units.name)||"Unit",guest:b.guest_name||"",phone:b.guest_phone||"",lang:b.lang,late:late};
  });
@@ -1606,7 +1606,7 @@ function normU(x){if(!x||typeof x!=="object")return x;if(Array.isArray(x)){x.for
 function load(silent){
  if(LOADING)return;LOADING=true;
  Promise.all([
-  sb.from("nites_bookings").select("*, nites_units(name,building,slug)").gte("check_out",ymd(-45)).order("check_in",{ascending:false}).limit(400),
+  sb.from("nites_bookings").select("*, nites_units(name,building,slug)").gte("check_out",ymd(-100)).order("check_in",{ascending:false}).limit(400),
   sb.from("nites_booking_items").select("*, nites_bookings(code,status,check_in,check_out,guest_name,guest_phone,expires_at,nites_units(name,building))").order("delivery_date",{ascending:true}).limit(800),
   sb.from("nites_hk_tasks").select("*, nites_units(name,building), nites_bookings(code,guest_name)").order("scheduled_date",{ascending:true}).limit(400),
   sb.from("nites_activity").select("*").order("created_at",{ascending:false}).limit(25),
@@ -1627,7 +1627,7 @@ function apply(silent){
  BK.length=0;
  list.forEach(function(b){var ui=b.nites_units?idxOf(b.nites_units.name):-1;if(ui<0)return;
   var n=Math.round((Date.parse(b.check_out)-Date.parse(b.check_in))/864e5);
-  BK.push({id:b.code,u:ui,s:dd(b.check_in),n:n,g:b.guest_name,wa:b.guest_phone,pax:b.guests,st:b.status==="pending_payment"?"pending":"paid",x:(byB[b.id]||[]).filter(function(i){return i.vendor_status!=="cancelled"}).map(function(i){return i.name+(i.qty>1?" ×"+i.qty:"")}),tot:b.total,coupon:b.coupon_code||"",couponDiscount:b.coupon_discount||0,_uuid:b.id,_st:b.status,_exp:b.expires_at,_unit:b.nites_units&&b.nites_units.slug,_ci:b.check_in,_co:b.check_out,_uid:b.unit_id});
+  BK.push({id:b.code,u:ui,s:dd(b.check_in),n:n,g:b.guest_name,wa:b.guest_phone,pax:b.guests,st:b.status==="pending_payment"?"pending":"paid",x:(byB[b.id]||[]).filter(function(i){return i.vendor_status!=="cancelled"}).map(function(i){return i.name+(i.qty>1?" ×"+i.qty:"")}),tot:b.total,coupon:b.coupon_code||"",couponDiscount:b.coupon_discount||0,_uuid:b.id,_st:b.status,_exp:b.expires_at,_unit:b.nites_units&&b.nites_units.slug,_ci:b.check_in,_co:b.check_out,_uid:b.unit_id,tr:b.mode==="transit"?String(b.start_time).slice(0,5)+"–"+String(b.end_time).slice(0,5):"",lt:(byB[b.id]||[]).filter(function(i){return i.item_id==="late-checkout"&&i.option_label}).map(function(i){return i.option_label.replace(/^\D+/,"")})[0]||""});
  });
  BLOCK.length=0;Q.length=0;FEED.length=0;
  var jk=function(d){return new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Jakarta",day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit",hour12:false}).formatToParts(d).reduce(function(o,x){o[x.type]=x.value;return o},{})},tn=jk(new Date());
@@ -1645,7 +1645,9 @@ function apply(silent){
   var chk={};if(done)HKC.forEach(function(c){chk[c]=1});
   return {id:"HK-"+String(t.id).slice(0,4).toUpperCase(),_id:t.id,unit:nm,kind:kind,note:note,due:due,st:done?"done":"todo",arr:arr,after:{},chk:chk,hk:"HK team",fin:t.completed_at?new Date(t.completed_at):null,flag:t.status==="issue"?1:0}});
  S.hkL=T;
+ window.KXRAW=RAW;window.KXSB=sb;
  window.LIVE=true;
+ if(window.kxLoadFin)window.kxLoadFin();
  if(!BK.some(function(b){return b.id===S.open}))S.open=BK[0]?BK[0].id:"";
  if(!(S.page==="hk"&&S.hkOpen)&&!(silent&&document.activeElement&&/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)))render()
 }
@@ -1665,7 +1667,7 @@ PG.today=function(){
  if(dep.length)att+='<div class="row"><div class="rc">⌛</div><div class="grow"><b>'+dep.length+' room'+(dep.length>1?"s":"")+' to clean</b><small>'+dep.map(function(b){return esc(UNITS[b.u][0])}).join(" · ")+'</small></div><button class="btn g s act" data-p="hk">View</button></div>';
  RAW.cmp.filter(function(c){return c.status!=="resolved"}).forEach(function(c){att+='<div class="row"><div class="rc">!</div><div class="grow"><b>Complaint · '+esc(CMPC[c.category]||c.category)+'</b><small>'+esc((c.nites_units&&c.nites_units.name)||"")+' · '+esc(c.detail)+'</small></div><button class="btn g s act" data-xa="cmpres" data-xid="'+esc(c.id)+'">Resolved</button></div>'});
  if(!att)att=emptyRow("Nothing needs attention right now.");
- return '<h1>Today</h1>'+tilesToday()+'<div class="two"><div><h2>Arrivals</h2><div class="card">'+(arr.map(function(b){return guestRow(b,b.x.some(function(x){return /^Early/.test(x)})?"12:00 (early)":"14:00")}).join("")||emptyRow("No arrivals today"))+'</div></div><div><h2>Departures</h2><div class="card">'+(dep.map(function(b){return guestRow(b,b.x.some(function(x){return /^Late/.test(x)})?"14:00 (late)":"12:00")}).join("")||emptyRow("No departures today"))+'</div></div></div><h2>Needs attention</h2><div class="card">'+att+'</div>'
+ return '<h1>Today</h1>'+tilesToday()+'<div class="two"><div><h2>Arrivals</h2><div class="card">'+(arr.map(function(b){return guestRow(b,b.tr?"Transit "+b.tr:b.x.some(function(x){return /^Early/.test(x)})?"12:00 (early)":"14:00")}).join("")||emptyRow("No arrivals today"))+'</div></div><div><h2>Departures</h2><div class="card">'+(dep.map(function(b){return guestRow(b,b.x.some(function(x){return /^Late/.test(x)})?(b.lt||"14:00")+" (late)":"12:00")}).join("")||emptyRow("No departures today"))+'</div></div></div><h2>Needs attention</h2><div class="card">'+att+'</div>'
 };
 PG.book=function(){
  if(!window.LIVE)return _book();
@@ -1682,7 +1684,7 @@ PG.book=function(){
    if(b._st==="completed")acts+=xb("undoout","Undo check-out");
    if(["paid","checked_in","completed"].indexOf(b._st)>-1)acts+=xb("cmpnew","Complaint");
    det='<div class="det"><div><small>ID</small>'+esc(b.id)+'</div><div><small>WhatsApp</small>'+esc(b.wa)+'</div><div><small>Guests</small>'+b.pax+'</div><div><small>Total</small>'+rp(b.tot)+'</div>'+(b.coupon?'<div style="grid-column:1/-1"><small>Coupon</small>'+esc(b.coupon)+' · −'+rp(b.couponDiscount)+'</div>':"")+'<div style="grid-column:1/-1"><small>Extras</small>'+(b.x.length?b.x.map(esc).join(" · "):"—")+'</div><div style="grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap">'+acts+'</div>'+stayPanel(b)+'</div>'}
-  return '<div class="row" data-open="'+esc(b.id)+'" style="cursor:pointer"><div class="av">'+esc(ini(b.g))+'</div><div class="grow"><b>'+esc(b.g)+'</b><small>'+esc(UNITS[b.u][0])+' · '+fmt(ci)+' – '+fmt(co)+' · '+b.n+' night'+(b.n>1?"s":"")+'</small></div><div class="hide-m num"><b class="mono">'+rp(b.tot)+'</b></div>'+stP(b.st)+'</div>'+det}).join("");
+  return '<div class="row" data-open="'+esc(b.id)+'" style="cursor:pointer"><div class="av">'+esc(ini(b.g))+'</div><div class="grow"><b>'+esc(b.g)+'</b><small>'+esc(UNITS[b.u][0])+' · '+(b.tr?fmt(ci)+' · Transit '+b.tr:fmt(ci)+' – '+fmt(co)+' · '+b.n+' night'+(b.n>1?"s":""))+'</small></div><div class="hide-m num"><b class="mono">'+rp(b.tot)+'</b></div>'+stP(b.st)+'</div>'+det}).join("");
  return '<h1>Bookings</h1><div class="seg" style="display:inline-flex;margin-bottom:12px">'+chips+'</div><div class="card">'+(rows||emptyRow("No bookings yet"))+'</div>'
 };
 PG.extra=function(){
@@ -1693,7 +1695,7 @@ PG.extra=function(){
 PG.tasks=function(){return window.LIVE?hkPage():_tasks()};
 var _hkData=hkData;hkData=function(){return window.LIVE&&S.hkL?S.hkL:_hkData()};
 var NC='<div class="card" style="border-color:#E8B84B;margin-bottom:12px"><small style="color:var(--gold)">Sample data · this page is not connected to live bookings yet.</small></div>';
-["fin","opex","tax","rep","radar","rev","exp","agents","audit","builder","tools","props","team"].forEach(function(k){if(typeof PG[k]!=="function")return;var f=PG[k];PG[k]=function(){return window.LIVE?NC+f():f()}});
+["radar","rev","exp","agents","audit","builder","tools","props","team"].forEach(function(k){if(typeof PG[k]!=="function")return;var f=PG[k];PG[k]=function(){return window.LIVE?NC+f():f()}});
 
 /* ---------- Harga (dynamic pricing) ---------- */
 var PRICE={loaded:false,busy:false,s:null,units:[],peaks:[],lows:[],ovs:[],prev:null,ouSel:"",err:"",bed:null,coupons:[],couponErr:false};
@@ -1866,13 +1868,13 @@ PG.cal=function(){
   var cu=CAL.units[u[0]],off0=CAL.loaded&&cu&&cu.st!=="active";
   h+='<div class="kcc kcu '+(off0?"off":"")+'">'+esc(u[0])+"</div>";
   for(var i=0;i<N;i++){var x=off+i,w=days[i].getDay(),bl=BLOCK.some(function(b){return b.u===ui&&x>=b.s&&x<b.s+b.n}),isSel=S.calCell===ui+","+x;
-   var b=BK.find(function(b){return b.u===ui&&x>=b.s&&x<b.s+b.n}),bar="";
-   if(b&&(x===b.s||i===0)){var vis=Math.min(b.s+b.n,off+N)-x;bar='<div class="kcb '+(b._st==="checked_in"?"in":b.st==="pending"?"pend":"")+'" style="width:calc('+(vis*100)+'% - 6px)" data-cb="'+b.id+'">'+esc((b.g||"").split(" ")[0])+"</div>"}
+   var b=BK.find(function(b){return b.u===ui&&x>=b.s&&x<b.s+(b.tr?1:b.n)}),bar="";
+   if(b&&(x===b.s||i===0)){var vis=b.tr?1:Math.min(b.s+b.n,off+N)-x;bar='<div class="kcb '+(b._st==="checked_in"?"in":b.st==="pending"?"pend":"")+'" style="width:calc('+(vis*100)+'% - 6px)" data-cb="'+b.id+'">'+esc((b.g||"").split(" ")[0])+"</div>"}
    h+='<div class="kcc '+(off0?"off":(w===0||w===6?"we":""))+(isSel?" sel":"")+'"'+(b?"":' data-cc="'+ui+","+x+'"')+">"+bar+(bl&&!b?'<div style="position:absolute;inset:9px 2px;border-radius:8px;border:1px solid var(--ln);background:repeating-linear-gradient(45deg,var(--card2),var(--card2) 5px,transparent 5px,transparent 10px)"></div>':"")+"</div>"}
  });
  var lab=fmt(days[0],{day:"numeric",month:"short"})+" – "+fmt(days[N-1],{day:"numeric",month:"short",year:"numeric"});
  var det="",b=BK.find(function(x){return x.id===S.calSel});
- if(b)det='<div class="card" style="margin-top:12px"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><b>'+esc(b.g)+"</b>"+stP(b.st)+'</div><small style="color:var(--dim)">'+esc(UNITS[b.u][0])+" · "+fmt(addD(D0,b.s))+" – "+fmt(addD(D0,b.s+b.n))+" · "+b.n+" malam · "+b.pax+' tamu</small><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="btn s" data-act="wa">WhatsApp</button><button class="btn g s" data-p="book" data-open="'+b.id+'">Buka booking</button></div></div>';
+ if(b)det='<div class="card" style="margin-top:12px"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><b>'+esc(b.g)+"</b>"+stP(b.st)+'</div><small style="color:var(--dim)">'+esc(UNITS[b.u][0])+" · "+(b.tr?fmt(addD(D0,b.s))+" · Transit "+b.tr:fmt(addD(D0,b.s))+" – "+fmt(addD(D0,b.s+b.n))+" · "+b.n+" malam")+" · "+b.pax+' tamu</small><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="btn s" data-act="wa">WhatsApp</button><button class="btn g s" data-p="book" data-open="'+b.id+'">Buka booking</button></div></div>';
  else if(S.calCell){var q=S.calCell.split(",").map(Number),qu=UNITS[q[0]],qd=addD(D0,q[1]),cs=CAL.units[qu&&qu[0]],pr=cs&&CAL.days[cs.slug]&&CAL.days[cs.slug][dk(qd)];
   if(qu)det='<div class="card" style="margin-top:12px"><b>'+esc(qu[0])+" · "+fmt(qd,{day:"numeric",month:"short",year:"numeric"})+'</b><small style="display:block;color:var(--dim);margin-top:2px">'+(pr?"Harga malam ini "+rp(pr.p)+(pr.s?" · hemat "+pr.s+"%":""):"Harga belum tersedia")+'</small><div style="margin-top:10px"><button class="btn g s" data-p="price">Atur harga</button></div>'+blkForm(qd,dk)+'</div>'}
  return '<h1>Calendar</h1><div class="calbar"><div class="calnav"><button class="ib" data-cn="-1" aria-label="Previous">‹</button><button class="ib" data-cn="0">Today</button><button class="ib" data-cn="1" aria-label="Next">›</button></div><span class="mono rng">'+lab+'</span><div class="seg"><button class="'+(mo?"":"on")+'" data-cv="week">Week</button><button class="'+(mo?"on":"")+'" data-cv="month">Month</button></div></div><div class="card kcw"><div class="kcg '+(mo?"m":"w")+'" style="grid-template-columns:'+cols+'">'+h+'</div></div>'+
@@ -2084,10 +2086,10 @@ var gated=false;
 function gateLive(){
  if(!window.LIVE||gated)return;gated=true;
  var base=["today","cal","book","hk","extra","price"];
- ROLES.owner.pages=base.slice();ROLES.manager.pages=base.slice();ROLES.staff.pages=["today","cal","hk"];
- ROLES.finance.pages=["today","book","price"];ROLES.property.pages=["today","book"];
+ ROLES.owner.pages=base.concat(["fin","opex","tax","rep"]);ROLES.manager.pages=base.slice();ROLES.staff.pages=["today","cal","hk"];
+ ROLES.finance.pages=["today","book","price","fin","opex","tax","rep"];ROLES.property.pages=["today","book"];
  Object.keys(ROLES).forEach(function(k){ROLES[k].queue=[]});
- GROUPS.splice(0,GROUPS.length,["Operations",base.slice()]);
+ GROUPS.splice(0,GROUPS.length,["Operations",base.slice()],["Finance",["fin","opex","tax","rep"]]);
  if(!allowed(S.page))S.page="today"}
 var _render=render;render=function(){gateLive();return _render.apply(this,arguments)};
 if(window.LIVE)render();
@@ -2096,5 +2098,114 @@ var _tt=tilesToday;tilesToday=function(){
  var arr=BK.filter(function(b){return b.s===0}),dep=BK.filter(function(b){return b.s<0&&b.s+b.n===0}),ih=BK.filter(function(b){return b.s<=0&&b.s+b.n>0}),unp=BK.filter(function(b){return b.st==="pending"}).length,m=R().money;
  var t=function(l,v){return '<div class="tile sm"><span>'+l+'</span><b>'+v+'</b></div>'};
  return '<div class="tiles" style="--c:4;--cm:2">'+t("Check-ins",arr.length)+t("Check-outs",dep.length)+t("In house",ih.length)+(m?t("Unpaid",unp):t("To clean",dep.length))+'</div>'};
+})();
+</script>
+<style>
+.kxs,.kxs+.card{display:none}
+input[type=date], input[type=datetime-local] { -webkit-appearance: none; appearance: none; box-sizing: border-box; height: 40px; min-height: 40px; min-width: 0; max-width: 100%; display: inline-flex; align-items: center; text-align: left; }
+.f input, .f select, .fl .inp, .fl .sel { box-sizing: border-box; height: 40px; }
+.det input[type=datetime-local] { width: 210px; }
+input[type=date]::-webkit-date-and-time-value, input[type=datetime-local]::-webkit-date-and-time-value { text-align: left; margin: 0; }
+</style>
+<script>
+/* Finance from real bookings + Komplex I/O ledger (replaces the sample calculation when signed in). */
+(function () {
+  var L = [], WRITEOFF = [], cleared = false;
+  var CATS = ["Linen & Bedding", "Perabot & Elektronik", "Amenities", "Kebersihan", "Laundry", "Utilitas", "Cetak & Promosi", "Lainnya"];
+  window.KXFEE = false;
+  /* the sample costs and owners make way for the real ones, only once real data is in */
+  function clearSample() {
+    if (cleared) return; cleared = true;
+    PID.forEach(function (id) { PD[id].fin.costs = []; PD[id].fin.owner = "Rissa"; PD[id].fin.contact = ""; });
+    S.man = [];
+  }
+  function sum(a, f) { return a.reduce(function (n, x) { return n + f(x); }, 0); }
+  function monthKey(mi) { var d = new Date(D0.getFullYear(), D0.getMonth() - mi, 1); return d.getFullYear() + "-" + pad(d.getMonth() + 1); }
+  function pidOf(name) { return PID.filter(function (id) { return PD[id].name === name; })[0] || null; }
+  /* same rules as Komplex I/O: invoice discount spread over lines; operating cost = expenses + consumables handed to a unit; assets not included */
+  function costs(mi) {
+    var ym = monthKey(mi), out = [];
+    L.forEach(function (e) {
+      var items = e.items.map(function (x) { return { k: x[0], c: x[1], q: x[2], p: x[3], alloc: x[4] || [], disc: x[5] && x[3] < 0, v: Math.round(x[2] * x[3]) }; });
+      var disc = sum(items.filter(function (i) { return i.disc; }), function (i) { return i.v; }),
+        pos = items.filter(function (i) { return i.p > 0; }), gross = sum(pos, function (i) { return i.v; }), rest = disc;
+      items.filter(function (i) { return !(i.disc && disc && gross && -disc <= gross); }).forEach(function (it) {
+        var net = it.v;
+        if (disc && gross && -disc <= gross && it.v > 0) { var d = it === pos[pos.length - 1] ? rest : Math.round(disc * it.v / gross); rest -= d; net += d; }
+        if (it.k === "aset") return;
+        var used = 0, remaining = net;
+        it.alloc.forEach(function (a) {
+          used += a.q; var v = used >= it.q - 1e-7 ? remaining : Math.round(net * a.q / it.q); remaining -= v;
+          add(a.u, it.k === "biaya" ? e.d : a.date || e.d, it.c, v, e.d);
+        });
+        if (it.k === "biaya" && it.q - used > 0.0001) add(null, e.d, it.c, remaining, e.d);
+      });
+    });
+    function add(unit, date, c, v, nota) {
+      if (String(date).slice(0, 7) !== ym || !v) return;
+      var p = unit ? pidOf(unit) : null, cat = CATS[c] || CATS[7], label = "Nota " + fmt(new Date(nota + "T00:00:00"), { day: "numeric", month: "short" });
+      var row = out.filter(function (r) { return r.p === p && r.c === cat && r.v === label; })[0];
+      if (row) row.a += v; else out.push({ p: p, m: mi, v: label, c: cat, a: v, d: "" });
+    }
+    WRITEOFF.forEach(function (x) { add(null, x.date, 7, Math.round(+x.cost || 0), x.date); });
+    return out;
+  }
+  var sampleOne = finOne, sampleSel = finSel;
+  finOne = function (pid, mi) {
+    if (!window.LIVE || !window.KXRAW) return sampleOne(pid, mi);
+    var p = PD[pid], M = MONS[mi], ym = monthKey(mi), t = p.fin.tax / 100, R0 = window.KXRAW;
+    var bks = R0.bks.filter(function (b) { return ["paid", "checked_in", "completed"].indexOf(b.status) > -1 && b.total > 0 && b.check_in.slice(0, 7) === ym && b.nites_units && b.nites_units.name === p.name; });
+    var ids = bks.map(function (b) { return b.id; });
+    var its = R0.items.filter(function (i) { return ids.indexOf(i.booking_id) > -1 && i.vendor_status !== "cancelled"; });
+    var nights = sum(bks, function (b) { return Math.round((Date.parse(b.check_out) - Date.parse(b.check_in)) / 864e5); });
+    var transit = bks.filter(function (b) { return b.mode === "transit"; }).length;
+    var gross = sum(bks, function (b) { return b.total; }), extra = sum(its, function (i) { return i.line_total || 0; }), room = gross - extra;
+    var manual = sum(bks.filter(function (b) { return b.code.indexOf("MNL") === 0; }), function (b) { return b.total; });
+    var tr = sum(bks.filter(function (b) { return b.mode === "transit"; }), function (b) { return b.total; });
+    var roomBy = [["Website", gross - manual - tr - extra, "direct"], ["Transit (" + transit + "×)", tr, "wa"], ["Manual / transfer", manual, "ret"]].filter(function (r) { return r[1] > 0; });
+    var ext = its.map(function (i) { return { n: i.name, o: i.qty || 1, rev: i.line_total || 0, cost: 0 }; });
+    var taxAmt = Math.round(p.fin.incl ? gross * t / (1 + t) : gross * t), collected = p.fin.incl ? gross : gross + taxAmt, revNet = p.fin.incl ? gross - taxAmt : gross;
+    var pr = M.mtd ? M.d / M.dim : 1, fixed = p.fin.costs.map(function (c, i) { return { i: i, n: c.n, c: c.c, al: c.al, u: c.u, amt: Math.round(c.amt * pr) }; });
+    var man = costs(mi).filter(function (r) { return r.p === pid; });
+    var opex = sum(fixed, function (x) { return x.amt; }) + sum(man, function (x) { return x.a; });
+    var net = revNet - opex, fee = window.KXFEE ? Math.round(revNet * p.fin.fee / 100) : 0;
+    return { pid: pid, nights: nights, room: room, roomBy: roomBy, ext: ext, extra: extra, gross: gross, taxAmt: taxAmt, collected: collected, revNet: revNet, auto: [], fixed: fixed, man: man, opex: opex, net: net, fee: fee, pay: net - fee, turn: bks.length, units: p.units.length };
+  };
+  finSel = function (pid, mi) {
+    var o = sampleSel(pid, mi);
+    if (pid !== "all" || !window.LIVE) return o;
+    var loose = costs(mi).filter(function (r) { return !r.p; }), v = sum(loose, function (r) { return r.a; });
+    o.man = o.man.concat(loose); o.opex += v; o.net -= v; o.pay -= v; o.loose = v;
+    return o;
+  };
+  /* costs and the fee switch come from the database, again every time the OS reloads its data */
+  window.kxLoadFin = function () {
+    var sb = window.KXSB; if (!sb) return;
+    clearSample();
+    Promise.all([
+      sb.from("komplex_io_ledger").select("payload").eq("id", 1).maybeSingle(),
+      sb.from("nites_pricing_settings").select("mgmt_fee_on").eq("id", 1).maybeSingle()
+    ]).then(function (r) {
+      var p = r[0] && r[0].data && r[0].data.payload;
+      if (r[0].error || !p) toast("Biaya dari Komplex I/O tidak bisa dimuat");
+      else {
+        L = (p.expenses || []).filter(function (e) { return (e.brand || "nites") === "nites"; }).map(function (e) {
+          return { d: e.date, items: (e.items || []).map(function (it) { return [it.k, it.c, +it.q || 0, +it.p || 0, it.alloc || [], /potongan|diskon|discount/i.test(it.n || "")]; }) };
+        });
+        WRITEOFF = (p.usage || []).filter(function (x) { return (x.brand || "nites") === "nites" && x.loc === "wh" && x.kind === "habis"; });
+      }
+      if (r[1] && r[1].data) window.KXFEE = !!r[1].data.mgmt_fee_on;
+      render();
+    });
+  };
+  document.addEventListener("click", function (e) {
+    if (!e.target.closest || !e.target.closest("[data-fee]")) return;
+    var sb = window.KXSB; if (!sb) return;
+    var on = !window.KXFEE;
+    sb.from("nites_pricing_settings").update({ mgmt_fee_on: on }).eq("id", 1).select().then(function (r) {
+      if (r.error || !(r.data || []).length) { toast("Gagal menyimpan, coba lagi"); return; }
+      window.KXFEE = on; render();
+    });
+  });
 })();
 </script>
